@@ -1,0 +1,7 @@
+a=2: D=77  value=1/616  equals 1/(a^3 D): True  min change over 26 perturbations of size 1/(1000D): +1.054e-10 (>= 0: True)
+a=3: D=247  value=1/6669  equals 1/(a^3 D): True  min change over 26 perturbations of size 1/(1000D): +6.374e-12 (>= 0: True)
+a=4: D=569  value=1/36416  equals 1/(a^3 D): True  min change over 26 perturbations of size 1/(1000D): +8.687e-13 (>= 0: True)
+a=5: D=1091  value=1/136375  equals 1/(a^3 D): True  min change over 26 perturbations of size 1/(1000D): +1.848e-13 (>= 0: True)
+a=6: D=1861  value=1/401976  equals 1/(a^3 D): True  min change over 26 perturbations of size 1/(1000D): +5.213e-14 (>= 0: True)
+a=7: D=2927  value=1/1003961  equals 1/(a^3 D): True  min change over 26 perturbations of size 1/(1000D): +1.787e-14 (>= 0: True)
+a=8: D=4337  value=1/2220544  equals 1/(a^3 D): True  min change over 26 perturbations of size 1/(1000D): +7.061e-15 (>= 0: True)

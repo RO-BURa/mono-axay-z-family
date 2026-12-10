@@ -1,0 +1,2 @@
+a=6: 30 colourings, min (Jh - rhs) = +7.804e-02  (>= -discretisation error expected)
+a=10: 30 colourings, min (Jh - rhs) = +7.479e-02  (>= -discretisation error expected)

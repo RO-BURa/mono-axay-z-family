@@ -1,0 +1,6 @@
+a=2, K=77, block = 2 x-cells; M(g*) = 0.00649351  M* = 0.00649351
+  best M found under aggregated coupling: 0.00607185   M* - best = +4.217e-04  ->  NOT tight
+a=2, K=77, block = 7 x-cells; M(g*) = 0.00649351  M* = 0.00649351
+  best M found under aggregated coupling: 0.00489121   M* - best = +1.602e-03  ->  NOT tight
+a=2, K=77, block = 11 x-cells; M(g*) = 0.00649351  M* = 0.00649351
+  best M found under aggregated coupling: 0.00421656   M* - best = +2.277e-03  ->  NOT tight

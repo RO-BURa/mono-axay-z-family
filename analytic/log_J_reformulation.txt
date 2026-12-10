@@ -1,0 +1,7 @@
+a=2: J(g*) = 0.00649405 (free 7.562e-04 + penalty 5.738e-03)   1/(aD) = 0.00649351;  predicted split 7.590e-04 + 5.735e-03
+      threshold b = 2a/(4a^2+1): J = 0.00735540   formula 1/(2a^2(4a^2+1)) = 0.00735294
+a=3: J(g*) = 0.00134920 (free 1.369e-04 + penalty 1.212e-03)   1/(aD) = 0.00134953;  predicted split 1.366e-04 + 1.213e-03
+      threshold b = 2a/(4a^2+1): J = 0.00150075   formula 1/(2a^2(4a^2+1)) = 0.00150150
+a=4: J(g*) = 0.00043845 (free 3.759e-05 + penalty 4.009e-04)   1/(aD) = 0.00043937;  predicted split 3.784e-05 + 4.015e-04
+      threshold b = 2a/(4a^2+1): J = 0.00047982   formula 1/(2a^2(4a^2+1)) = 0.00048077
+random coupled colourings (a=2): min over 20 of M - J(r) = +8.01e-03  (>= -discretisation error)

@@ -1,0 +1,22 @@
+relevant vars 94/118, |Omega| = 5/4, RAD = 0, bound (|Omega|-2RAD)^2 = 1.562500
+4x+4y=1z  nu:32:4:16/569,18/569,142/569: L=4, m=59, N=118, cut terms=162 (0s)
+compact SDP on the 94 relevant variables
+  zeta=3.4522e-11  initial: F >= -0.0072631257  M/n^2 >= -0.001815781  [75s] saved certD_4_4_1_r0.json
+  round 0: viol=131389 worst=-5.00e-01 total=20000  F >= -0.00058398  (F-1/154 = -7.077e-03)  [190s] saved certD_4_4_1_r0.json
+  round 1: viol=84907 worst=-4.88e-01 total=32637  F >= 0.00010995  (F-1/154 = -6.384e-03)  [236s] saved certD_4_4_1_r0.json
+  round 2: viol=50374 worst=-2.44e-03 total=51628  F >= 0.00010988  (F-1/154 = -6.384e-03)  [346s] saved certD_4_4_1_r0.json
+  round 3: viol=4420 worst=-3.04e-05 total=55985  F >= 0.00010986  (F-1/154 = -6.384e-03)  [393s] saved certD_4_4_1_r0.json
+
+# far region, first run (seeded from the plain certificate)
+relevant vars 94/118, |Omega| = 5/4, RAD = 75/18208, bound (|Omega|-2RAD)^2 = 1.541973
+4x+4y=1z  nu:32:4:16/569,18/569,142/569: L=4, m=59, N=118, cut terms=162 (0s)
+compact SDP on the 94 relevant variables
+seeded 55985 triangles from seed_plain.json
+  zeta=9.3992e-05  initial: F >= 0.0001110872  M/n^2 >= 0.000027772  [368s] saved certD_4_4_1_r75-18208.json
+
+# far region, accurate re-solve (SDP_OBJ_SCALE=10000 SDP_TIGHT=1, seeded from the first far certificate) -> certificates/certD_4_4_1_far.json
+relevant vars 94/118, |Omega| = 5/4, RAD = 75/18208, bound (|Omega|-2RAD)^2 = 1.541973
+4x+4y=1z  nu:32:4:16/569,18/569,142/569: L=4, m=59, N=118, cut terms=162 (0s)
+compact SDP on the 94 relevant variables
+seeded 55967 triangles from seed.json
+  zeta=9.3670e-05  initial: F >= 0.0001110228  M/n^2 >= 0.000027756  [565s] saved certD_4_4_1_r75-18208.json

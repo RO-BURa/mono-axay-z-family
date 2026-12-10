@@ -1,0 +1,8 @@
+a=1: min signed Lam = +9.091e-05 at s=0.54536;  min signed dM/drho = +9.091e-05 at w=0.36373
+a=2: min signed Lam = +1.299e-05 at s=0.25973;  min signed dM/drho = +3.247e-05 at w=0.49351
+a=3: min signed Lam = +4.049e-06 at s=1.00000;  min signed dM/drho = +9.447e-06 at w=0.33199
+a=4: min signed Lam = +1.757e-06 at s=1.00000;  min signed dM/drho = +3.954e-06 at w=0.24956
+a=5: min signed Lam = +9.166e-07 at s=1.00000;  min signed dM/drho = +2.016e-06 at w=0.19982
+a=6: min signed Lam = +5.373e-07 at s=1.00000;  min signed dM/drho = +1.164e-06 at w=0.16658
+a=7: min signed Lam = +3.416e-07 at s=1.00000;  min signed dM/drho = +7.321e-07 at w=0.14281
+a=8: min signed Lam = +2.306e-07 at s=1.00000;  min signed dM/drho = +4.900e-07 at w=0.12497

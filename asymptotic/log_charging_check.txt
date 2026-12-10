@@ -1,0 +1,6 @@
+a=2: g*: Jh = 2.524414e-02 (a/D = 2.597403e-02);  rhs(*) = 2.328125e-02;  ideal 1/(4a(2a+1)) = 2.500000e-02
+   40 random/perturbed colourings: min (Jh - rhs) = +8.535e-03  (must be >= -discretisation error)
+a=3: g*: Jh = 1.180748e-02 (a/D = 1.214575e-02);  rhs(*) = 1.151427e-02;  ideal 1/(4a(2a+1)) = 1.190476e-02
+   40 random/perturbed colourings: min (Jh - rhs) = +2.932e-04  (must be >= -discretisation error)
+a=4: g*: Jh = 6.857910e-03 (a/D = 7.029877e-03);  rhs(*) = 6.812744e-03;  ideal 1/(4a(2a+1)) = 6.944444e-03
+   40 random/perturbed colourings: min (Jh - rhs) = +2.931e-03  (must be >= -discretisation error)

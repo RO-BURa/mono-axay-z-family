@@ -1,0 +1,2 @@
+a >= 3: all conditions PROVEN
+LOCAL THEOREM: M(g*+delta) >= 1/(aD) whenever ||drho||_1 + (1-1/a)||dq||_1 <= h_far/6 = 1/(3D)

@@ -1,0 +1,49 @@
+a=2: level 0.173160 radius 0.028860;  rounded zones {'a': (Fraction(21, 4), Fraction(21, 4)), 'b': (Fraction(13, 2), Fraction(13, 2)), 'c': (Fraction(21, 4), Fraction(45, 2)), 'd': (Fraction(13, 2), Fraction(0, 1))} radius 13/462 = 0.02813852813852814
+  zone a (group 0): [43/616, 85/616] = [0.06981,0.13799]  kappa = 5 = 5.00000
+  zone b (group 1): [27/308, 53/308] = [0.08766,0.17208]  kappa = 4 = 4.00000
+  zone c (group 0): [283/616, 197/308] = [0.45942,0.63961]  kappa = 53/45 = 1.17778
+  zone d (group 1): [141/308, 1/2] = [0.45779,0.50000]  kappa = 4 = 4.00000
+  h_far = 13/77 = 0.168831;  M minors 3.5000 9.5000 1.094444;  c1 = 6
+  radius r = h_far/c1 = 13/462 = 0.028139
+a=3: level 0.073474 radius 0.010332;  rounded zones {'a': (Fraction(69, 4), Fraction(69, 4)), 'b': (Fraction(10, 1), Fraction(10, 1)), 'c': (Fraction(69, 4), Fraction(465, 4)), 'd': (Fraction(10, 1), Fraction(0, 1))} radius 5/494 = 0.010121457489878543
+  zone a (group 0): [25/988, 71/988] = [0.02530,0.07186]  kappa = 28/9 = 3.11111
+  zone b (group 1): [32/741, 4/57] = [0.04318,0.07018]  kappa = 16/3 = 5.33333
+  zone c (group 0): [305/988, 483/988] = [0.30870,0.48887]  kappa = 652/1395 = 0.46738
+  zone d (group 1): [79/247, 1/3] = [0.31984,0.33333]  kappa = 16/3 = 5.33333
+  h_far = 160/2223 = 0.071975;  M minors 2.0000 8.0988 0.136785;  c1 = 64/9
+  radius r = h_far/c1 = 5/494 = 0.010121
+a=4: level 0.031140 radius 0.004152;  rounded zones {'a': (Fraction(125, 4), Fraction(125, 4)), 'b': (Fraction(47, 4), Fraction(47, 4)), 'c': (Fraction(125, 4), Fraction(1101, 4)), 'd': (Fraction(47, 4), Fraction(0, 1))} radius 75/18208 = 0.004119068541300527
+  zone a (group 0): [131/9104, 381/9104] = [0.01439,0.04185]  kappa = 9/4 = 2.25000
+  zone b (group 1): [241/9104, 335/9104] = [0.02647,0.03680]  kappa = 6 = 6.00000
+  zone c (group 0): [2147/9104, 3373/9104] = [0.23583,0.37050]  kappa = 1133/4404 = 0.25727
+  zone d (group 1): [2229/9104, 1/4] = [0.24484,0.25000]  kappa = 6 = 6.00000
+  h_far = 1125/36416 = 0.030893;  M minors 1.3750 6.6562 0.035901;  c1 = 15/2
+  radius r = h_far/c1 = 75/18208 = 0.004119
+a=5: level 0.015971 radius 0.002080;  rounded zones {'a': (Fraction(197, 4), Fraction(197, 4)), 'b': (Fraction(27, 2), Fraction(27, 2)), 'c': (Fraction(197, 4), Fraction(2137, 4)), 'd': (Fraction(27, 2), Fraction(0, 1))} radius 9/4364 = 0.002062328139321723
+  zone a (group 0): [203/21820, 597/21820] = [0.00930,0.02736]  kappa = 44/25 = 1.76000
+  zone b (group 1): [193/10910, 247/10910] = [0.01769,0.02264]  kappa = 32/5 = 6.40000
+  zone c (group 0): [4163/21820, 6497/21820] = [0.19079,0.29775]  kappa = 8708/53425 = 0.16299
+  zone d (group 1): [431/2182, 1/5] = [0.19753,0.20000]  kappa = 32/5 = 6.40000
+  h_far = 432/27275 = 0.015839;  M minors 1.0400 5.5808 0.012453;  c1 = 192/25
+  radius r = h_far/c1 = 9/4364 = 0.002062
+a=6: level 0.009249 radius 0.001189;  rounded zones {'a': (Fraction(285, 4), Fraction(285, 4)), 'b': (Fraction(61, 4), Fraction(61, 4)), 'c': (Fraction(285, 4), Fraction(3669, 4)), 'd': (Fraction(61, 4), Fraction(0, 1))} radius 61/52108 = 0.0011706455822522454
+  zone a (group 0): [97/14888, 287/14888] = [0.00652,0.01928]  kappa = 13/9 = 1.44444
+  zone b (group 1): [563/44664, 685/44664] = [0.01261,0.01534]  kappa = 20/3 = 6.66667
+  zone c (group 0): [2385/14888, 3703/14888] = [0.16020,0.24872]  kappa = 413/3669 = 0.11256
+  zone d (group 1): [2461/14888, 1/6] = [0.16530,0.16667]  kappa = 20/3 = 6.66667
+  h_far = 305/33498 = 0.009105;  M minors 0.8333 4.7840 0.005192;  c1 = 70/9
+  radius r = h_far/c1 = 61/52108 = 0.001171
+a=7: level 0.005827 radius 0.000744;  rounded zones {'a': (Fraction(389, 4), Fraction(389, 4)), 'b': (Fraction(69, 4), Fraction(69, 4)), 'c': (Fraction(389, 4), Fraction(5793, 4)), 'd': (Fraction(69, 4), Fraction(0, 1))} radius 69/93664 = 0.0007366757772463273
+  zone a (group 0): [395/81956, 1173/81956] = [0.00482,0.01431]  kappa = 60/49 = 1.22449
+  zone b (group 1): [771/81956, 909/81956] = [0.00941,0.01109]  kappa = 48/7 = 6.85714
+  zone c (group 0): [11315/81956, 17497/81956] = [0.13806,0.21349]  kappa = 23396/283857 = 0.08242
+  zone d (group 1): [11639/81956, 1/7] = [0.14202,0.14286]  kappa = 48/7 = 6.85714
+  h_far = 828/143423 = 0.005773;  M minors 0.6939 4.1783 0.002465;  c1 = 384/49
+  radius r = h_far/c1 = 69/93664 = 0.000737
+a=8: level 0.003904 radius 0.000496;  rounded zones {'a': (Fraction(509, 4), Fraction(509, 4)), 'b': (Fraction(77, 4), Fraction(77, 4)), 'c': (Fraction(509, 4), Fraction(8605, 4)), 'd': (Fraction(77, 4), Fraction(0, 1))} radius 77/156132 = 0.0004931724438295801
+  zone a (group 0): [515/138784, 1533/138784] = [0.00371,0.01105]  kappa = 17/16 = 1.06250
+  zone b (group 1): [1011/138784, 1165/138784] = [0.00728,0.00839]  kappa = 7 = 7.00000
+  zone c (group 0): [16835/138784, 25949/138784] = [0.12130,0.18697]  kappa = 8669/137680 = 0.06296
+  zone d (group 1): [17271/138784, 1/8] = [0.12445,0.12500]  kappa = 7 = 7.00000
+  h_far = 539/138784 = 0.003884;  M minors 0.5938 3.7051 0.001288;  c1 = 63/8
+  radius r = h_far/c1 = 77/156132 = 0.000493

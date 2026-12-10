@@ -1,0 +1,2 @@
+a=2: J(g*) = 0.0064876  (1/(aD) = 0.0064935);  J(decreasing rearrangement of g*) = 0.0066338
+random step profiles: decreasing rearrangement did not increase J in 20/30 cases

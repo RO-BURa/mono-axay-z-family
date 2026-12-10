@@ -1,0 +1,30 @@
+# 4x+4y=z: plain SDP on nu2:32:4:16 (fine 1/128 on [0,1/4] but z-grid 1/16 instead of 1/32, i.e. NOT aligned with s -> 4s)
+# compare: aligned grid nu:32:4 reaches F >= 0.00010986 (= F* = 1/9104 up to solver accuracy)
+relevant vars 82/94, |Omega| = 5/4, RAD = 0, bound (|Omega|-2RAD)^2 = 1.562500
+4x+4y=1z  nu2:32:4:16:16/569,18/569,142/569: L=4, m=47, cut terms=162 (0s)
+conic program: 4251 variables, 4037 fixed rows, PSD dimension 82 (0s)
+  round 0: triangles 0  status Solved  F >= -0.007241942929  [23s] saved certD_4_4_1_r0.json
+    violated 86681 (worst -5.00e-01); kept 0; adding 15000
+  round 1: triangles 15000  status AlmostSolved  F >= -0.000515980984  [101s] saved certD_4_4_1_r0.json
+    violated 45789 (worst -4.96e-01); kept 15000; adding 15000
+  round 2: triangles 30000  status Solved  F >= 0.000052380439  [163s] saved certD_4_4_1_r0.json
+    violated 14509 (worst -5.27e-02); kept 21899; adding 14509
+  round 3: triangles 36408  status Solved  F >= 0.000065519039  [186s] saved certD_4_4_1_r0.json
+    violated 1229 (worst -4.57e-02); kept 36064; adding 1229
+
+# 4x+4y=z: nu:24:4 (aligned, fine 1/96) vs the same grid plus extra points next to the breakpoints
+# nu:24:4                      -> F >= 0.000109517 (converged)
+# nu:24:4 + 9 extra points    -> F >= 0.000109525 (scaled objective, round 4) : no gain
+relevant vars 88/106, |Omega| = 5/4, RAD = 0, bound (|Omega|-2RAD)^2 = 1.562500
+4x+4y=1z  nu:24:4:16/569,18/569,142/569,13/500,27/1000,33/1000,17/500,9/250,249/1000,2493/10000,2497/10000: L=4, m=53, cut terms=174 (1s)
+conic program: 4832 variables, 4367 fixed rows, PSD dimension 88 (1s)
+  round 0: triangles 0  status Solved  F >= -0.007244198962  [33s] saved certD_4_4_1_r0.json
+    violated 108308 (worst -5.00e-01); kept 0; adding 15000
+  round 1: triangles 15000  status Solved  F >= -0.000628096316  [133s] saved certD_4_4_1_r0.json
+    violated 73311 (worst -4.92e-01); kept 10011; adding 15000
+  round 2: triangles 25011  status Solved  F >= 0.000047646855  [156s] saved certD_4_4_1_r0.json
+    violated 36969 (worst -2.68e-01); kept 20243; adding 15000
+  round 3: triangles 35243  status Solved  F >= 0.000109465707  [234s] saved certD_4_4_1_r0.json
+    violated 23468 (worst -3.67e-01); kept 35216; adding 15000
+  round 4: triangles 50216  status Solved  F >= 0.000109525181  [301s] saved certD_4_4_1_r0.json
+    violated 6243 (worst -3.43e-04); kept 49950; adding 6243

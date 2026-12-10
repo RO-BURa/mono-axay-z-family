@@ -1,0 +1,3 @@
+a=2: 59 perturbations within the radius 1/(3D) = 4.33e-03; min M - M* = 4.827e-07 (>= 0)
+a=3: 12 perturbations within the radius 1/(3D) = 1.35e-03; min M - M* = 1.367e-07 (>= 0)
+a=4: 1 perturbations within the radius 1/(3D) = 5.86e-04; min M - M* = 8.766e-05 (>= 0)

@@ -1,0 +1,21 @@
+a = 16:  8a^3/D = 0.9705873641
+   window half-width 1/(4a^3) half       : 8a^2 J - 8a^3/D =  7.153e-06   (A1 re-optimised)
+   window half-width 1/(4a^3) alternating: 8a^2 J - 8a^3/D =  5.364e-06   (A1 re-optimised)
+   window half-width 1/(4a^2) half       : 8a^2 J - 8a^3/D =  1.831e-03   (A1 re-optimised)
+   window half-width 1/(4a^2) alternating: 8a^2 J - 8a^3/D =  1.373e-03   (A1 re-optimised)
+   window half-width 1/(4a^1) half       : 8a^2 J - 8a^3/D =  4.688e-01   (A1 re-optimised)
+   window half-width 1/(4a^1) alternating: 8a^2 J - 8a^3/D =  3.516e-01   (A1 re-optimised)
+a = 64:  8a^3/D = 0.9923076887
+   window half-width 1/(4a^3) half       : 8a^2 J - 8a^3/D =  2.934e-08   (A1 re-optimised)
+   window half-width 1/(4a^3) alternating: 8a^2 J - 8a^3/D =  2.200e-08   (A1 re-optimised)
+   window half-width 1/(4a^2) half       : 8a^2 J - 8a^3/D =  1.202e-04   (A1 re-optimised)
+   window half-width 1/(4a^2) alternating: 8a^2 J - 8a^3/D =  9.012e-05   (A1 re-optimised)
+   window half-width 1/(4a^1) half       : 8a^2 J - 8a^3/D =  4.922e-01   (A1 re-optimised)
+   window half-width 1/(4a^1) alternating: 8a^2 J - 8a^3/D =  3.691e-01   (A1 re-optimised)
+a = 256:  8a^3/D = 0.9980544747
+   window half-width 1/(4a^3) half       : 8a^2 J - 8a^3/D =  1.160e-10   (A1 re-optimised)
+   window half-width 1/(4a^3) alternating: 8a^2 J - 8a^3/D =  8.697e-11   (A1 re-optimised)
+   window half-width 1/(4a^2) half       : 8a^2 J - 8a^3/D =  7.600e-06   (A1 re-optimised)
+   window half-width 1/(4a^2) alternating: 8a^2 J - 8a^3/D =  5.700e-06   (A1 re-optimised)
+   window half-width 1/(4a^1) half       : 8a^2 J - 8a^3/D =  4.980e-01   (A1 re-optimised)
+   window half-width 1/(4a^1) alternating: 8a^2 J - 8a^3/D =  3.735e-01   (A1 re-optimised)

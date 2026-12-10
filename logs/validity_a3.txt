@@ -1,0 +1,13 @@
+trial 0 (mode 0): F(g) = +5.454648e-02   relaxation lower bound = +4.499716e-02   slack +9.549e-03
+trial 1 (mode 1): F(g) = +2.123555e-03   relaxation lower bound = +1.703288e-03   slack +4.203e-04
+trial 2 (mode 2): F(g) = +4.431923e-02   relaxation lower bound = +3.926301e-02   slack +5.056e-03
+trial 3 (mode 0): F(g) = +5.454242e-02   relaxation lower bound = +4.616010e-02   slack +8.382e-03
+trial 4 (mode 1): F(g) = +5.047164e-03   relaxation lower bound = +4.287503e-03   slack +7.597e-04
+trial 5 (mode 2): F(g) = +3.272011e-02   relaxation lower bound = +2.702054e-02   slack +5.700e-03
+trial 6 (mode 0): F(g) = +5.629493e-02   relaxation lower bound = +4.702796e-02   slack +9.267e-03
+trial 7 (mode 1): F(g) = +4.073639e-03   relaxation lower bound = +3.002647e-03   slack +1.071e-03
+trial 8 (mode 2): F(g) = +3.839116e-02   relaxation lower bound = +3.178607e-02   slack +6.605e-03
+trial 9 (mode 0): F(g) = +5.572730e-02   relaxation lower bound = +4.536973e-02   slack +1.036e-02
+trial 10 (mode 1): F(g) = +6.138256e-03   relaxation lower bound = +4.971833e-03   slack +1.166e-03
+trial 11 (mode 2): F(g) = +3.789192e-02   relaxation lower bound = +3.147569e-02   slack +6.416e-03
+all 12 trials satisfy F(g) >= T + C + x^T Q x  (min slack 4.203e-04)

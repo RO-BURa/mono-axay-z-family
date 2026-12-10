@@ -1,0 +1,14 @@
+relevant vars 70/86, |Omega| = 4/3, RAD = 0, bound (|Omega|-2RAD)^2 = 1.777778
+3x+3y=1z  nu:24:3:12/247,14/247,82/247: L=3, m=43, N=86, cut terms=122 (0s)
+compact SDP on the 70 relevant variables
+  zeta=1.8170e-11  initial: F >= -0.0107114319  M/n^2 >= -0.002677858  [24s] saved certD_3_3_1_r0.json
+  round 0: viol=53651 worst=-5.00e-01 total=20000  F >= 0.00051142  (F-1/154 = -5.982e-03)  [67s] saved certD_3_3_1_r0.json
+  round 1: viol=8916 worst=-4.94e-01 total=28559  F >= 0.00059928  (F-1/154 = -5.894e-03)  [81s] saved certD_3_3_1_r0.json
+  round 2: viol=23 worst=-2.35e-06 total=28229  F >= 0.00059927  (F-1/154 = -5.894e-03)  [79s] saved certD_3_3_1_r0.json
+
+relevant vars 70/86, |Omega| = 4/3, RAD = 5/494, bound (|Omega|-2RAD)^2 = 1.724206
+3x+3y=1z  nu:24:3:12/247,14/247,82/247: L=3, m=43, N=86, cut terms=122 (0s)
+compact SDP on the 70 relevant variables
+seeded 28229 triangles from seed_plain.json
+  zeta=4.7264e-04  initial: F >= 0.0006158429  M/n^2 >= 0.000153961  [78s] saved certD_3_3_1_r5-494.json
+  converged

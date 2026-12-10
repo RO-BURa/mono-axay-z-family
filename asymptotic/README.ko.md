@@ -1,0 +1,84 @@
+[English](README.md) | **한국어**
+
+# ax + ay = z — a → ∞ 점근 정리 (증명 완성)
+
+## 결과
+
+M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 개수의 최솟값입니다.
+
+    lim_{a→∞} 8a⁶ · liminf_n M_a(n)/n² = lim_{a→∞} 8a⁶ · limsup_n M_a(n)/n² = 1.
+
+**명시적 형태.** 정수 a ≥ 65536과 모든 n에 대해
+
+    (1 − 800/a) · n²/(8a⁶) − 4n  ≤  M_a(n)  ≤  n²/(8a⁶)
+
+입니다. 그래서 1 − 800/a − 32a⁶/n ≤ 8a⁶·M_a(n)/n² ≤ 1입니다. **이 부등식 전체가 Lean 4로 기계 검증됐습니다**(별도 저장소 `mono-axay-z-asymptotic-lean4`, sorry 없음, 표준 공리만).
+
+**뜻.**
+- 추측식 n²/(a³D(a)), D = 8a³ + 4a² − 2a + 1은 a → ∞에서 **선두항까지 맞습니다**.
+- 기존에 알려진 것은 상한 n²/(2a⁴)(De Loera 외, tight하지 않음)과 상수 없는 Ω(n²)(Costello–Elvin)입니다. 점근 정리는 참값의 차수가 a⁻⁶이고 상수가 1/8임을 보입니다.
+
+**둘째 항 (새로, [`SECOND_ORDER.md`](SECOND_ORDER.md)).** 배수가 아닌 수를 한 문턱으로 칠한 색칠만 보면(배수와 큰 합의 색은 자유), a ≥ 8192에서 연속 문제의 값이 다음을 만족합니다.
+
+    1 − 1/(2a) − 1.001/a²  ≤  8a²Ĵ  (그 부류의 최솟값 ≤ 8a³/D < 1 − 1/(2a) + 1/(2a²)).
+
+그래서 이 부류에서는 추측식의 둘째 항 −1/(2a)까지 맞습니다. 하한, 맞는 상한 1 − 1/(2a+5), 극한 a(1 − 8a²J_min,문턱) → 1/2를 모두 Lean으로 검증했습니다(`threshold_second_order`, `JminThr_bounds`, `JminThr_second_order`). 모든 색칠에 대한 상한도 8a²J_min ≤ 1 − 1/(2a+5)로 좋아졌습니다(`Jmin_upper_second`). 일반 색칠로 넓히려면 문턱 근처의 흐린 경계를 o(1/a³) 정밀도로 다뤄야 하고, 이것은 아직 열려 있습니다.
+
+**문서.** 전체 증명은 [`PROOF_ASYMPTOTIC.md`](PROOF_ASYMPTOTIC.md)에 있습니다. 영어판은 [`../paper/`](../paper/)의 논문입니다. 증명의 뼈대는 다음과 같습니다.
+- 이산 → 연속 환원(보조정리 0): 3차항 상쇄 [u=v=w] = (1−u)(1−v) + w(u+v−1)과 블록 밀도, 오차 3n
+- 2색 상쇄 항등식 RR − BB = 2Q − ω
+- 안정성(보조정리 S): 반쪽 정사각형 제한과 이탈 보조정리로 초등적으로, η = ε²/16
+- 문턱 충전(보조정리 C)
+- 반-빨강 판정으로 중간 문턱 배제(보조정리 H)
+- "넓게 빨강" 배제(보조정리 R)
+- 사다리(보조정리 K)
+- 세 경우로 나눈 본 증명
+
+## 엄밀성
+
+| 부분 | 상태 |
+|---|---|
+| 보조정리 0, S, C, H, R, K, 항등식, 본 증명 | 초등적. 상수까지 적었고(a₀(τ) = max(65536, 800/τ), 이산 오차 4n), 각 단계를 수치로 대조함 |
+| 명제 T (둘째 항, 문턱 부류) | 초등적. Lean으로 검증함(하한 `Asym.threshold_second_order`, 맞는 상한 1 − 1/(2a+5)와 극한 `JminThr_bounds`, `JminThr_second_order`). J(g*) = a/D만 기호 계산(형식화 안 함) |
+| Lean 4 | 전부 기계 검증함 (`mono-axay-z-asymptotic-lean4`, sorry 없음). 최종 명제는 위의 이산 부등식(`Asym.Mmin_bounds`) |
+
+**한계.**
+- 각 a의 정확한 값은 a = 2, 3, 4까지 따로 증명돼 있고(저장소 본문), a ≥ 5는 여전히 열려 있습니다.
+- 상수 65536, 800, 4는 최적이 아닙니다. 독립적인 전문가 검토는 아직 받지 않았습니다.
+
+## 파일
+
+| 파일 | 내용 |
+|---|---|
+| `PROOF_ASYMPTOTIC.md` | 점근 정리의 전체 증명, 엄밀성 표, Lean 청사진 |
+| `asymptotic_checks.py` | 항등식, 보조정리 H의 사슬, 보조정리 R, 보조정리 C의 닫힌 식을 격자 위에서 대조 |
+| `log_asymptotic_checks.txt` | 시드 1, 7, 11, 23의 출력 |
+| `lemmaC_check.py` | 보조정리 C의 구조 가정 없는 중간 형태(a = 6, 10) |
+| `lemmaS_elementary_check.py` | 보조정리 S의 초등적 증명 각 단계(색칠 400개) |
+| `log_lemmaS_elementary_check.txt` | 그 출력 |
+| `charging.py`, `ratio.py` | 이전 단계의 충전 부등식 (★)과 g*에서의 비율 |
+| `stability_test.py` | 이전 단계의 가중 안정성 시험. 점근 정리는 더 약한 안정성(보조정리 S)만 씀 |
+| `SECOND_ORDER.md` | 둘째 항: 원천(정확 계산), 명제 T(문턱 부류)의 증명, 남은 일, 지금 증명의 손실 분해 |
+| `second_order.py`, `log_second_order.txt` | 경계별 효과와 한 매개변수 가족의 정확 계산, 손실 분해 |
+| `threshold_class_check.py`, `log_threshold_class_check.txt` | 명제 T의 부등식 대조 (정확 유리수, 문턱 색칠 10698개) |
+| `fuzzy_check.py`, `log_fuzzy_check.txt` | 흐린 경계 실험 (모두 g*보다 나쁨) |
+
+## 실행 (Python 3 + numpy)
+
+    python3 asymptotic_checks.py 1      # 약 1초
+    python3 lemmaC_check.py 6         # 수 분
+    python3 lemmaS_elementary_check.py   # 약 1초
+    python3 charging.py 4
+    python3 second_order.py              # 수 초
+    python3 threshold_class_check.py 1 2 3 4 5 6 7 8 9 10   # 약 30초
+    python3 fuzzy_check.py               # 1초
+
+## 이전 단계 기록
+
+- **충전 부등식 (★).** 모든 색칠에서 성립합니다.
+
+      Ĵ ≥ (1/a)∫₀^{1/2}[μRR(ζ/a) + 2(1−μ)K] + 2(1−1/a)∫₀^{1/2}(1−q)K.
+
+  이상적 구조에서 1/(4a(2a+1))을 주고, 이것이 보조정리 C의 원형입니다.
+- **블록 귀납 "Lemma F"(먼 파랑 우세).** 반-빨강 판정을 쓰는 보조정리 H로 대체했습니다. 더 짧고 상수가 a와 무관합니다.
+- **보조정리 S의 콤팩트성 증명.** 약-* 콤팩트성, 밀도점, 원 위의 Macbeath–Kneser 부등식을 썼고 η(ε)를 명시하지 못했습니다. 초등적 증명(η = ε²/16)으로 대체했습니다.

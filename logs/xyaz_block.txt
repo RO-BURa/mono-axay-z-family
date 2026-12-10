@@ -1,0 +1,15 @@
+order of the 8 points verified for all k >= 2
+c(k) = 1/(k*(k**3 + 4*k**2 + k + 1))
+c(k) - 1/(k(k^3+4k^2+k+1)) = 0
+4 1/54
+6 1/201
+8 1/532
+10 1/1155
+12 1/2202
+14 1/3829
+
+x+y=4z: value 1/54  == 2/E: True   min change under perturbation +2.143e-10 (>=0: True)
+x+y=6z: value 1/201  == 2/E: True   min change under perturbation +2.063e-11 (>=0: True)
+x+y=8z: value 1/532  == 2/E: True   min change under perturbation +3.754e-12 (>=0: True)
+x+y=10z: value 1/1155  == 2/E: True   min change under perturbation +9.745e-13 (>=0: True)
+x+y=12z: value 1/2202  == 2/E: True   min change under perturbation +3.179e-13 (>=0: True)

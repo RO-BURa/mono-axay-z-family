@@ -1,0 +1,7 @@
+5x+5y=1z: grid m=75, N=150, cut terms=202; assembly 1s
+self-test (F(g) >= T + C + G^T Q G on random colourings): OK
+g* value F = 4/136375;  r = 0;  (|Omega|-2r)^2 = 36/25;  zeta = 8.527885e-12
+PSD check on the 118 non-vanishing rows; lambda_min before repair -1.33e-05; (a) float Cholesky PD=True; (b) exact residual+Gershgorin PD=True
+PROVEN on the far region (distance >= r from +-g*): F >= 0.000028719070
+   target F* = 4/136375;  F_lower - F* = -6.118186e-07
+FAR REGION: bound below F* -- NOT sufficient

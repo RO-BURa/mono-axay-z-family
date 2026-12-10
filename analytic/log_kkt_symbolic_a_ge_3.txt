@@ -1,0 +1,4 @@
+order for all a >= 3: 0 < 1/(aD) < 1/D < al/a^2 < al/a < be/a < ga/a^2 < 1/a^2 < al < be < (1-be)/a < (1-al)/a < ga/a < 1/a < 1-be < 1-al < ga < 1
+Lam sign conditions (q* = red on [0,be), blue after): PROVEN for all a >= 3
+piece memberships proven symbolically: 33
+dM/drho sign conditions: PROVEN for all a >= 3

@@ -1,0 +1,4 @@
+min (E - E^h)                    = +0.00e+00
+max |E^h - (M_B^2 - Phi)|         = 1.25e-04   (grid error O(h)=0.0005)
+min (EL bound - Phi)             = -1.21e-04
+min (4 sqrt(E^h) - min(D_R,D_B)) = +0.00e+00

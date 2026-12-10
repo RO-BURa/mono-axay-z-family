@@ -1,0 +1,6 @@
+a=1: D=11  Mono=1/11  1/(aD)=1/11  equal=True  coupling ok=True  R=5/11  Nxy=39/242  Nxz=30/121
+a=2: D=77  Mono=1/154  1/(aD)=1/154  equal=True  coupling ok=True  R=37/154  Nxy=513/3388  Nxz=1159/3388
+a=3: D=247  Mono=1/741  1/(aD)=1/741  equal=True  coupling ok=True  R=121/741  Nxy=44855/366054  Nxz=68839/183027
+a=4: D=569  Mono=1/2276  1/(aD)=1/2276  equal=True  coupling ok=True  R=281/2276  Nxy=259791/2590088  Nxz=1034115/2590088
+a=5: D=1091  Mono=1/5455  1/(aD)=1/5455  equal=True  coupling ok=True  R=541/5455  Nxy=1003239/11902810  Nxz=2472992/5951405
+a=6: D=1861  Mono=1/11166  1/(aD)=1/11166  equal=True  coupling ok=True  R=925/11166  Nxy=3012119/41559852  Nxz=17764085/41559852

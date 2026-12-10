@@ -1,0 +1,145 @@
+% 한국어 요약: "Monochromatic solutions of ax + ay = z: the leading term as a -> infinity, with a formal proof"
+% 빌드: xelatex axay_asymptotic_summary_ko.tex (두 번). fontspec과 Noto Serif/Sans CJK KR 글꼴이 필요하다.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[no-math]{fontspec}
+\setmainfont{Noto Serif CJK KR}
+\setsansfont{Noto Sans CJK KR}
+\setmonofont[Scale=0.92]{Noto Sans Mono CJK KR}
+\XeTeXlinebreaklocale "ko"
+\XeTeXlinebreakskip=0pt plus 1pt
+\frenchspacing
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlist{itemsep=1pt,topsep=2pt,leftmargin=1.6em}
+\linespread{1.08}
+\setlength{\parskip}{3pt}
+
+\theoremstyle{definition}
+% 번호는 영어 원본의 번호를 그대로 쓴다: \begin{pthm}[메모]{정리 1.1}
+\newcommand{\thmxname}{}
+\newtheorem*{thmx}{\thmxname}
+\newenvironment{pthm}[2][]{\renewcommand{\thmxname}{#2}%
+  \if\relax\detokenize{#1}\relax\begin{thmx}\else\begin{thmx}[#1]\fi}{\end{thmx}}
+\renewcommand{\emph}[1]{\textbf{#1}}
+
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\BB}{\mathrm{BB}}
+\newcommand{\cost}{\mathrm{cost}}
+\newcommand{\Jmin}{J_{\min}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{\bfseries $ax+ay=z$의 단색 해: $a\to\infty$에서의 선두항과 둘째 항, 그리고 형식 증명\\[3pt]\large 한국어 요약}
+\author{RO-BURa}
+\date{2026년 12월 10일}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{center}\small
+이 글은 영어 논문 초고 \emph{Monochromatic solutions of $ax+ay=z$: the leading term as $a\to\infty$, with a formal proof}(같은 폴더의 \texttt{axay\_asymptotic.pdf}, 14쪽)의 요약이다. 두 글이 다르면 영어 원본이 기준이며, 정리와 명제의 번호도 원본을 따른다.
+\end{center}
+
+\section{문제와 결과}
+
+$M_a(n)$을 $\{1,\dots,n\}$의 모든 2-색칠에 대한, $ax+ay=z$의 단색 순서 해 $(x,y,z)\in[n]^3$ 개수의 최솟값이라 하자.
+
+\begin{pthm}[주정리]{정리 1.1}
+모든 정수 $a\ge65536$과 모든 $n$에 대해
+\[
+\Bigl(1-\frac{800}{a}\Bigr)\frac{n^2}{8a^6}-4n\;\le\;M_a(n)\;\le\;\frac{n^2}{8a^6}.
+\]
+따라서 $\displaystyle\lim_{a\to\infty}8a^6\liminf_{n\to\infty}\frac{M_a(n)}{n^2}=\lim_{a\to\infty}8a^6\limsup_{n\to\infty}\frac{M_a(n)}{n^2}=1$이다(따름정리 1.2).
+\end{pthm}
+
+\begin{pthm}{추측 1.3}
+모든 정수 $a\ge1$에 대해 $M_a(n)=n^2/(a^3D(a))+O(n)$이다. 여기서 $D(a)=8a^3+4a^2-2a+1$.
+\end{pthm}
+$a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알려진 값과 같다. $a=2,3,4$는 동반 연구에서 증명했다($a=3,4$는 컴퓨터 보조, $a=2$는 Lean으로도 검증). $a^3D(a)=8a^6(1+O(1/a))$이므로 정리 1.1은 이 추측이 선두항까지 맞음을 보인다. 이전에 알려진 것은 상한 $n^2/(2a^4)$(De Loera 외, tight하지 않음)과 상수 없는 $\Omega(n^2)$(Costello–Elvin)이었다.
+
+\textbf{둘째 항(원본 9절).} 아래 연속 모델에서, $a$의 배수가 아닌 수를 문턱 하나로 칠한 색칠(\emph{문턱 색칠}) 전체의 최솟값을 $J_{\min}^{\mathrm{thr}}(a)$라 하자. 그러면 $a\ge8192$에서
+\[
+1-\frac1{2a}-\frac{1.001}{a^2}\;\le\;8a^2J_{\min}^{\mathrm{thr}}(a)\;\le\;1-\frac1{2a+5},
+\qquad\lim_{a\to\infty}a\bigl(1-8a^2J_{\min}^{\mathrm{thr}}(a)\bigr)=\frac12
+\]
+이다. 추측식의 둘째 항 $8a^3/D(a)=1-\frac1{2a}+O(a^{-2})$과 맞는다. 모든 색칠에 대해서도 $8a^2\Jmin(a)\le1-\frac1{2a+5}$이다($a\ge4$).
+
+\textbf{형식 검증.} 정리 1.1과 위의 둘째 항 결과는 모두 Lean~4와 Mathlib으로 검증했다. sorry가 없고 표준 공리만 쓴다. 추측의 최적 색칠 $g^*$의 값 $J(g^*)=a/D(a)$는 기호 계산이며 형식화하지 않았다. 이 값은 위 결과의 증명에 쓰이지 않는다.
+
+\section{연속 모델과 이산 환원}
+
+위치를 $\xi=a^2x/n$으로 잰다. 그러면 덧셈의 항 $x,y$는 $\xi\in[0,a]$에 있고, 합 $\omega=\xi_x+\xi_y$는 $\omega\le a$이며, $z$는 위치 $a\omega$에 있다. 색 밀도(값 $[0,1]$, 빨강의 비율)를 다음과 같이 둔다.
+\begin{itemize}
+\item $\mu(\xi)$: $a$의 배수, \ $q(\xi)$: 배수가 아닌 수 ($\xi\in[0,a]$), \ $\rho(\omega)$: $z$로만 쓰이는 배수 ($\omega\in(1,a]$).
+\item 항의 빨강 밀도 $r=\mu/a+(1-1/a)q$, \ $\RR(\omega)=\int_0^\omega r(\xi)r(\omega-\xi)\,d\xi$, \ $\BB$는 $1-r$로 같은 식.
+\item $\cost(\omega)=c\,\RR+(1-c)\BB$. 여기서 $\omega\le1$이면 $c=\mu(a\omega)$(\emph{결합된 합}), $\omega>1$이면 $c=\rho(\omega)$(\emph{자유로운 합})이다. \ $J=\int_0^a\cost$.
+\end{itemize}
+
+\begin{pthm}[이산 → 연속]{보조정리 2.3}
+$n=a^2m$이고 색칠에서 블록 평균으로 만든 계단 밀도를 쓰면 $m^2J\le\#\mathrm{mono}+3n$이다. 따라서 $M_a(n)\ge\frac{n^2}{a^4}\Jmin-4n$이다.
+\end{pthm}
+핵심은 3차항 상쇄 $[u=v=w]=(1-u)(1-v)+w(u+v-1)$이다. 상한은 ``앞 절반 빨강'' 색칠($\mu=q=1$ on $[0,\frac12]$, $\rho=1$)에서 오고, $J=1/(8a^2)$이다(명제 2.1). 이산으로는 $[1,n/(2a^2)]\cup(n/a,n]$을 빨강으로 칠한다(명제 2.2). 그래서 정리 1.1은 다음 연속 정리로 귀결된다.
+
+\begin{pthm}[특수한 경우]{정리 2.4}
+$a\ge65536$이면 모든 색칠에서 $8a^2J\ge1-800/a$이다.
+\end{pthm}
+
+\section{하한 증명의 흐름}
+
+괄호 안의 번호는 원본의 번호이고, 글자 S, C, H, R, K는 한국어 증명 문서와 Lean에서 쓰는 이름이다.
+\begin{enumerate}
+\item \textbf{2색 상쇄 항등식} $\RR-\BB=2Q-\omega$ ($Q(\omega)=\int_0^\omega r$). 한 합에서 빨강과 파랑 중 무엇이 싼지를 ``$Q$가 절반을 넘는가''로 판정한다.
+\item \textbf{안정성(보조정리 4.1, S).} $E_X(q)=\int_0^X\min(\RR_q,\BB_q)\le\frac{\varepsilon^2}{16}X^2$이면 $q$는 $[0,X/2]$에서 어떤 문턱 함수와 $L^1$ 거리 $\varepsilon X$ 이내다. 쌍을 반쪽 정사각형 $[0,X/2]^2$로 제한하고, 누적량 $P=2Q-t$의 ``골''과 ``봉우리''가 서로의 자리를 빼앗는다는 이탈 보조정리(4.2)로 초등적으로 증명한다. 또 $E_X(q)\le2J$이다.
+\item \textbf{문턱 충전(보조정리 5.1, C).} 문턱 $B$ 아래의 배수 $t$는 빨강이면 아주 작은 합 $t/a$의 비용 $t/a^2$를, 파랑이면 중간 합 $[B,2B]$의 비용 $\frac2a(B-t)$를 낸다. 점별 최솟값을 적분하면 $\int_0^B\min\bigl(\frac t{a^2},\frac2a(B-t)\bigr)dt=\frac{B^2}{a(2a+1)}$이다. 오차가 없고 $B=\frac12$이면 이것은 $8a^2J\ge\frac{2a}{2a+1}$을 준다.
+\item \textbf{배제(보조정리 5.2, 5.3; H, R).} 문턱이 중간에 있거나, 빨강 구간이 너무 넓으면 $a$와 무관한 상수 비용이 든다.
+\item \textbf{사다리(보조정리 6.1, K)와 세 경우(원본 7절).} 척도를 올리며 문턱을 따라간다. 문턱이 $\frac12$ 근처이면 C, 중간이면 H, $0$ 근처이면 색 교환 후 K와 C 또는 R을 쓴다. 오차를 모두 모으면 $8a^2J\ge1-800/a$이다.
+\end{enumerate}
+상수 $800$의 대부분은 문턱 위치($400/a$), 배수 오차의 거친 상한($110/a$), 사다리($48/a$)에서 온다. 참된 둘째 항은 $1/(2a)$뿐이다.
+
+\section{둘째 항}
+
+\textbf{원천.} 반쪽 빨강 색칠에서 배수의 첫 경계만 $\frac12-\delta$로 옮기면, 작은 $\delta$에서 정확히 $8a^2J=1-4\delta+(8a+12)\delta^2$이다. $\delta=\frac1{4a+6}$에서 최솟값 $1-\frac1{2a+3}$을 갖는다. 배수가 아닌 수의 경계나 배수의 마지막 경계는 혼자 움직여서는 $1$ 아래로 내려가지 않는다. 곧 $-1/(2a)$는 보조정리 5.1(C)의 ``작은 합 대 중간 합'' 맞바꿈에서 나온다.
+
+\begin{pthm}{명제 9.1}
+$q=\one_{(-\infty,1/2)}$, $\mu=\one_{(-\infty,1/2-\delta)}$, $\rho=1$ ($0<\delta\le\frac14$, $a\ge4$)이면 $8a^2J\le(1-2\delta)^2+(8a+16)\delta^2$이다. $\delta=\frac1{4a+10}$에서 이 값은 $1-\frac1{2a+5}$이다.
+\end{pthm}
+
+\begin{pthm}{명제 9.2}
+$a\ge8192$이고 $q$가 문턱 함수($\one_{[0,B)}$ 또는 $\one_{[B,a]}$)이면, $\mu$와 $\rho$가 무엇이든 $8a^2J\ge1-\frac1{2a}-\frac{1.001}{a^2}$이다.
+\end{pthm}
+증명은 서로소인 다섯 창(아주 작은 합, 그다음 작은 합, 중간 합 $[B,2B]$, 그리고 $B<\frac12$일 때 결합된 합 $[2B,1]$과 자유로운 합 $[2aB,a]$)에서 비용을 따로 센다. 그다음 배수의 점별 최솟값을 오차 $O(a^{-4})$로 적분한다. 문턱 위치의 손실은 반-빨강 결손 $2\delta^2(1-\frac1a)^2(1-\frac1{2a})^2$이 갚는다.
+
+\textbf{남은 일.} 일반 색칠로 넓히려면 임의의 $q$를 문턱 함수로 바꾸는 비용을 $o(a^{-3})$으로 잡아야 한다. 보조정리 4.1(S)는 거리 $O(1/a)$만 준다. 블록 깊숙한 결함은 질량에 비례하는 비용이 들므로, 어려운 곳은 문턱 근처의 흐린 경계이다. 정확 계산에서 폭 $2w$의 흐림은 $J$를 약 $w^2$만큼 올렸고, $g^*$보다 나은 경우는 없었다.
+
+\section{Lean 형식화}
+
+저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 24개 파일, 약 5600줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}}
+\toprule
+내용 & Lean 이름 \\
+\midrule
+정리 1.1, 따름정리 1.2 & \texttt{Mmin\_bounds}, \texttt{Mmin\_ratio}, \texttt{Mmin\_limit} \\
+보조정리 2.3 (이산 → 연속) & \texttt{mono\_decomp}, \texttt{disc\_reduction} \\
+정리 2.4 (연속 하한) & \texttt{asymptotic\_lower\_explicit}, \texttt{asymptotic\_rate} \\
+명제 2.1, 2.2; $8a^2\Jmin\to1$ & \texttt{J\_half}, \texttt{disc\_upper}; \texttt{Jmin\_bounds}, \texttt{Jmin\_limit} \\
+보조정리 4.1, 5.1--5.3, 6.1 (S, C, H, R, K) & \texttt{lemmaS\_explicit}, \texttt{lemmaC}, \texttt{lemmaH}, \texttt{lemmaR}, \texttt{ladder} \\
+명제 9.1, 전체 상한 & \texttt{J\_shift\_opt}, \texttt{Jmin\_upper\_second} \\
+명제 9.2 & \texttt{threshold\_second\_order}(파랑 먼저: \texttt{\_blue}) \\
+문턱 부류의 경계와 극한 $\frac12$ & \texttt{JminThr\_bounds}, \texttt{JminThr\_second\_order} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{더 읽을거리}
+\begin{itemize}
+\item 전체 증명(영어): \texttt{paper/axay\_asymptotic.pdf}.
+\item 전체 증명(한국어, 더 자세함): \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}, 둘째 항은 \texttt{asymptotic/SECOND\_ORDER.md}.
+\item $a=2,3,4$와 추측의 근거: 저장소 \texttt{mono-axay-z-family}의 \texttt{README.ko.md}.
+\end{itemize}
+
+\end{document}

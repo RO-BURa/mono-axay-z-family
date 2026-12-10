@@ -1,0 +1,32 @@
+== seed 1
+[1] identity  max|RR-BB-(2Q-om)| = 1.15e-14
+[2] Lemma H  a=10: min over chain Jh>=LB_a>=LB_mid>=LB_closed = -1.082e-15;  min pointwise (cost - RR - bonus) = -6.023e-15;  branches b1/b2 = 9/27;  min 8a^2 Jh = 78.8  (>>1: middle thresholds are far from optimal)
+[2] Lemma H  a=20: min over chain Jh>=LB_a>=LB_mid>=LB_closed = -1.776e-15;  min pointwise (cost - RR - bonus) = -3.719e-15;  branches b1/b2 = 11/40;  min 8a^2 Jh = 210.7  (>>1: middle thresholds are far from optimal)
+[3] Lemma R  a=16: min(Jh - LB) = +1.627e-01;  min Jh = 1.632e-01;  min LB = 1.180e-04  (claim LB >= 1/16384 = 6.104e-05)
+[4] Lemma C  a=6: g*: Jh = 3.12240e-03 (a/D = 3.22407e-03), best closed-form bound 2.84311e-03 at B = 0.498  (ratio 0.911);  min(Jh - bound) over g* + 20 perturbations = +2.793e-04
+[4] Lemma C  a=10: g*: Jh = 1.23433e-03 (a/D = 1.19318e-03), best closed-form bound 1.13557e-03 at B = 0.500  (ratio 0.920);  min(Jh - bound) over g* + 20 perturbations = +9.876e-05
+[4] Lemma C  a=16: g*: Jh = 5.44629e-04 (a/D = 4.73920e-04), best closed-form bound 4.68409e-04 at B = 0.502  (ratio 0.860);  min(Jh - bound) over g* + 20 perturbations = +7.622e-05
+== seed 7
+[1] identity  max|RR-BB-(2Q-om)| = 3.55e-15
+[2] Lemma H  a=10: min over chain Jh>=LB_a>=LB_mid>=LB_closed = -9.714e-16;  min pointwise (cost - RR - bonus) = -7.161e-15;  branches b1/b2 = 9/27;  min 8a^2 Jh = 94.8  (>>1: middle thresholds are far from optimal)
+[2] Lemma H  a=20: min over chain Jh>=LB_a>=LB_mid>=LB_closed = -5.906e-14;  min pointwise (cost - RR - bonus) = -4.552e-15;  branches b1/b2 = 13/34;  min 8a^2 Jh = 97.8  (>>1: middle thresholds are far from optimal)
+[3] Lemma R  a=16: min(Jh - LB) = +9.683e-02;  min Jh = 9.702e-02;  min LB = 1.235e-04  (claim LB >= 1/16384 = 6.104e-05)
+[4] Lemma C  a=6: g*: Jh = 3.12240e-03 (a/D = 3.22407e-03), best closed-form bound 2.84311e-03 at B = 0.498  (ratio 0.911);  min(Jh - bound) over g* + 20 perturbations = +2.793e-04
+[4] Lemma C  a=10: g*: Jh = 1.23433e-03 (a/D = 1.19318e-03), best closed-form bound 1.13557e-03 at B = 0.500  (ratio 0.920);  min(Jh - bound) over g* + 20 perturbations = +9.876e-05
+[4] Lemma C  a=16: g*: Jh = 5.44629e-04 (a/D = 4.73920e-04), best closed-form bound 4.68409e-04 at B = 0.502  (ratio 0.860);  min(Jh - bound) over g* + 20 perturbations = +7.622e-05
+== seed 11
+[1] identity  max|RR-BB-(2Q-om)| = 6.88e-15
+[2] Lemma H  a=10: min over chain Jh>=LB_a>=LB_mid>=LB_closed = +1.821e-14;  min pointwise (cost - RR - bonus) = -6.384e-15;  branches b1/b2 = 11/23;  min 8a^2 Jh = 41.7  (>>1: middle thresholds are far from optimal)
+[2] Lemma H  a=20: min over chain Jh>=LB_a>=LB_mid>=LB_closed = +3.553e-15;  min pointwise (cost - RR - bonus) = -3.469e-15;  branches b1/b2 = 9/39;  min 8a^2 Jh = 284.4  (>>1: middle thresholds are far from optimal)
+[3] Lemma R  a=16: min(Jh - LB) = +6.323e-02;  min Jh = 6.362e-02;  min LB = 1.320e-04  (claim LB >= 1/16384 = 6.104e-05)
+[4] Lemma C  a=6: g*: Jh = 3.12240e-03 (a/D = 3.22407e-03), best closed-form bound 2.84311e-03 at B = 0.498  (ratio 0.911);  min(Jh - bound) over g* + 20 perturbations = +2.793e-04
+[4] Lemma C  a=10: g*: Jh = 1.23433e-03 (a/D = 1.19318e-03), best closed-form bound 1.13557e-03 at B = 0.500  (ratio 0.920);  min(Jh - bound) over g* + 20 perturbations = +9.876e-05
+[4] Lemma C  a=16: g*: Jh = 5.44629e-04 (a/D = 4.73920e-04), best closed-form bound 4.68409e-04 at B = 0.502  (ratio 0.860);  min(Jh - bound) over g* + 20 perturbations = +7.622e-05
+== seed 23
+[1] identity  max|RR-BB-(2Q-om)| = 6.22e-15
+[2] Lemma H  a=10: min over chain Jh>=LB_a>=LB_mid>=LB_closed = -8.882e-16;  min pointwise (cost - RR - bonus) = -5.329e-15;  branches b1/b2 = 10/25;  min 8a^2 Jh = 51.0  (>>1: middle thresholds are far from optimal)
+[2] Lemma H  a=20: min over chain Jh>=LB_a>=LB_mid>=LB_closed = -3.952e-14;  min pointwise (cost - RR - bonus) = -4.441e-15;  branches b1/b2 = 17/31;  min 8a^2 Jh = 93.7  (>>1: middle thresholds are far from optimal)
+[3] Lemma R  a=16: min(Jh - LB) = +1.288e-01;  min Jh = 1.291e-01;  min LB = 1.135e-04  (claim LB >= 1/16384 = 6.104e-05)
+[4] Lemma C  a=6: g*: Jh = 3.12240e-03 (a/D = 3.22407e-03), best closed-form bound 2.84311e-03 at B = 0.498  (ratio 0.911);  min(Jh - bound) over g* + 20 perturbations = +2.793e-04
+[4] Lemma C  a=10: g*: Jh = 1.23433e-03 (a/D = 1.19318e-03), best closed-form bound 1.13557e-03 at B = 0.500  (ratio 0.920);  min(Jh - bound) over g* + 20 perturbations = +9.876e-05
+[4] Lemma C  a=16: g*: Jh = 5.44629e-04 (a/D = 4.73920e-04), best closed-form bound 4.68409e-04 at B = 0.502  (ratio 0.860);  min(Jh - bound) over g* + 20 perturbations = +7.622e-05

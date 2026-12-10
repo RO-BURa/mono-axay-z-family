@@ -1,0 +1,9 @@
+1 1/11 1/11 True
+2 1/154 1/154 True
+3 1/741 1/741 True
+4 1/2276 1/2276 True
+random True
+random True
+random True
+random True
+random True

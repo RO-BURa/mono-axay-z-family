@@ -1,0 +1,16 @@
+a=2 trial 0: F-F* = +1.075999e-01   int h|u| + Q = +1.075999e-01   exact equal: True
+a=2 trial 1: F-F* = +8.648592e-02   int h|u| + Q = +8.648592e-02   exact equal: True
+a=2 trial 2: F-F* = +9.867263e-02   int h|u| + Q = +9.867263e-02   exact equal: True
+a=2 trial 3: F-F* = +1.117170e-01   int h|u| + Q = +1.117170e-01   exact equal: True
+a=3 trial 0: F-F* = +3.467568e-02   int h|u| + Q = +3.467568e-02   exact equal: True
+a=3 trial 1: F-F* = +5.608269e-02   int h|u| + Q = +5.608269e-02   exact equal: True
+a=3 trial 2: F-F* = +2.608603e-02   int h|u| + Q = +2.608603e-02   exact equal: True
+a=3 trial 3: F-F* = +4.726634e-02   int h|u| + Q = +4.726634e-02   exact equal: True
+a=4 trial 0: F-F* = +2.924238e-02   int h|u| + Q = +2.924238e-02   exact equal: True
+a=4 trial 1: F-F* = +3.343617e-02   int h|u| + Q = +3.343617e-02   exact equal: True
+a=4 trial 2: F-F* = +5.261264e-02   int h|u| + Q = +5.261264e-02   exact equal: True
+a=4 trial 3: F-F* = +3.914537e-02   int h|u| + Q = +3.914537e-02   exact equal: True
+a=5 trial 0: F-F* = +2.071952e-02   int h|u| + Q = +2.071952e-02   exact equal: True
+a=5 trial 1: F-F* = +2.145143e-02   int h|u| + Q = +2.145143e-02   exact equal: True
+a=5 trial 2: F-F* = +1.539388e-02   int h|u| + Q = +1.539388e-02   exact equal: True
+a=5 trial 3: F-F* = +2.418657e-02   int h|u| + Q = +2.418657e-02   exact equal: True

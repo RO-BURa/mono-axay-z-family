@@ -1,0 +1,45 @@
+# 5x+5y=z, plain SDP (no distance constraint) on nu:40:5 (sdp_clarabel.py, SDP_OBJ_SCALE=100000); seeded with the round-0 triangles of an earlier cvxpy run
+relevant vars 118/150, |Omega| = 6/5, RAD = 0, bound (|Omega|-2RAD)^2 = 1.440000
+5x+5y=1z  nu:40:5:20/1091,22/1091,218/1091: L=5, m=75, cut terms=202 (1s)
+conic program: 8077 variables, 5041 fixed rows, PSD dimension 118 (1s)
+seeded 21327 triangles from seed_r0.json
+  round 0: triangles 21327  status Solved  F >= -0.000512053909  [524s] saved certD_5_5_1_r0.json
+    violated 156589 (worst -3.89e-01); kept 18137; adding 20000
+  round 1: triangles 38137  status Solved  F >= -0.000036692196  [708s] saved certD_5_5_1_r0.json
+    violated 133095 (worst -3.68e-01); kept 31891; adding 20000
+  round 2: triangles 51891  status Solved  F >= 0.000028675838  [896s] saved certD_5_5_1_r0.json
+    violated 56231 (worst -1.34e-03); kept 51618; adding 20000
+  round 3: triangles 71618  status Solved  F >= 0.000028709243  [1135s] saved certD_5_5_1_r0.json
+    violated 12845 (worst -2.71e-05); kept 71612; adding 12845
+  round 4: triangles 84457  status Solved  F >= 0.000028719146  [1129s] saved certD_5_5_1_r0.json
+    violated 14 (worst -2.86e-06); kept 84457; adding 14
+  converged
+
+# same grid with the distance constraint r = 9/4364 (local-lemma radius): far bound stays below F*
+relevant vars 118/150, |Omega| = 6/5, RAD = 9/4364, bound (|Omega|-2RAD)^2 = 1.430118
+5x+5y=1z  nu:40:5:20/1091,22/1091,218/1091: L=5, m=75, cut terms=202 (1s)
+conic program: 8077 variables, 5041 fixed rows, PSD dimension 118 (1s)
+seeded 84457 triangles from seed_plain.json
+  round 0: triangles 84457  status Solved  F >= 0.000028835162  [1094s] saved certD_5_5_1_r9-4364.json
+
+# grid nu:40:5 plus extra points inside the three blurred cells, distance constraint r = 9/4364 (stopped after round 2: converging to the same value)
+relevant vars 126/158, |Omega| = 6/5, RAD = 9/4364, bound (|Omega|-2RAD)^2 = 1.430118
+5x+5y=1z  nu:40:5:20/1091,22/1091,218/1091,161/10000,172/10000,215/10000,23/1000: L=5, m=79, cut terms=224 (1s)
+conic program: 9175 variables, 5603 fixed rows, PSD dimension 126 (1s)
+seeded 84457 triangles from seed_far40.json (remapped from another grid)
+  round 0: triangles 84457  status Solved  F >= -0.000241767731  [1169s] saved certD_5_5_1_r9-4364.json
+    violated 54044 (worst -4.76e-01); kept 81455; adding 15000
+  round 1: triangles 96455  status Solved  F >= 0.000025229814  [1663s] saved certD_5_5_1_r9-4364.json
+    violated 26020 (worst -3.91e-01); kept 95932; adding 15000
+  round 2: triangles 110932  status AlmostSolved  F >= 0.000028679783  [1724s] saved certD_5_5_1_r9-4364.json
+    violated 7583 (worst -2.15e-02); kept 110925; adding 7583
+
+# finer grid nu:48:5 (141 relevant variables): killed by the 6.3 GB memory limit in round 2
+relevant vars 141/180, |Omega| = 6/5, RAD = 0, bound (|Omega|-2RAD)^2 = 1.440000
+5x+5y=1z  nu:48:5:20/1091,22/1091,218/1091: L=5, m=90, cut terms=240 (1s)
+conic program: 11265 variables, 5986 fixed rows, PSD dimension 141 (1s)
+seeded 78801 triangles from seed_from40.json (remapped from another grid)
+  round 0: triangles 78801  status Solved  F >= -0.000918678162  [2090s] saved certD_5_5_1_r0.json
+    violated 150878 (worst -4.99e-01); kept 75036; adding 20000
+  round 1: triangles 95036  status Solved  F >= -0.000045928544  [2570s] saved certD_5_5_1_r0.json
+    violated 138580 (worst -4.78e-01); kept 88151; adding 20000

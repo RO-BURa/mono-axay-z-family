@@ -1,0 +1,19 @@
+3x + 3y = z: plain SDP lower bound (no distance constraint) by grid, after triangle rounds converged.
+target F* = 4/6669 = 0.000599790073
+
+grid                                   cells in [0,1/3]   relevant vars   F >= (plain)
+u:24 + breakpoints (bp:24:...:0)               11                38         -0.00270497
+u:36 + breakpoints (bp:36:...:0)               15                54         -0.00017684
+u:48 + breakpoints (bp:48:...:0)               19                70          0.00055135
+u:72 + breakpoints (bp:72:...:0)               27               102          0.00059926
+nu:24:3 + breakpoints (fine 1/72 on [0,1/3],   27                70          0.00059927
+        coarse 1/24 on [1/3,1])
+
+With the distance constraint r = 5/494 (local-lemma radius):
+u:72 + breakpoints     far-region bound F >= 0.000613878 (verified exactly)  > F*
+nu:24:3 + breakpoints  far-region bound F >= 0.000615349 (verified exactly)  > F*   <- certificates/certD_3_3_1_far.json
+
+Diagnosis on the u:48 grid (logs of loss_analysis): the SDP optimum there is a "blurred" g* (top eigenvector
+correlation 0.98 with g*, diagonal 0.65-0.95 near the breakpoints) whose relaxation value is lower almost entirely
+through the cut terms of the x-y kernel (s + t <= 1/3): -1.27e-3 relative to g*.  On grids that resolve [0,1/3]
+at step 1/72 this blurring no longer pays and the relaxation is within 5e-7 of F*.

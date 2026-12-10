@@ -1,0 +1,43 @@
+== series in 1/a ==
+  g*            8a^3/D               = -1/(2*a**3) + 1/(2*a**2) - 1/(2*a) + 1 + O(a**(-4), (a, oo))
+  Lemma C ideal 2a/(2a+1)            = -1/(8*a**3) + 1/(4*a**2) - 1/(2*a) + 1 + O(a**(-4), (a, oo))
+  best threshold 8a^4/(8a^4+2a^2)    = -1/(4*a**2) + 1 + O(a**(-4), (a, oo))
+
+== exact values in the g*-family (f = 8a^2 J) ==
+ a     | half | multiples' first boundary only     | non-mult. boundary only | last boundary only | g* = 8a^3/D
+       |  f   |  f            a(1-f)   xi-shift*a   |  a(1-f)                 |  a(1-f)            |  f            a(1-f)
+     4 | 1    | 0.9090909091 0.363636 0.181818  | 0.000e+00               | 0.000e+00         | 0.8998242531 0.400703
+     8 | 1    | 0.9473684211 0.421053 0.210526  | 0.000e+00               | 0.000e+00         | 0.9444316348 0.444547
+    16 | 1    | 0.9714285714 0.457143 0.228571  | 0.000e+00               | 0.000e+00         | 0.9705873641 0.470602
+    32 | 1    | 0.9850746269 0.477612 0.238806  | 0.000e+00               | 0.000e+00         | 0.9848484279 0.484850
+    64 | 1    | 0.9923664122 0.488550 0.244275  | 0.000e+00               | 0.000e+00         | 0.9923076887 0.492308
+   128 | 1    | 0.9961389961 0.494208 0.247104  | 0.000e+00               | 0.000e+00         | 0.9961240308 0.496124
+   256 | 1    | 0.9980582524 0.497087 0.248544  | 0.000e+00               | 0.000e+00         | 0.9980544747 0.498054
+  1024 | 1    | 0.9995124330 0.499269 0.249634  | 0.000e+00               | 0.000e+00         | 0.9995121951 0.499512
+   (xi-shift*a: optimal shift of the multiples' first boundary, in xi-units, times a; heuristic 1/4)
+   checked exactly: multiples' boundary alone gives f = 1 - 1/(2a+3) at shift 1/(4a+6);
+   the non-multiples' boundary alone and the last boundary alone cannot improve on f = 1 (optimum stays at the half colouring)
+
+== heuristic for the multiples' shift: Delta f = 8a^2 (-delta/(2a^2) + delta^2/a), delta in xi-units ==
+  a=   64 delta=1/8/a   exact Delta f = -5.81359863e-03   heuristic 8a^2(-d/(2a^2)+d^2/a) = -5.85937500e-03
+  a=   64 delta=1/4/a   exact Delta f = -7.62939453e-03   heuristic 8a^2(-d/(2a^2)+d^2/a) = -7.81250000e-03
+  a=   64 delta=1/2/a   exact Delta f =  7.32421875e-04   heuristic 8a^2(-d/(2a^2)+d^2/a) =  0.00000000e+00
+  a= 1024 delta=1/8/a   exact Delta f = -3.66032124e-04   heuristic 8a^2(-d/(2a^2)+d^2/a) = -3.66210938e-04
+  a= 1024 delta=1/4/a   exact Delta f = -4.87565994e-04   heuristic 8a^2(-d/(2a^2)+d^2/a) = -4.88281250e-04
+  a= 1024 delta=1/2/a   exact Delta f =  2.86102295e-06   heuristic 8a^2(-d/(2a^2)+d^2/a) =  0.00000000e+00
+   exact in every case: Delta f = -4 delta + (8a+12) delta^2  =>  delta* = 1/(4a+6),  f = 1 - 1/(2a+3)
+
+== Lemma C (B = 1/2, e0 -> 0) versus g* ==
+  a=    4  Lemma C ideal 2a/(2a+1) = 0.8888888889   g* = 0.8998242531   a^2 (g* - LemmaC) = 0.174966
+  a=   16  Lemma C ideal 2a/(2a+1) = 0.9696969697   g* = 0.9705873641   a^2 (g* - LemmaC) = 0.227941
+  a=   64  Lemma C ideal 2a/(2a+1) = 0.9922480620   g* = 0.9923076887   a^2 (g* - LemmaC) = 0.244231
+  a=  256  Lemma C ideal 2a/(2a+1) = 0.9980506823   g* = 0.9980544747   a^2 (g* - LemmaC) = 0.248541
+  a= 1024  Lemma C ideal 2a/(2a+1) = 0.9995119571   g* = 0.9995121951   a^2 (g* - LemmaC) = 0.249634
+   (difference -> 1/4 * 1/a^2: the two agree to second order)
+
+== where the proof's 800/a goes (tau = 800/a, eps = 2/a, delta = tau/8 = 100/a) ==
+  (1-2 delta)^2   threshold position (Case I vs Case II)        : loses 400/a
+  (1-12 eps)^2    ladder K (threshold c >= (1-12eps) b)         : loses 48/a
+  (1-25eps-5/a)^2 e0 = 5 eps c + c/a in Lemma C                 : loses 110/a
+  2a/(2a+1)       Lemma C itself (the true second-order term)   : loses 1/2/a
+  total first-order loss of the Case I bound: 1117/2/a  (the theorem states 800/a; the rest is slack)

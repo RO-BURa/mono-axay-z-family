@@ -1,0 +1,5 @@
+relevant vars 42/54, |Omega| = 3/2, RAD = 0, bound (|Omega|-2RAD)^2 = 2.250000
+2x+2y=1z  bp:24:8/77,10/77,38/77:0:1/77: L=2, m=27, N=54, cut terms=78 (0s)
+  zeta=1.6888e-11  initial: F >= -0.0081903193  M/n^2 >= -0.002047580  [7s] saved certD_2_2_1_r0.json
+  round 0: viol=11097 worst=-5.00e-01 total=11097  F >= 0.00649349  (F-1/154 = -1.448e-08)  [16s] saved certD_2_2_1_r0.json
+  converged

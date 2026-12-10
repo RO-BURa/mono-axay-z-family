@@ -1,0 +1,5 @@
+a=3 n=180: ILP minimum 3   conjectured colouring 3   n^2/(a^3 D) = 4.86
+a=3 n=240: ILP minimum 6   conjectured colouring 6   n^2/(a^3 D) = 8.64
+a=3 n=300: ILP minimum 10   conjectured colouring 10   n^2/(a^3 D) = 13.50
+a=3 n=360: ILP minimum 14   conjectured colouring 14   n^2/(a^3 D) = 19.43
+a=4 n=640: ILP minimum 6   conjectured colouring 6   n^2/(a^3 D) = 11.25

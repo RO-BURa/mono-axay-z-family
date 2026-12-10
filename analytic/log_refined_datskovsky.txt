@@ -1,0 +1,8 @@
+c=0.0500  DP max J = 0.037812   claimed = 0.037813
+c=0.1000  DP max J = 0.045000   claimed = 0.045000
+c=0.1500  DP max J = 0.052812   claimed = 0.052813
+c=0.1667  DP max J = 0.055590   claimed = 0.055556
+c=0.2000  DP max J = 0.060000   claimed = 0.060000
+c=0.2600  DP max J = 0.062400   claimed = 0.062400
+c=0.3000  DP max J = 0.060000   claimed = 0.060000
+c=0.4000  DP max J = 0.040000   claimed = 0.040000
