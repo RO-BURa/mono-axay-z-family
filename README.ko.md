@@ -1,6 +1,6 @@
 [English](README.md) | **한국어**
 
-# ax + ay = z 족: 단색 해 최솟값 — a = 2, 3, 4와 모든 a ≥ 32768은 증명, 일반 a는 추측
+# ax + ay = z 족: 단색 해 최솟값 — a = 2, 3, 4와 모든 a ≥ 128은 증명, 일반 a는 추측
 
 M_a(n)은 {1,…,n}의 모든 2-색칠에 대해, ax + ay = z의 단색 순서 해 (x, y, z) ∈ [n]³ 개수의 최솟값이다.
 
@@ -10,13 +10,15 @@ M_a(n)은 {1,…,n}의 모든 2-색칠에 대해, ax + ay = z의 단색 순서 �
 
 a = 5: n²/139281 − O(n) ≤ M_5(n) ≤ n²/136375 + O(n).
 
-**정리 (모든 a ≥ 32768; 해석적 증명, `asymptotic/SECOND_ORDER.md` §8, 논문 12절).**
+**정리 (모든 a ≥ 128; 해석적 증명, `asymptotic/SECOND_ORDER.md` §8, 논문 12절).**
 
-    모든 정수 a ≥ 32768에 대해  M_a(n) = n²/(a³·D(a)) + O(n),      D(a) = 8a³ + 4a² − 2a + 1
+    모든 정수 a ≥ 128에 대해  M_a(n) = n²/(a³·D(a)) + O(n),      D(a) = 8a³ + 4a² − 2a + 1
 
-이고, 모든 실수 a ≥ 32768에서 연속 문제의 최솟값은 정확히 J_min(a) = a/D(a)이다. 곧 아래 추측이 a ≥ 32768에서
+이고, 모든 실수 a ≥ 128에서 연속 문제의 최솟값은 정확히 J_min(a) = a/D(a)이다. 곧 아래 추측이 a ≥ 128에서
 성립한다. 하한 M_a(n) ≥ n²/(a³D(a)) − 4n과 등식 J_min(a) = a/D(a)는 Lean으로 전부 검증했다
-(`mono-axay-z-asymptotic-lean4`의 `Asym.Mmin_lower_exact`, `Asym.Jmin_exact`; sorry 없음, 표준 공리만).
+(`mono-axay-z-asymptotic-lean4`의 `Asym.Mmin_lower_exact_128`, `Asym.Jmin_exact_128`; sorry 없음, 표준 공리만).
+처음 증명은 a ≥ 32768이 필요했다. 그 32768은 색칠의 문턱 위치를 잡는 단계에서 상수를 넉넉하게 잡아서 나온 것뿐이었고,
+그 단계를 다시 맞춰 128로 내렸다(`asymptotic/SECOND_ORDER.md` §8.8).
 맞는 상한 M_a(n) ≤ n²/(a³D(a)) + O(n)은 아래 1의 기호 계산이다(모든 a ≥ 2, Lean 아님).
 
 **정리 (a → ∞; 해석적 증명, `asymptotic/`).**
@@ -29,15 +31,15 @@ a = 5: n²/139281 − O(n) ≤ M_5(n) ≤ n²/136375 + O(n).
     (1 − 800/a) · n²/(8a⁶) − 4n  ≤  M_a(n)  ≤  n²/(8a⁶).
 
 이 명제는 가정 없이 Lean 4로 전부 검증됐다(별도 저장소 `mono-axay-z-asymptotic-lean4`, 정리 `Asym.Mmin_bounds`; sorry 없음, 표준 공리만).
-영어 논문 초고(26쪽)와 한국어 요약(4쪽)은 [`paper/`](paper/)에 있다.
+영어 논문 초고(28쪽)와 한국어 요약(4쪽)은 [`paper/`](paper/)에 있다.
 
-**둘째 항과 셋째 항 (중간 단계; `asymptotic/SECOND_ORDER.md` §6–7, 논문 10–11절).** 모든 정수 a ≥ 32768과 모든 n에 대해
+**둘째 항과 셋째 항 (중간 단계; `asymptotic/SECOND_ORDER.md` §6–7, 논문 10–11절).** 모든 정수 a ≥ 128과 모든 n에 대해(처음에는 a ≥ 32768에서 증명했고, 이제 a ≥ 128은 정확한 값에서 따라 나온다)
 
     M_a(n)  ≥  (1 − 1/(2a) + 1/(2a²) − 2/a³) · n²/(8a⁶) − 4n
 
 이고, 연속 문제에서는 1 − 1/(2a) + 1/(2a²) − 2/a³ ≤ 8a²J_min(a) ≤ 4a²/(4a² + 2a − 1)이므로 a²·(8a²J_min − 1 + 1/(2a)) → 1/2이다.
 그래서 아래 추측 8a³/D(a) = 1 − 1/(2a) + 1/(2a²) − …은 모든 색칠에서 셋째 항까지 맞는다. 증명은 문턱을 균형점에서 재고, 거기서는 색칠의 모든 결함이 정확히 일차 비용을 낸다. 셋째 항은 균형점 아래의 파랑 배수가 균형점 위로 밀어낸 빨강의 비용이다. 상한은 두 문턱을 가진 색칠(배수는 [0, A), 나머지 수는 [0, B)에서 빨강)에서 온다.
-Lean으로 검증했다(`mono-axay-z-asymptotic-lean4`의 `Asym.J_third_order`, `Asym.Jmin_third_bounds`, `Asym.Mmin_lower_third`). 둘째 항 하한 1 − 1/(2a) − 1/a³(`Asym.J_second_order`)은 중간 단계이고, 위의 정확한 값 정리가 둘 다 더 날카롭게 만든다.
+Lean으로 검증했다(`mono-axay-z-asymptotic-lean4`의 `Asym.J_third_order`, `Asym.Jmin_third_bounds`, `Asym.Mmin_lower_third`, a ≥ 128판 `Asym.Mmin_lower_third_128`). 둘째 항 하한 1 − 1/(2a) − 1/a³(`Asym.J_second_order`)은 중간 단계이고, 위의 정확한 값 정리가 둘 다 더 날카롭게 만든다.
 
 **문턱 부류의 둘째 항 (이전 결과, 논문 9절).** a의 배수가 아닌 수를 한 문턱으로 칠한 색칠만 보면(배수와 큰 합의 색은 자유), a ≥ 8192에서 정규화된 연속 값이 1 − 1/(2a) − 1.001/a² ≤ 8a²J를 만족한다.
 이 부류의 최솟값은 1 − 1/(2a) + O(1/a²)이어서 추측식 8a³/D(a)와 둘째 항까지 맞고, a·(1 − 8a²J_min,문턱) → 1/2이다.
@@ -59,10 +61,10 @@ Lean으로 검증했다(`mono-axay-z-asymptotic-lean4`의 `Asym.J_third_order`, 
 | 4 | 569 | n²/36416 | **증명 완료** (컴퓨터 보조, 정확한 유리수 검증) |
 | 5 | 1091 | n²/136375 | 하한 n²/139281 증명 (2.1% 차이). 상한 증명. g*가 국소 최소임을 증명 |
 | 6…8 | 1861, 2927, 4337 | | 상한 증명. g*가 국소 최소임을 증명 |
-| 9 … 32767 | | | 상한 증명. g*가 국소 최소(반지름 1/(3D))임을 증명. 하한은 열림 |
-| **모든 a ≥ 32768** | | n²/(a³D) | **증명** (해석적 증명, `asymptotic/SECOND_ORDER.md` §8). 하한과 J_min = a/D는 **Lean 검증**, 상한은 기호 계산 |
+| 9 … 127 | | | 상한 증명. g*가 국소 최소(반지름 1/(3D))임을 증명. 하한은 열림 |
+| **모든 a ≥ 128** | | n²/(a³D) | **증명** (해석적 증명, `asymptotic/SECOND_ORDER.md` §8). 하한과 J_min = a/D는 **Lean 검증**, 상한은 기호 계산 |
 | 모든 a ≥ 2 | | | 상한 증명 (기호 계산). g*가 KKT 조건과 국소 최적성(반경 1/(3D))을 만족함을 기호적으로 증명 (`analytic/`) |
-| a → ∞ | ≈ 8a³ | (1+o(1))·n²/(8a⁶) | **선두항 증명** (해석적 증명, `asymptotic/`). a ≥ 65536에서 오차 800/a 이내. **Lean으로 전부 검증** (`mono-axay-z-asymptotic-lean4`). 둘째·셋째 항을 모든 색칠에서 증명(`asymptotic/SECOND_ORDER.md` §6–7)한 뒤, a ≥ 32768에서 **정확한 값** J_min = a/D(§8). 모두 Lean 검증 |
+| a → ∞ | ≈ 8a³ | (1+o(1))·n²/(8a⁶) | **선두항 증명** (해석적 증명, `asymptotic/`). a ≥ 65536에서 오차 800/a 이내. **Lean으로 전부 검증** (`mono-axay-z-asymptotic-lean4`). 둘째·셋째 항을 모든 색칠에서 증명(`asymptotic/SECOND_ORDER.md` §6–7)한 뒤, a ≥ 128에서 **정확한 값** J_min = a/D(§8). 모두 Lean 검증 |
 
 **최적 색칠 g*.** D = D(a)이고, 위치는 n에 대한 비율이다.
 - a의 배수: [4a/D, (8a²+4a−2)/D) 구간에서만 파랑이고, 나머지는 빨강이다.
@@ -125,7 +127,7 @@ Lean으로 검증했다(`mono-axay-z-asymptotic-lean4`의 `Asym.J_third_order`, 
 - 섭동 δ가 ‖δρ‖₁ + (1−1/a)‖δq‖₁ ≤ 1/(3D)이면 M(g* + δ) ≥ 1/(aD)이다. 2번의 국소 보조정리(a = 2…8)를 모든 a로 넓힌 것이다.
 - Datskovsky 식 짝짓기, 라그랑지안, 완화로 전역 증명을 시도한 기록(모두 실패, 이유 포함)도 있다. 자세한 것은 `analytic/README.md`.
 
-### 6. a → ∞와 a ≥ 32768의 정확한 값 (`asymptotic/`)
+### 6. a → ∞와 a ≥ 128의 정확한 값 (`asymptotic/`)
 - 위의 정리 (a → ∞)이다. 컴퓨터 계산이 필요 없는 해석적 증명이고, 전문은 `asymptotic/PROOF_ASYMPTOTIC.md`에 있다. 영어 논문 초고는 `paper/axay_asymptotic.pdf`(LaTeX 원본 포함), 한국어 요약은 `paper/axay_asymptotic_summary_ko.pdf`다.
 - 핵심 도구는 넷이다.
   - 2색 상쇄 항등식 RR − BB = 2Q − ω (Q는 빨강 누적량). 어느 합에서 빨강과 파랑 중 무엇이 싼지를 "Q가 절반을 넘는가"로 정한다.
@@ -133,11 +135,11 @@ Lean으로 검증했다(`mono-axay-z-asymptotic-lean4`의 `Asym.J_third_order`, 
   - 문턱 충전: 0 근처의 배수 하나는 "작은 합 빨강"이나 "중간 합 파랑" 중 하나의 비용을 낸다. 문턱이 ½ 근처일 때 정확히 1/(8a²)을 준다.
   - 중간 문턱과 "너무 넓은 빨강"은 a와 무관한 상수 비용이 들어 배제된다.
 - 상수가 명시된다. a₀(τ) = max(65536, 800/τ)이고, a ≥ 65536이면 1 − 800/a ≤ 8a²·J_min(a) ≤ 1이다. 상한 쪽은 "앞 절반 빨강" 색칠([1, n/(2a²)] ∪ (n/a, n]을 빨강)이 n²/(8a⁶) + O(n)을 준다.
-- 한계: 점근 정리 자체는 각 a의 정확한 값을 주지 않는다(a ≥ 32768의 정확한 값은 마지막 항목). 상수 65536, 800은 최적이 아니다. 독립 검토는 아직 없다.
+- 한계: 점근 정리 자체는 각 a의 정확한 값을 주지 않는다(a ≥ 128의 정확한 값은 마지막 항목). 상수 65536, 800은 최적이 아니다. 독립 검토는 아직 없다.
 - Lean: 이산 정리 (1 − 800/a)n²/(8a⁶) − 4n ≤ M_a(n) ≤ n²/(8a⁶)까지 전부 기계 검증했다(별도 저장소 `mono-axay-z-asymptotic-lean4`, sorry 없음, 표준 공리만). 이산 환원(보조정리 0), 보조정리 S, C, H, R, 사다리, 본 증명, 상한 색칠이 모두 들어 있다.
-- 둘째 항(`asymptotic/SECOND_ORDER.md` §6): a ≥ 32768이면 모든 색칠에서 8a²J ≥ 1 − 1/(2a) − 1/a³이고, 이산으로는 M_a(n) ≥ (1 − 1/(2a) − 1/a³)n²/(8a⁶) − 4n이다. 안정성은 척도 a에서 한 번만 쓴다. 그다음 문턱을 균형점 c([0, 2c]의 빨강 질량이 정확히 c)에서 재면, 반쪽 정사각형 하한이 항등식이 되어 모든 결함에 c까지 거리의 두 배를 정확히 매긴다. Lean으로 검증했고(`Bal1`–`Bal7`), 정확한 유리수 계산으로 단계마다 대조했다(`asymptotic/balanced_check.py`).
-- 셋째 항(`asymptotic/SECOND_ORDER.md` §7): a ≥ 32768이면 모든 색칠에서 8a²J ≥ 1 − 1/(2a) + 1/(2a²) − 2/a³이고, 이산으로는 M_a(n) ≥ (1 − 1/(2a) + 1/(2a²) − 2/a³)n²/(8a⁶) − 4n이다. 균형점에서는 c 위의 빨강 질량이 c 아래의 파랑 질량과 같다. 그래서 둘째 항에 필요한 파랑 배수가 c 위로 빨강을 밀어내고, 그 일차 비용이 셋째 항이다. 두 문턱 색칠이 정확히 8a²J = 4a²/(4a² + 2a − 1)을 주므로 셋째 항은 1/(2a²)이다. Lean으로 검증했고(`Bal8`–`Bal11`), 정확한 유리수 계산으로도 대조했다(`asymptotic/third_check.py`).
-- **정확한 값**(`asymptotic/SECOND_ORDER.md` §8): 실수 a ≥ 32768이면 모든 색칠에서 J ≥ a/D이고 g*가 a/D를 주므로 J_min(a) = a/D이다. 이산으로는 M_a(n) ≥ n²/(a³D) − 4n이다. 셋째 항의 증명을 세 곳 다듬었다. 균형점 c 위의 빨강은 비배수라 밀도가 1 − 1/a 이하이고, [c, 2c]와 [2c, 1]의 빨강 배수는 빨강 합의 항 W₀가 따로 갚으며, g*의 빨강 꼬리가 만드는 바깥 빨강 쌍은 삼각형 Fubini로 정확히 센다. 그러면 하한 c²/((a+1)(2a−1)) + a(1 − 2c)²/(2a+1)의 최솟값이 정확히 a/D이고, 그 최솟값은 g*의 균형점에서 나온다. 나머지 경우는 8a²J ≥ 1이다. Lean으로 검증했고(`Bal12`–`Bal16`: `J_exact`, `Jmin_exact`, `Mmin_lower_exact`, `J_star_opt`), 정확한 유리수 계산으로도 대조했다(`asymptotic/exact_check.py`).
+- 둘째 항(`asymptotic/SECOND_ORDER.md` §6): a ≥ 32768이면(정확한 값의 따름으로 a ≥ 128에서도) 모든 색칠에서 8a²J ≥ 1 − 1/(2a) − 1/a³이고, 이산으로는 M_a(n) ≥ (1 − 1/(2a) − 1/a³)n²/(8a⁶) − 4n이다. 안정성은 척도 a에서 한 번만 쓴다. 그다음 문턱을 균형점 c([0, 2c]의 빨강 질량이 정확히 c)에서 재면, 반쪽 정사각형 하한이 항등식이 되어 모든 결함에 c까지 거리의 두 배를 정확히 매긴다. Lean으로 검증했고(`Bal1`–`Bal7`), 정확한 유리수 계산으로 단계마다 대조했다(`asymptotic/balanced_check.py`).
+- 셋째 항(`asymptotic/SECOND_ORDER.md` §7): a ≥ 32768이면(정확한 값의 따름으로 a ≥ 128에서도) 모든 색칠에서 8a²J ≥ 1 − 1/(2a) + 1/(2a²) − 2/a³이고, 이산으로는 M_a(n) ≥ (1 − 1/(2a) + 1/(2a²) − 2/a³)n²/(8a⁶) − 4n이다. 균형점에서는 c 위의 빨강 질량이 c 아래의 파랑 질량과 같다. 그래서 둘째 항에 필요한 파랑 배수가 c 위로 빨강을 밀어내고, 그 일차 비용이 셋째 항이다. 두 문턱 색칠이 정확히 8a²J = 4a²/(4a² + 2a − 1)을 주므로 셋째 항은 1/(2a²)이다. Lean으로 검증했고(`Bal8`–`Bal11`), 정확한 유리수 계산으로도 대조했다(`asymptotic/third_check.py`).
+- **정확한 값**(`asymptotic/SECOND_ORDER.md` §8): 실수 a ≥ 128이면 모든 색칠에서 J ≥ a/D이고 g*가 a/D를 주므로 J_min(a) = a/D이다. 이산으로는 M_a(n) ≥ n²/(a³D) − 4n이다. 셋째 항의 증명을 세 곳 다듬었다. 균형점 c 위의 빨강은 비배수라 밀도가 1 − 1/a 이하이고, [c, 2c]와 [2c, 1]의 빨강 배수는 빨강 합의 항 W₀가 따로 갚으며, g*의 빨강 꼬리가 만드는 바깥 빨강 쌍은 삼각형 Fubini로 정확히 센다. 그러면 하한 c²/((a+1)(2a−1)) + a(1 − 2c)²/(2a+1)의 최솟값이 정확히 a/D이고, 그 최솟값은 g*의 균형점에서 나온다. 나머지 경우는 8a²J ≥ 1이다. 처음 판은 a ≥ 32768이 필요했다(`Bal12`–`Bal16`: `J_exact`, `Jmin_exact`, `Mmin_lower_exact`, `J_star_opt`). 그다음 문턱을 128로 내렸다(`SECOND_ORDER.md` §8.8, `Bal17`–`Bal21`: `J_exact_128`, `Jmin_exact_128`, `Mmin_lower_exact_128`). 창의 크기가 상수인 보조정리 R, 가정을 약하게 한 보조정리 H, 창을 줄인 먼 빨강 보조정리, 그리고 반쪽 빨강 결손이 클 때 쓰는 셋째 항 하한의 거친 꼴이 그 재료다. 125 근처 아래로 가지 못하게 막는 것은 핵심 보조정리들의 조건 c ≥ 2/5다. 정확한 유리수 계산으로도 대조했다(`asymptotic/exact_check.py`, `asymptotic/threshold_check.py`).
 - 각 보조정리는 격자 위에서 수치로 대조했다(`asymptotic/asymptotic_checks.py`, `asymptotic/lemmaS_elementary_check.py`, 로그 파일).
 
 ## a = 3, 4를 어떻게 풀었나
@@ -190,7 +192,8 @@ python3 symbolic_xyaz.py               # x+y=2kz: 4블록 색칠의 값 (기호 
 python3 qsearch_gen.py 1 1 4 216 12 4/54   # x+y=4z: 4블록보다 좋은 색칠 탐색
 python3 asymptotic/asymptotic_checks.py 1  # a → ∞ 증명의 보조정리 수치 대조 (약 1초)
 python3 asymptotic/lemmaS_elementary_check.py   # 보조정리 S의 초등적 증명 단계별 대조 (약 1초)
-(cd asymptotic && python3 exact_check.py all)   # a >= 32768의 정확한 값: J(g*) = a/D와 새 부등식들 (약 1분, sympy 필요)
+(cd asymptotic && python3 exact_check.py all)   # 정확한 값: J(g*) = a/D와 새 부등식들 (약 1분, sympy 필요)
+(cd asymptotic && python3 threshold_check.py 250)   # a >= 128: 증명의 각 상수가 성립하기 시작하는 a, 보조정리 R2, H2 (1분 이내)
 (cd analytic && python3 kkt_symbolic.py 3 && python3 local_symbolic.py 3)   # 모든 a ≥ 3: KKT와 국소 최적성 (기호 계산)
 ```
 인증서 다시 만들기 (cvxpy + Clarabel, 메모리 4GB 정도):
@@ -211,8 +214,8 @@ SDP_OBJ_SCALE=100000 python3 sdp_clarabel.py 5 5 1 "nu:40:5:20/1091,22/1091,218/
 ## 주의
 - a = 3, 4의 정리는 컴퓨터 보조 증명이다. 국소 보조정리와 먼 영역 인증서는 정확한 유리수 연산으로 확인하고, 이산→연속 환원은 표준 O(n) 논증이다. Lean 검증은 a = 2만 있다.
 - 상한(모든 a ≥ 2)은 연속 극한 값의 기호 계산이고, 이산 개수와의 차이가 O(n)이라는 것은 같은 표준 논증이다.
-- a → ∞ 정리(`asymptotic/`)는 해석적 증명이고 a₀와 속도(800/a)가 명시된다. 이산 명제까지 Lean으로 검증됐다(`mono-axay-z-asymptotic-lean4`). 둘째·셋째 항의 하한(1 − 1/(2a) − 1/a³와 1 − 1/(2a) + 1/(2a²) − 2/a³, a ≥ 32768)과 정확한 값 J_min(a) = a/D(a), M_a(n) ≥ n²/(a³D) − 4n(a ≥ 32768)도 같은 방식으로 검증됐다. 상수 65536, 800, 32768은 최적이 아니다. 32768이 어디서 오고 어떻게 낮출지는 `asymptotic/SECOND_ORDER.md` §8.8에 있다.
-- 5 ≤ a ≤ 32767의 정확한 값은 아직 추측이다. a = 5는 하한이 추측값의 2.1% 안이다. 같은 방법이 더 큰 메모리에서 통할 것으로 보이지만 확인하지 못했다.
+- a → ∞ 정리(`asymptotic/`)는 해석적 증명이고 a₀와 속도(800/a)가 명시된다. 이산 명제까지 Lean으로 검증됐다(`mono-axay-z-asymptotic-lean4`). 둘째·셋째 항의 하한(1 − 1/(2a) − 1/a³와 1 − 1/(2a) + 1/(2a²) − 2/a³)과 정확한 값 J_min(a) = a/D(a), M_a(n) ≥ n²/(a³D) − 4n도 같은 방식으로 검증됐다(모두 a ≥ 128). 상수 65536, 800, 128은 최적이 아니다. 128이 어디서 오고 무엇이 있어야 더 내려가는지는 `asymptotic/SECOND_ORDER.md` §8.8–8.9에 있다.
+- 5 ≤ a ≤ 127의 정확한 값은 아직 추측이다. a = 5는 하한이 추측값의 2.1% 안이다. 같은 방법이 더 큰 메모리에서 통할 것으로 보이지만 확인하지 못했다.
 - 독립 검토를 권한다.
 
 **AI 사용.** 이 저장소의 증명, 계산, Lean 형식화, 문서는 AI 어시스턴트의 도움을 크게 받아 만들었다.

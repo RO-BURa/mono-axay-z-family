@@ -1,0 +1,32 @@
+[1] audit: least integer a from which each inequality of the a >= 128 proof holds
+    a >=    4   Lemma S at scale a (E <= 2J)   [E_le_two_J]
+    a >=   15   wide red: RR >= w/16 on [5/a, 6/a]  (blue <= w/a + 2/a, w >= 5/a)   [G_core6, b >= 12]
+    a >=   12   wide red: sums [10, 12] inside [0, b], 2*6 <= a   [G_core6, b >= 12]
+    a >=   11   small b: RR' >= w/16 on [24/a, 32/a]  (blue' <= w/a + 9/a)   [G_core6, b < 7/a]
+    a >=  128   small b: sums [48, 64] inside [0, a/2]   [G_core6, b < 7/a]  <- binding
+    a >=    2   Lemma H': 2e <= b, m >= 7/a, Y_max >= 1/a  (e = 3/a)   [G_core6, 7/a <= b <= 1/2 - 10/a]
+    a >=  125   main case: c >= 2/5  ((b - kappa)(a - 2) = b(a - 3) - 2, b > 1/2 - 10/a)   [G_core6, hc25]  <- binding
+    a >=   14   main case: 2 kappa <= b  (b >= 2/5)   [G_core6, hkb]
+    a >=  128   main case: kappa <= 1/9  (b < 12)   [G_core6, hk1]  <- binding
+    a >=  100   main case: 4c + 2(Q(a/2) - c) <= a/2  (c <= 12 + kappa)   [G_core6, hY]
+    a >=   98   main case: beta <= c/8  (c/a + 2/a + kappa, kappa <= (c + 2)/(a - 3))   [G_core6, hbeta]
+    a >=   40   main case: g <= c/8  (g <= 2/a)   [G_core6, hg]
+    a >=   12   c >= 1/2: Propositions G5, GB; case-B arithmetic   [prop_G5_ge, prop_GB_ge, caseB_ge_arith]
+    a >=  108   Lemma F': red mass on (a/2, a] <= a/8  (a/16 + 27/4 <= a/8)   [far_red_small2]
+    a >=   18   outer pairs: RRe <= BBe on [2ac, a]  (3 + a/8 <= 3a/10)   [hext_of_far]
+    a >=   12   c < 1/2, delta <= c/12: Propositions G5, G'', GB   [prop_G5_lt, prop_G3_lt, prop_GB_lt]
+    a >=  107   delta > c/12: crude form of G'' with loss <= (4/a)(2 delta - delta/a)   [crude_arith]
+    a >=    7   case B, c < 1/2 (beta > c/(5a))   [caseB_lt_arith2]
+    a >=    7   case C (1/2 - c > c/(4a))   [caseC_arith2]
+    all hold for every a >= 128: True  (largest of the thresholds: 128)
+[2] Lemma R' seed=1: 250 colourings satisfy the hypotheses; J >= (theta alpha M + N^2)/a^2 >= min(...)/a^2 for all
+[3] Lemma H' seed=1: 195 colourings satisfy the hypotheses; J >= min(m^2 - 2me, 2e Y_max) for all
+[2] Lemma R' seed=2: 250 colourings satisfy the hypotheses; J >= (theta alpha M + N^2)/a^2 >= min(...)/a^2 for all
+[3] Lemma H' seed=2: 195 colourings satisfy the hypotheses; J >= min(m^2 - 2me, 2e Y_max) for all
+[4] a=128: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
+[4] a=129: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
+[4] a=150: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
+[4] a=256: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
+[4] a=1000: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
+[4] a=10000: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
+ALL OK (36 s)
