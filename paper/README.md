@@ -2,19 +2,20 @@
 
 # Paper draft (English) + Korean summary
 
-`axay_asymptotic.tex` / `axay_asymptotic.pdf` — *Monochromatic solutions of ax + ay = z: the first three terms as a → ∞, with a formal proof* (draft, 2026-12-10, 22 pages, English).
+`axay_asymptotic.tex` / `axay_asymptotic.pdf` — *Monochromatic solutions of ax + ay = z: the exact constant for large a, with a formal proof* (draft, 2026-12-11, 26 pages, English).
 
 **Korean summary (4 pages):** `axay_asymptotic_summary_ko.pdf` (source `axay_asymptotic_summary_ko.tex`). It covers the results, the outline of the proof and the Lean correspondence, and uses the theorem numbers of the English paper. Korean versions of the full proofs are `../asymptotic/PROOF_ASYMPTOTIC.md` and `../asymptotic/SECOND_ORDER.md`.
 
 **Contents.**
 - Main theorem: for every integer a ≥ 65536 and every n, (1 − 800/a)·n²/(8a⁶) − 4n ≤ M_a(n) ≤ n²/(8a⁶).
 - Theorem 1.3 (the next two terms): for every integer a ≥ 32768 and every n, M_a(n) ≥ (1 − 1/(2a) + 1/(2a²) − 2/a³)·n²/(8a⁶) − 4n.
+- Theorem 1.5 (the exact constant): for every integer a ≥ 32768 and every n, M_a(n) ≥ n²/(a³D(a)) − 4n with D(a) = 8a³ + 4a² − 2a + 1, and the continuum minimum is exactly J_min(a) = a/D(a) for every real a ≥ 32768. With the companion upper bound this proves the conjecture M_a(n) = n²/(a³D(a)) + O(n) for a ≥ 32768.
 - The complete proof (discrete → continuum reduction, stability lemma, charging lemmas C, H and R, the ladder, case analysis).
 - A description of the Lean formalisation with a correspondence table (`mono-axay-z-asymptotic-lean4`).
 - Section 9: the second-order term −1/(2a) for colourings in which the non-multiples form a threshold.
   - Proposition 9.1: a simple colouring that only moves the first boundary of the multiples gives 8a²J ≤ 1 − 1/(2a+5). Hence also 8a²J_min ≤ 1 − 1/(2a+5) for the overall minimum.
   - Proposition 9.2: within the threshold class, 8a²J ≥ 1 − 1/(2a) − 1.001/a² (a ≥ 8192).
-  - Both propositions and the limit a(1 − 8a²J_min,thr) → 1/2 are verified in Lean. Only the value J(g*) = a/D is a symbolic computation.
+  - Both propositions and the limit a(1 − 8a²J_min,thr) → 1/2 are verified in Lean. The value J(g*) = a/D is Proposition 12.2.
   - A more detailed Korean version is `../asymptotic/SECOND_ORDER.md`.
 - Section 10: the second-order term for all colourings.
   - Theorem 10.1: for every real a ≥ 32768 and every colouring, 8a²J ≥ 1 − 1/(2a) − 1/a³. Hence 1 − 1/(2a) − 1/a³ ≤ 8a²J_min ≤ 1 − 1/(2a+5) and a(1 − 8a²J_min) → 1/2.
@@ -25,7 +26,11 @@
   - Proposition 11.2: a colouring with two thresholds (multiples red on [0, A), non-multiples red on [0, B)) has 8a²J = 4a²/(4a² + 2a − 1). Hence a²(8a²J_min − 1 + 1/(2a)) → 1/2 (Corollary 11.3).
   - The third term is the cost of the red mass that the blue multiples below the balanced point force above it (Lemmas 11.4, 11.5).
   - Verified in Lean (`Asym.J_third_order`, `Asym.Jmin_third_bounds`, `Asym.Jmin_third_order`, `Asym.Mmin_lower_third`). The Korean version is §7 of `../asymptotic/SECOND_ORDER.md`.
-- The conjecture M_a(n) = n²/(a³D(a)) + O(n) and the companion results for a = 2, 3, 4 are mentioned as background only.
+- Section 12: the exact value.
+  - Theorem 12.1: for every real a ≥ 32768 and every colouring, J ≥ a/D(a). Proposition 12.2: the colouring g* (multiples red on [0, 4a³/D) and on the tail [a(1 − 1/D), a], non-multiples red on [0, (4a³ + 2a²)/D)) has J = a/D. Hence J_min(a) = a/D(a) (Corollary 12.3 = Theorem 1.5).
+  - Three refinements of Section 11: the red above the balanced point has density at most 1 − 1/a (Lemma 12.5); the red multiples are paid by the red-sum term W₀ (Lemma 12.4); the outer red pairs of the red tail are counted exactly by a triangle Fubini argument (Lemma 12.7). The resulting bound has its minimum exactly a/D at the balanced point of g* (Lemma 12.9); the other cases give 8a²J ≥ 1.
+  - Verified in Lean (`Asym.J_exact`, `Asym.Jmin_exact`, `Asym.Mmin_lower_exact`, `Asym.J_star_opt`). The Korean version is §8 of `../asymptotic/SECOND_ORDER.md`.
+- The companion results for a = 2, 3, 4 are mentioned as background only. The lower bound for 5 ≤ a ≤ 32767 remains open (concluding remarks).
 
 **Build.**
 

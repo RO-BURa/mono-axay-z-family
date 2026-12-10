@@ -1,6 +1,6 @@
 **English** | [한국어](README.ko.md)
 
-# Monochromatic solutions of ax + ay = z — a = 2, 3, 4 proved, the first three terms as a → ∞ proved, general a conjectured
+# Monochromatic solutions of ax + ay = z — a = 2, 3, 4 and every a ≥ 32768 proved, general a conjectured
 
 Let M_a(n) be the minimum, over all 2-colourings of {1,…,n}, of the number of monochromatic
 ordered solutions (x, y, z) ∈ [n]³ of ax + ay = z.
@@ -10,6 +10,16 @@ ordered solutions (x, y, z) ∈ [n]³ of ax + ay = z.
     M_3(n) = n²/6669 + O(n),      M_4(n) = n²/36416 + O(n).
 
 For a = 5: n²/139281 − O(n) ≤ M_5(n) ≤ n²/136375 + O(n).
+
+**Theorem (every a ≥ 32768; analytic proof, `asymptotic/SECOND_ORDER.md` §8, paper Section 12).**
+
+    M_a(n) = n²/(a³·D(a)) + O(n)      for every integer a ≥ 32768,      D(a) = 8a³ + 4a² − 2a + 1,
+
+and the continuum minimum is exactly J_min(a) = a/D(a) for every real a ≥ 32768. So the conjecture below holds
+for all a ≥ 32768. The lower bound M_a(n) ≥ n²/(a³D(a)) − 4n and the equality J_min(a) = a/D(a) are fully
+verified in Lean (`Asym.Mmin_lower_exact`, `Asym.Jmin_exact` in `mono-axay-z-asymptotic-lean4`; no `sorry`,
+standard axioms only). The matching upper bound M_a(n) ≤ n²/(a³D(a)) + O(n) is the symbolic computation of
+part 1 below (all a ≥ 2; not in Lean).
 
 **Theorem (a → ∞; analytic proof, `asymptotic/`).**
 
@@ -22,9 +32,9 @@ Quantitatively, for every integer a ≥ 65536 and every n,
 
 This statement is fully verified in Lean 4 with no assumptions (separate repository
 `mono-axay-z-asymptotic-lean4`, theorem `Asym.Mmin_bounds`; no `sorry`, standard axioms only).
-A paper draft (English, 22 pages) and a Korean summary (4 pages) are in [`paper/`](paper/).
+A paper draft (English, 26 pages) and a Korean summary (4 pages) are in [`paper/`](paper/).
 
-**Second- and third-order terms (all colourings; `asymptotic/SECOND_ORDER.md` §6–7, paper Sections 10–11).**
+**Second- and third-order terms (intermediate steps; `asymptotic/SECOND_ORDER.md` §6–7, paper Sections 10–11).**
 For every integer a ≥ 32768 and every n,
 
     M_a(n)  ≥  (1 − 1/(2a) + 1/(2a²) − 2/a³) · n²/(8a⁶) − 4n,
@@ -36,7 +46,7 @@ defect of the colouring is charged exactly its linear cost; the third term is th
 multiples below the balanced point force above it. The upper bound comes from a colouring with two thresholds
 (multiples red on [0, A), the other numbers red on [0, B)). Verified in Lean (`Asym.J_third_order`,
 `Asym.Jmin_third_bounds`, `Asym.Mmin_lower_third` in `mono-axay-z-asymptotic-lean4`). The second-order bound
-1 − 1/(2a) − 1/a³ (`Asym.J_second_order`) is an intermediate step.
+1 − 1/(2a) − 1/a³ (`Asym.J_second_order`) is an intermediate step, and the exact theorem above sharpens both.
 
 **Second-order term in the threshold class (earlier result; paper Section 9).** If the numbers not
 divisible by a are coloured by a single threshold (multiples and large sums arbitrary), then for a ≥ 8192
@@ -61,8 +71,10 @@ Counting unordered solutions {x ≤ y} instead gives n²/(2a³D(a)) + O(n).
 | 4 | 569 | n²/36416 | **Proved** (computer-assisted, exact rational verification) |
 | 5 | 1091 | n²/136375 | Lower bound n²/139281 proved (2.1% gap). Upper bound proved. g* proved to be a local minimum |
 | 6…8 | 1861, 2927, 4337 | | Upper bound proved. g* proved to be a local minimum |
+| 9 … 32767 | | | Upper bound proved. g* proved to be a local minimum (radius 1/(3D)). Lower bound open |
+| **all a ≥ 32768** | | n²/(a³D) | **Proved** (analytic proof, `asymptotic/SECOND_ORDER.md` §8). Lower bound and J_min = a/D **verified in Lean**; upper bound by symbolic computation |
 | all a ≥ 2 | | | Upper bound proved (symbolic computation). KKT conditions and local optimality (radius 1/(3D)) of g* proved symbolically (`analytic/`) |
-| a → ∞ | ≈ 8a³ | (1+o(1))·n²/(8a⁶) | **Leading term proved** (analytic proof, `asymptotic/`), error within 800/a for a ≥ 65536, **fully verified in Lean** (`mono-axay-z-asymptotic-lean4`). **Second and third terms proved for all colourings**: 1 − 1/(2a) + 1/(2a²) − 2/a³ ≤ 8a²J_min ≤ 4a²/(4a² + 2a − 1) for a ≥ 32768, verified in Lean (`asymptotic/SECOND_ORDER.md` §6–7) |
+| a → ∞ | ≈ 8a³ | (1+o(1))·n²/(8a⁶) | **Leading term proved** (analytic proof, `asymptotic/`), error within 800/a for a ≥ 65536, **fully verified in Lean** (`mono-axay-z-asymptotic-lean4`). Second and third terms proved for all colourings (`asymptotic/SECOND_ORDER.md` §6–7), then the **exact value** J_min = a/D for a ≥ 32768 (§8), all verified in Lean |
 
 **The optimal colouring g*.** D = D(a); positions are fractions of n.
 - Multiples of a: blue exactly on [4a/D, (8a²+4a−2)/D), red elsewhere.
@@ -125,7 +137,7 @@ The proof has two parts, both checked in exact rational arithmetic.
 - If a perturbation δ satisfies ‖δρ‖₁ + (1−1/a)‖δq‖₁ ≤ 1/(3D), then M(g* + δ) ≥ 1/(aD). This extends the local lemma of part 2 (a = 2…8) to all a.
 - The folder also records attempts at a global proof via Datskovsky-style pairing, Lagrangians and relaxations (all failed, with reasons); see `analytic/README.md`.
 
-### 6. a → ∞: the first three terms (`asymptotic/`)
+### 6. a → ∞ and the exact value for a ≥ 32768 (`asymptotic/`)
 - This is the Theorem (a → ∞) above: an analytic proof that needs no computer calculation. The full proof is `asymptotic/PROOF_ASYMPTOTIC.md` (in Korean); the English version is the paper draft `paper/axay_asymptotic.pdf` (LaTeX source included).
 - Four key tools:
   - The two-colour cancellation identity RR − BB = 2Q − ω (Q is the cumulative red mass). Whether red or blue is cheaper at a sum is decided by whether Q exceeds one half.
@@ -133,11 +145,12 @@ The proof has two parts, both checked in exact rational arithmetic.
   - Threshold charging: each multiple near 0 pays either for "small sums red" or for "middle sums blue". With the threshold near ½ this gives exactly 1/(8a²).
   - Intermediate thresholds and "too wide red" cost a constant independent of a, so they are excluded.
 - The constants are explicit: a₀(τ) = max(65536, 800/τ), and for a ≥ 65536 we have 1 − 800/a ≤ 8a²·J_min(a) ≤ 1. For the upper bound, the "first half red" colouring (red on [1, n/(2a²)] ∪ (n/a, n]) gives n²/(8a⁶) + O(n).
-- Limitations: it does not give the exact value for each a. The constants 65536 and 800 are not optimal. No independent review yet.
+- Limitations: the asymptotic theorem itself does not give the exact value for each a (the exact value for a ≥ 32768 is the last bullet). The constants 65536 and 800 are not optimal. No independent review yet.
 - Lean: everything up to the discrete theorem (1 − 800/a)n²/(8a⁶) − 4n ≤ M_a(n) ≤ n²/(8a⁶) is machine-checked (separate repository `mono-axay-z-asymptotic-lean4`, no sorry, standard axioms only). It contains the discrete reduction (Lemma 0), Lemmas S, C, H, R, the ladder, the main proof and the upper-bound colouring.
 - Each lemma was also checked numerically on grids (`asymptotic/asymptotic_checks.py`, `asymptotic/lemmaS_elementary_check.py`, log files).
 - Second-order term (`asymptotic/SECOND_ORDER.md` §6): for a ≥ 32768 every colouring has 8a²J ≥ 1 − 1/(2a) − 1/a³, and discretely M_a(n) ≥ (1 − 1/(2a) − 1/a³)n²/(8a⁶) − 4n. Stability is used once, at scale a; the threshold is then measured at a balanced point c (red mass of [0, 2c] exactly c), where the half-square bound becomes an identity that charges every defect exactly twice its distance to c. Verified in Lean (`Bal1`–`Bal7`) and checked step by step in exact rational arithmetic (`asymptotic/balanced_check.py`).
 - Third-order term (`asymptotic/SECOND_ORDER.md` §7): for a ≥ 32768 every colouring has 8a²J ≥ 1 − 1/(2a) + 1/(2a²) − 2/a³, and discretely M_a(n) ≥ (1 − 1/(2a) + 1/(2a²) − 2/a³)n²/(8a⁶) − 4n. At a balanced point the red mass above c equals the blue mass below c, so the blue multiples needed for the second-order term force red mass above c, whose linear cost is the third term. A colouring with two thresholds gives exactly 8a²J = 4a²/(4a² + 2a − 1), so the third term is 1/(2a²). Verified in Lean (`Bal8`–`Bal11`) and in exact rational arithmetic (`asymptotic/third_check.py`).
+- **Exact value** (`asymptotic/SECOND_ORDER.md` §8): for every real a ≥ 32768 every colouring has J ≥ a/D, and g* attains a/D, so J_min(a) = a/D; discretely M_a(n) ≥ n²/(a³D) − 4n. Three places of the third-order proof are sharpened: the red above the balanced point c consists of non-multiples, whose density is at most 1 − 1/a; the red multiples in [c, 2c] and [2c, 1] are paid separately by the red-sum term W₀; and the outer red pairs created by the red tail of g* are counted exactly (triangle Fubini). The resulting lower bound c²/((a+1)(2a−1)) + a(1 − 2c)²/(2a+1) has minimum exactly a/D, attained at the balanced point of g*; in the remaining cases 8a²J ≥ 1. Verified in Lean (`Bal12`–`Bal16`: `J_exact`, `Jmin_exact`, `Mmin_lower_exact`, `J_star_opt`) and in exact rational arithmetic (`asymptotic/exact_check.py`).
 
 ## How a = 3, 4 were solved
 - The first attempt (uniform grid 1/48 plus the breakpoints) gave an SDP bound 8% below F*.
@@ -189,6 +202,7 @@ python3 symbolic_xyaz.py               # x+y=2kz: value of the 4-block colouring
 python3 qsearch_gen.py 1 1 4 216 12 4/54   # x+y=4z: search for colourings better than 4-block
 python3 asymptotic/asymptotic_checks.py 1  # numerical checks of the lemmas of the a → ∞ proof (about 1 s)
 python3 asymptotic/lemmaS_elementary_check.py   # step-by-step check of the elementary proof of Lemma S (about 1 s)
+(cd asymptotic && python3 exact_check.py all)   # exact value for a >= 32768: J(g*) = a/D, the new inequalities (about 1 min, needs sympy)
 (cd analytic && python3 kkt_symbolic.py 3 && python3 local_symbolic.py 3)   # all a >= 3: KKT and local optimality (symbolic)
 ```
 Regenerating the certificates (cvxpy + Clarabel, about 4 GB of memory):
@@ -209,8 +223,8 @@ The far-region runs leave `certD_3_3_1_r5-494.json` and `certD_4_4_1_r75-18208.j
 ## Caveats
 - The theorems for a = 3, 4 are computer-assisted proofs. The local lemma and the far-region certificates are checked in exact rational arithmetic, and the discrete → continuum reduction is the standard O(n) argument. Lean verification exists only for a = 2.
 - The upper bound (all a ≥ 2) is a symbolic computation of the continuum value; that the discrete count differs from it by O(n) is the same standard argument.
-- The a → ∞ theorem (`asymptotic/`) is an analytic proof with explicit a₀ and rate (800/a), verified in Lean down to the discrete statement (`mono-axay-z-asymptotic-lean4`). The second- and third-order bounds (1 − 1/(2a) − 1/a³ and 1 − 1/(2a) + 1/(2a²) − 2/a³, a ≥ 32768) are verified in the same way. The constants 65536, 800 and 32768 are not optimal.
-- The exact values for a ≥ 5 are still conjectural. For a = 5 the lower bound is within 2.1% of the conjectured value; the same method looks likely to work with more memory, but this has not been checked.
+- The a → ∞ theorem (`asymptotic/`) is an analytic proof with explicit a₀ and rate (800/a), verified in Lean down to the discrete statement (`mono-axay-z-asymptotic-lean4`). The second- and third-order bounds (1 − 1/(2a) − 1/a³ and 1 − 1/(2a) + 1/(2a²) − 2/a³, a ≥ 32768) and the exact value J_min(a) = a/D(a) with M_a(n) ≥ n²/(a³D) − 4n (a ≥ 32768) are verified in the same way. The constants 65536, 800 and 32768 are not optimal; where 32768 comes from and how to lower it is in `asymptotic/SECOND_ORDER.md` §8.8.
+- The exact values for 5 ≤ a ≤ 32767 are still conjectural. For a = 5 the lower bound is within 2.1% of the conjectured value; the same method looks likely to work with more memory, but this has not been checked.
 - Independent review is recommended.
 
 **AI assistance.** The proofs, computations, Lean formalisations and documents in this repository were developed with substantial help from an AI assistant.

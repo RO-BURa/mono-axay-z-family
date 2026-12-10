@@ -1,0 +1,19 @@
+[g*] a=2: J(g*) = a/D exactly: True;  8a^2 J = 0.831168831169
+[g*] a=4: J(g*) = a/D exactly: True;  8a^2 J = 0.899824253076
+[g*] a=8: J(g*) = a/D exactly: True;  8a^2 J = 0.944431634771
+[g*] a=16: J(g*) = a/D exactly: True;  8a^2 J = 0.970587364118
+[g*] a=32: J(g*) = a/D exactly: True;  8a^2 J = 0.984848427926
+[g*] a=64: J(g*) = a/D exactly: True;  8a^2 J = 0.992307688668
+[g*] a=128: J(g*) = a/D exactly: True;  8a^2 J = 0.996124030778
+[symbolic] final_arith5: (difference) p q D = (cD - 2ap)^2: True
+[symbolic] int_min_phi5: True
+[symbolic] int_min_H: True
+[symbolic] J_star at (A*, B*, 1/D) = a/D: True
+[chain] a=16 seed=1: 240 colourings (230 with (i)-(iii), 136 of them in case A); tested B:230, C:136, F:136, H:148, J:240, P:240, R:234, W:240; all hold
+[chain] a=16 seed=2: 240 colourings (235 with (i)-(iii), 157 of them in case A); tested B:235, C:157, F:157, H:154, J:240, P:240, R:238, W:240; all hold
+[chain] a=32 seed=1: 240 colourings (240 with (i)-(iii), 152 of them in case A); tested B:240, C:152, F:152, H:153, J:240, P:240, R:240, W:240; all hold
+[chain] a=32 seed=2: 240 colourings (240 with (i)-(iii), 165 of them in case A); tested B:240, C:165, F:165, H:158, J:240, P:240, R:240, W:240; all hold
+[chain] a=64 seed=1: 240 colourings (240 with (i)-(iii), 165 of them in case A); tested B:240, C:165, F:165, H:153, J:240, P:240, R:240, W:240; all hold
+[chain] a=64 seed=2: 240 colourings (240 with (i)-(iii), 170 of them in case A); tested B:240, C:170, F:170, H:159, J:240, P:240, R:240, W:240; all hold
+ALL OK
+(run time 49 s)
