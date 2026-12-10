@@ -1,0 +1,89 @@
+balanced_check.py: exact rational checks of SECOND_ORDER.md section 6
+[chain] a=8 seed=3: 144 colourings (21 violate (ii)-(iv)); max|J-(E+W)| = 0.0e+00, max|(B3)| = 0.0e+00; all inequalities hold
+[chain] a=16 seed=3: 150 colourings (7 violate (ii)-(iv)); max|J-(E+W)| = 0.0e+00, max|(B3)| = 0.0e+00; all inequalities hold
+[chain] a=32 seed=3: 150 colourings (0 violate (ii)-(iv)); max|J-(E+W)| = 0.0e+00, max|(B3)| = 0.0e+00; all inequalities hold
+[final] a=8 seed=1 n=400: min 8a^2(J - LB) = +7.6467e-03  (f = 0.944499, c = 0.498266);  at g*: +7.8191e-03
+     tiny     +7.6467e-03
+     gstar    +7.8191e-03
+     far      +9.3498e-03
+     nearc    +1.0211e-02
+     mu2c     +1.2444e-02
+     qfar     +2.7362e-02
+     blurmix  +3.3133e-02
+     zero     +5.0445e-02
+     frac     +7.6245e-01
+[final] a=8 seed=2 n=400: min 8a^2(J - LB) = +7.6739e-03  (f = 0.944505, c = 0.498249);  at g*: +7.8191e-03
+     tiny     +7.6739e-03
+     zero     +7.7025e-03
+     gstar    +7.8191e-03
+     qfar     +7.8207e-03
+     mu2c     +2.1691e-02
+     blurmix  +2.8195e-02
+     nearc    +6.1740e-02
+     far      +6.4452e-02
+     frac     +3.9820e-01
+[final] a=16 seed=1 n=400: min 8a^2(J - LB) = +1.9418e-03  (f = 0.970590, c = 0.499537);  at g*: +1.9533e-03
+     tiny     +1.9418e-03
+     gstar    +1.9533e-03
+     far      +2.2352e-03
+     nearc    +3.8636e-03
+     blurmix  +3.8661e-03
+     mu2c     +4.3919e-03
+     qfar     +8.3071e-03
+     zero     +1.3872e-02
+     frac     +1.7984e-01
+[final] a=16 seed=2 n=400: min 8a^2(J - LB) = +1.9444e-03  (f = 0.970594, c = 0.499538);  at g*: +1.9533e-03
+     tiny     +1.9444e-03
+     qfar     +1.9476e-03
+     gstar    +1.9533e-03
+     zero     +2.0970e-03
+     blurmix  +7.3961e-03
+     mu2c     +8.2460e-03
+     nearc    +1.4205e-02
+     far      +2.3536e-01
+     frac     +2.5540e-01
+[final] a=32 seed=1 n=400: min 8a^2(J - LB) = +4.8751e-04  (f = 0.984849, c = 0.499881);  at g*: +4.8829e-04
+     tiny     +4.8751e-04
+     gstar    +4.8829e-04
+     far      +5.9528e-04
+     nearc    +1.6127e-03
+     mu2c     +1.8178e-03
+     qfar     +2.6323e-03
+     blurmix  +3.5578e-03
+     zero     +5.1149e-03
+     frac     +6.1635e-02
+[final] a=32 seed=2 n=400: min 8a^2(J - LB) = +4.8638e-04  (f = 0.984859, c = 0.499900);  at g*: +4.8829e-04
+     qfar     +4.8638e-04
+     tiny     +4.8776e-04
+     gstar    +4.8829e-04
+     zero     +5.7001e-04
+     blurmix  +2.0153e-03
+     nearc    +2.1132e-03
+     mu2c     +3.5508e-03
+     frac     +3.5318e-02
+     far      +6.4075e-02
+[final] a=64 seed=1 n=400: min 8a^2(J - LB) = +1.2202e-04  (f = 0.992308, c = 0.499970);  at g*: +1.2207e-04
+     tiny     +1.2202e-04
+     gstar    +1.2207e-04
+     far      +1.7729e-04
+     nearc    +7.2547e-04
+     mu2c     +8.2268e-04
+     blurmix  +9.6075e-04
+     qfar     +1.0858e-03
+     zero     +2.2417e-03
+     frac     +4.5504e-02
+[final] a=64 seed=2 n=400: min 8a^2(J - LB) = +1.2174e-04  (f = 0.992310, c = 0.499975);  at g*: +1.2207e-04
+     qfar     +1.2174e-04
+     tiny     +1.2205e-04
+     gstar    +1.2207e-04
+     zero     +1.6063e-04
+     nearc    +4.5628e-04
+     blurmix  +5.6144e-04
+     mu2c     +1.6770e-03
+     frac     +6.2444e-03
+     far      +1.0553e-02
+ALL OK
+
+real	2m16.846s
+user	2m15.978s
+sys	0m0.021s

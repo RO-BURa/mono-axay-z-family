@@ -18,11 +18,17 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 - 추측식 n²/(a³D(a)), D = 8a³ + 4a² − 2a + 1은 a → ∞에서 **선두항까지 맞습니다**.
 - 기존에 알려진 것은 상한 n²/(2a⁴)(De Loera 외, tight하지 않음)과 상수 없는 Ω(n²)(Costello–Elvin)입니다. 점근 정리는 참값의 차수가 a⁻⁶이고 상수가 1/8임을 보입니다.
 
-**둘째 항 (새로, [`SECOND_ORDER.md`](SECOND_ORDER.md)).** 배수가 아닌 수를 한 문턱으로 칠한 색칠만 보면(배수와 큰 합의 색은 자유), a ≥ 8192에서 연속 문제의 값이 다음을 만족합니다.
+**모든 색칠의 둘째 항 (정리 G, 새로, [`SECOND_ORDER.md`](SECOND_ORDER.md) §6, 논문 10절).** 정수 a ≥ 32768과 모든 n에 대해
+
+    M_a(n)  ≥  (1 − 1/(2a) − 1/a³) · n²/(8a⁶) − 4n
+
+이고, 연속 모델에서는 1 − 1/(2a) − 1/a³ ≤ 8a²Ĵ_min ≤ 1 − 1/(2a+5)이므로 a(1 − 8a²Ĵ_min) → 1/2입니다. 그래서 추측식은 모든 색칠에서 둘째 항 −1/(2a)까지 맞습니다. 추측값 8a³/D = 1 − 1/(2a) + 1/(2a²) − …과의 남은 차이는 1/a² 차수입니다. 핵심은 문턱을 *균형점* c([0, 2c]의 빨강 질량이 정확히 c인 점)에서 재는 것입니다. 거기서는 모든 결함이 정확히 일차 비용을 내므로, 사다리도 문턱 색칠로의 환원도 필요 없습니다. Lean으로 검증했고(`Asym.J_second_order`, `Jmin_second_bounds`, `Jmin_second_order`, `Mmin_lower_second`), 정확한 유리수 계산으로도 대조했습니다(`balanced_check.py`).
+
+**문턱 부류의 둘째 항 (이전 결과, 논문 9절).** 배수가 아닌 수를 한 문턱으로 칠한 색칠만 보면(배수와 큰 합의 색은 자유), a ≥ 8192에서 연속 문제의 값이 다음을 만족합니다.
 
     1 − 1/(2a) − 1.001/a²  ≤  8a²Ĵ  (그 부류의 최솟값 ≤ 8a³/D < 1 − 1/(2a) + 1/(2a²)).
 
-그래서 이 부류에서는 추측식의 둘째 항 −1/(2a)까지 맞습니다. 하한, 맞는 상한 1 − 1/(2a+5), 극한 a(1 − 8a²J_min,문턱) → 1/2를 모두 Lean으로 검증했습니다(`threshold_second_order`, `JminThr_bounds`, `JminThr_second_order`). 모든 색칠에 대한 상한도 8a²J_min ≤ 1 − 1/(2a+5)로 좋아졌습니다(`Jmin_upper_second`). 일반 색칠로 넓히려면 문턱 근처의 흐린 경계를 o(1/a³) 정밀도로 다뤄야 하고, 이것은 아직 열려 있습니다.
+그래서 이 부류에서는 추측식의 둘째 항 −1/(2a)까지 맞습니다. 하한, 맞는 상한 1 − 1/(2a+5), 극한 a(1 − 8a²J_min,문턱) → 1/2를 모두 Lean으로 검증했습니다(`threshold_second_order`, `JminThr_bounds`, `JminThr_second_order`). 모든 색칠에 대한 상한도 8a²J_min ≤ 1 − 1/(2a+5)로 좋아졌습니다(`Jmin_upper_second`). 위의 정리 G가 하한을 모든 색칠로 넓힙니다.
 
 **문서.** 전체 증명은 [`PROOF_ASYMPTOTIC.md`](PROOF_ASYMPTOTIC.md)에 있습니다. 영어판은 [`../paper/`](../paper/)의 논문입니다. 증명의 뼈대는 다음과 같습니다.
 - 이산 → 연속 환원(보조정리 0): 3차항 상쇄 [u=v=w] = (1−u)(1−v) + w(u+v−1)과 블록 밀도, 오차 3n
@@ -33,6 +39,7 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 - "넓게 빨강" 배제(보조정리 R)
 - 사다리(보조정리 K)
 - 세 경우로 나눈 본 증명
+- 둘째 항(정리 G): 균형 항등식, 척도 a에서 한 번의 안정성, 먼 빨강 보조정리
 
 ## 엄밀성
 
@@ -40,11 +47,12 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 |---|---|
 | 보조정리 0, S, C, H, R, K, 항등식, 본 증명 | 초등적. 상수까지 적었고(a₀(τ) = max(65536, 800/τ), 이산 오차 4n), 각 단계를 수치로 대조함 |
 | 명제 T (둘째 항, 문턱 부류) | 초등적. Lean으로 검증함(하한 `Asym.threshold_second_order`, 맞는 상한 1 − 1/(2a+5)와 극한 `JminThr_bounds`, `JminThr_second_order`). J(g*) = a/D만 기호 계산(형식화 안 함) |
-| Lean 4 | 전부 기계 검증함 (`mono-axay-z-asymptotic-lean4`, sorry 없음). 최종 명제는 위의 이산 부등식(`Asym.Mmin_bounds`) |
+| 정리 G (둘째 항, 모든 색칠) | 초등적, 상수 명시. Lean으로 검증함(`Asym.J_second_order`, 이산판 `Asym.Mmin_lower_second`). 각 단계를 정확한 유리수 계산으로도 대조함 |
+| Lean 4 | 전부 기계 검증함 (`mono-axay-z-asymptotic-lean4`, sorry 없음). 최종 명제는 위의 이산 부등식(`Asym.Mmin_bounds`, `Asym.Mmin_lower_second`) |
 
 **한계.**
 - 각 a의 정확한 값은 a = 2, 3, 4까지 따로 증명돼 있고(저장소 본문), a ≥ 5는 여전히 열려 있습니다.
-- 상수 65536, 800, 4는 최적이 아닙니다. 독립적인 전문가 검토는 아직 받지 않았습니다.
+- 상수 65536, 800, 4와 정리 G의 32768은 최적이 아닙니다. 독립적인 전문가 검토는 아직 받지 않았습니다.
 
 ## 파일
 
@@ -58,10 +66,11 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 | `log_lemmaS_elementary_check.txt` | 그 출력 |
 | `charging.py`, `ratio.py` | 이전 단계의 충전 부등식 (★)과 g*에서의 비율 |
 | `stability_test.py` | 이전 단계의 가중 안정성 시험. 점근 정리는 더 약한 안정성(보조정리 S)만 씀 |
-| `SECOND_ORDER.md` | 둘째 항: 원천(정확 계산), 명제 T(문턱 부류)의 증명, 남은 일, 지금 증명의 손실 분해 |
+| `SECOND_ORDER.md` | 둘째 항: 원천(정확 계산), 명제 T(문턱 부류), 옛 증명의 손실 분해, 모든 색칠에 대한 정리 G와 그 증명(§6) |
 | `second_order.py`, `log_second_order.txt` | 경계별 효과와 한 매개변수 가족의 정확 계산, 손실 분해 |
 | `threshold_class_check.py`, `log_threshold_class_check.txt` | 명제 T의 부등식 대조 (정확 유리수, 문턱 색칠 10698개) |
 | `fuzzy_check.py`, `log_fuzzy_check.txt` | 흐린 경계 실험 (모두 g*보다 나쁨) |
+| `balanced_check.py`, `log_balanced_check.txt` | 정리 G: 항등식 (B1), (B3), 증명 사슬의 각 부등식, 최종 하한 (정확 유리수) |
 
 ## 실행 (Python 3 + numpy)
 
@@ -72,6 +81,7 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
     python3 second_order.py              # 수 초
     python3 threshold_class_check.py 1 2 3 4 5 6 7 8 9 10   # 약 30초
     python3 fuzzy_check.py               # 1초
+    python3 balanced_check.py all        # 몇 분
 
 ## 이전 단계 기록
 

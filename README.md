@@ -1,6 +1,6 @@
 **English** | [한국어](README.ko.md)
 
-# Monochromatic solutions of ax + ay = z — a = 2, 3, 4 proved, the leading term as a → ∞ proved, general a conjectured
+# Monochromatic solutions of ax + ay = z — a = 2, 3, 4 proved, the first two terms as a → ∞ proved, general a conjectured
 
 Let M_a(n) be the minimum, over all 2-colourings of {1,…,n}, of the number of monochromatic
 ordered solutions (x, y, z) ∈ [n]³ of ax + ay = z.
@@ -22,15 +22,25 @@ Quantitatively, for every integer a ≥ 65536 and every n,
 
 This statement is fully verified in Lean 4 with no assumptions (separate repository
 `mono-axay-z-asymptotic-lean4`, theorem `Asym.Mmin_bounds`; no `sorry`, standard axioms only).
-A paper draft (English, 14 pages) and a Korean summary (3 pages) are in [`paper/`](paper/).
+A paper draft (English, 19 pages) and a Korean summary (3 pages) are in [`paper/`](paper/).
 
-**Second-order term (continuum, threshold colourings; `asymptotic/SECOND_ORDER.md`).** If the numbers not
+**Second-order term (all colourings; `asymptotic/SECOND_ORDER.md` §6, paper Section 10).** For every integer a ≥ 32768 and every n,
+
+    M_a(n)  ≥  (1 − 1/(2a) − 1/a³) · n²/(8a⁶) − 4n,
+
+and for the continuum problem 1 − 1/(2a) − 1/a³ ≤ 8a²J_min(a) ≤ 1 − 1/(2a+5), so a·(1 − 8a²J_min) → 1/2.
+So the conjecture below is correct up to its second-order term −1/(2a) for all colourings. The proof measures the
+threshold at a balanced point, where every defect of the colouring is charged exactly its linear cost.
+Verified in Lean (`Asym.J_second_order`, `Asym.Mmin_lower_second` in `mono-axay-z-asymptotic-lean4`).
+
+**Second-order term in the threshold class (earlier result; paper Section 9).** If the numbers not
 divisible by a are coloured by a single threshold (multiples and large sums arbitrary), then for a ≥ 8192
 the normalised continuum value satisfies 1 − 1/(2a) − 1.001/a² ≤ 8a²J. The minimum over this class is
 1 − 1/(2a) + O(1/a²), matching the conjecture's 8a³/D(a) to second order: a·(1 − 8a²J_min,thr) → 1/2.
 The lower bound, the matching upper bound 1 − 1/(2a+5) (a simpler colouring than g*) and the limit are verified
 in Lean (`threshold_second_order`, `JminThr_bounds`, `JminThr_second_order` in `mono-axay-z-asymptotic-lean4`).
 For all colourings the upper bound improves to 8a²J_min ≤ 1 − 1/(2a+5) (Lean: `Jmin_upper_second`).
+The result above for all colourings supersedes this lower bound.
 
 **Conjecture (all a ≥ 1).**
 
@@ -47,7 +57,7 @@ Counting unordered solutions {x ≤ y} instead gives n²/(2a³D(a)) + O(n).
 | 5 | 1091 | n²/136375 | Lower bound n²/139281 proved (2.1% gap). Upper bound proved. g* proved to be a local minimum |
 | 6…8 | 1861, 2927, 4337 | | Upper bound proved. g* proved to be a local minimum |
 | all a ≥ 2 | | | Upper bound proved (symbolic computation). KKT conditions and local optimality (radius 1/(3D)) of g* proved symbolically (`analytic/`) |
-| a → ∞ | ≈ 8a³ | (1+o(1))·n²/(8a⁶) | **Leading term proved** (analytic proof, `asymptotic/`), error within 800/a for a ≥ 65536, **fully verified in Lean** (`mono-axay-z-asymptotic-lean4`). Second-order term −1/(2a) proved for threshold colourings and verified in Lean (`asymptotic/SECOND_ORDER.md`) |
+| a → ∞ | ≈ 8a³ | (1+o(1))·n²/(8a⁶) | **Leading term proved** (analytic proof, `asymptotic/`), error within 800/a for a ≥ 65536, **fully verified in Lean** (`mono-axay-z-asymptotic-lean4`). **Second-order term −1/(2a) proved for all colourings** (a ≥ 32768, error 1/a³ in the lower bound) and verified in Lean (`asymptotic/SECOND_ORDER.md` §6) |
 
 **The optimal colouring g*.** D = D(a); positions are fractions of n.
 - Multiples of a: blue exactly on [4a/D, (8a²+4a−2)/D), red elsewhere.
@@ -110,7 +120,7 @@ The proof has two parts, both checked in exact rational arithmetic.
 - If a perturbation δ satisfies ‖δρ‖₁ + (1−1/a)‖δq‖₁ ≤ 1/(3D), then M(g* + δ) ≥ 1/(aD). This extends the local lemma of part 2 (a = 2…8) to all a.
 - The folder also records attempts at a global proof via Datskovsky-style pairing, Lagrangians and relaxations (all failed, with reasons); see `analytic/README.md`.
 
-### 6. a → ∞: the leading term (`asymptotic/`)
+### 6. a → ∞: the first two terms (`asymptotic/`)
 - This is the Theorem (a → ∞) above: an analytic proof that needs no computer calculation. The full proof is `asymptotic/PROOF_ASYMPTOTIC.md` (in Korean); the English version is the paper draft `paper/axay_asymptotic.pdf` (LaTeX source included).
 - Four key tools:
   - The two-colour cancellation identity RR − BB = 2Q − ω (Q is the cumulative red mass). Whether red or blue is cheaper at a sum is decided by whether Q exceeds one half.
@@ -121,6 +131,7 @@ The proof has two parts, both checked in exact rational arithmetic.
 - Limitations: it does not give the exact value for each a. The constants 65536 and 800 are not optimal. No independent review yet.
 - Lean: everything up to the discrete theorem (1 − 800/a)n²/(8a⁶) − 4n ≤ M_a(n) ≤ n²/(8a⁶) is machine-checked (separate repository `mono-axay-z-asymptotic-lean4`, no sorry, standard axioms only). It contains the discrete reduction (Lemma 0), Lemmas S, C, H, R, the ladder, the main proof and the upper-bound colouring.
 - Each lemma was also checked numerically on grids (`asymptotic/asymptotic_checks.py`, `asymptotic/lemmaS_elementary_check.py`, log files).
+- Second-order term (`asymptotic/SECOND_ORDER.md` §6): for a ≥ 32768 every colouring has 8a²J ≥ 1 − 1/(2a) − 1/a³, and discretely M_a(n) ≥ (1 − 1/(2a) − 1/a³)n²/(8a⁶) − 4n. Stability is used once, at scale a; the threshold is then measured at a balanced point c (red mass of [0, 2c] exactly c), where the half-square bound becomes an identity that charges every defect exactly twice its distance to c. Verified in Lean (`Bal1`–`Bal7`) and checked step by step in exact rational arithmetic (`asymptotic/balanced_check.py`).
 
 ## How a = 3, 4 were solved
 - The first attempt (uniform grid 1/48 plus the breakpoints) gave an SDP bound 8% below F*.
@@ -192,6 +203,8 @@ The far-region runs leave `certD_3_3_1_r5-494.json` and `certD_4_4_1_r75-18208.j
 ## Caveats
 - The theorems for a = 3, 4 are computer-assisted proofs. The local lemma and the far-region certificates are checked in exact rational arithmetic, and the discrete → continuum reduction is the standard O(n) argument. Lean verification exists only for a = 2.
 - The upper bound (all a ≥ 2) is a symbolic computation of the continuum value; that the discrete count differs from it by O(n) is the same standard argument.
-- The a → ∞ theorem (`asymptotic/`) is an analytic proof with explicit a₀ and rate (800/a), verified in Lean down to the discrete statement (`mono-axay-z-asymptotic-lean4`). The constants 65536 and 800 are not optimal.
+- The a → ∞ theorem (`asymptotic/`) is an analytic proof with explicit a₀ and rate (800/a), verified in Lean down to the discrete statement (`mono-axay-z-asymptotic-lean4`). The second-order lower bound 1 − 1/(2a) − 1/a³ (a ≥ 32768) is verified in the same way. The constants 65536, 800 and 32768 are not optimal.
 - The exact values for a ≥ 5 are still conjectural. For a = 5 the lower bound is within 2.1% of the conjectured value; the same method looks likely to work with more memory, but this has not been checked.
 - Independent review is recommended.
+
+**AI assistance.** The proofs, computations, Lean formalisations and documents in this repository were developed with substantial help from an AI assistant.
