@@ -18,7 +18,13 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 - 추측식 n²/(a³D(a)), D = 8a³ + 4a² − 2a + 1은 a → ∞에서 **선두항까지 맞습니다**.
 - 기존에 알려진 것은 상한 n²/(2a⁴)(De Loera 외, tight하지 않음)과 상수 없는 Ω(n²)(Costello–Elvin)입니다. 점근 정리는 참값의 차수가 a⁻⁶이고 상수가 1/8임을 보입니다.
 
-**모든 색칠의 둘째 항 (정리 G, 새로, [`SECOND_ORDER.md`](SECOND_ORDER.md) §6, 논문 10절).** 정수 a ≥ 32768과 모든 n에 대해
+**셋째 항 (정리 G3, 새로, [`SECOND_ORDER.md`](SECOND_ORDER.md) §7, 논문 11절).** 정수 a ≥ 32768과 모든 n에 대해
+
+    M_a(n)  ≥  (1 − 1/(2a) + 1/(2a²) − 2/a³) · n²/(8a⁶) − 4n
+
+이고, 연속 모델에서는 1 − 1/(2a) + 1/(2a²) − 2/a³ ≤ 8a²Ĵ_min ≤ 4a²/(4a² + 2a − 1)이므로 a²(8a²Ĵ_min − 1 + 1/(2a)) → 1/2입니다. 그래서 추측식 8a³/D = 1 − 1/(2a) + 1/(2a²) − …는 셋째 항까지 맞습니다. 새로 쓴 것은 다음 사실입니다. 균형점 c에서는 c 위의 빨강 질량이 c 아래의 파랑 질량과 같습니다. 그래서 둘째 항에 필요한 c 아래의 파랑 배수가 같은 양의 빨강을 c 위로 밀어내고, 그 일차 비용이 셋째 항입니다. 상한은 간단한 색칠(배수는 [0, A), 배수가 아닌 수는 [0, B)에서 빨강, A = 2a²/(4a² + 2a − 1), B = (2a² + a)/(4a² + 2a − 1))에서 옵니다. Lean으로 검증했고(`Asym.J_third_order`, `Jmin_third_bounds`, `Jmin_third_order`, `Mmin_lower_third`), 정확한 유리수 계산으로도 대조했습니다(`third_check.py`).
+
+**모든 색칠의 둘째 항 (정리 G, [`SECOND_ORDER.md`](SECOND_ORDER.md) §6, 논문 10절).** 정수 a ≥ 32768과 모든 n에 대해
 
     M_a(n)  ≥  (1 − 1/(2a) − 1/a³) · n²/(8a⁶) − 4n
 
@@ -40,6 +46,7 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 - 사다리(보조정리 K)
 - 세 경우로 나눈 본 증명
 - 둘째 항(정리 G): 균형 항등식, 척도 a에서 한 번의 안정성, 먼 빨강 보조정리
+- 셋째 항(정리 G3): 균형점 위로 밀려난 빨강의 비용, 상한은 두-문턱 색칠
 
 ## 엄밀성
 
@@ -47,12 +54,13 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 |---|---|
 | 보조정리 0, S, C, H, R, K, 항등식, 본 증명 | 초등적. 상수까지 적었고(a₀(τ) = max(65536, 800/τ), 이산 오차 4n), 각 단계를 수치로 대조함 |
 | 명제 T (둘째 항, 문턱 부류) | 초등적. Lean으로 검증함(하한 `Asym.threshold_second_order`, 맞는 상한 1 − 1/(2a+5)와 극한 `JminThr_bounds`, `JminThr_second_order`). J(g*) = a/D만 기호 계산(형식화 안 함) |
+| 정리 G3 (셋째 항) | 초등적, 상수 명시. Lean으로 검증함(`Asym.J_third_order`, 상한 `Asym.J_two_opt`, 이산판 `Asym.Mmin_lower_third`). 정확한 유리수 계산으로도 대조함 |
 | 정리 G (둘째 항, 모든 색칠) | 초등적, 상수 명시. Lean으로 검증함(`Asym.J_second_order`, 이산판 `Asym.Mmin_lower_second`). 각 단계를 정확한 유리수 계산으로도 대조함 |
-| Lean 4 | 전부 기계 검증함 (`mono-axay-z-asymptotic-lean4`, sorry 없음). 최종 명제는 위의 이산 부등식(`Asym.Mmin_bounds`, `Asym.Mmin_lower_second`) |
+| Lean 4 | 전부 기계 검증함 (`mono-axay-z-asymptotic-lean4`, sorry 없음). 최종 명제는 위의 이산 부등식(`Asym.Mmin_bounds`, `Asym.Mmin_lower_second`, `Asym.Mmin_lower_third`) |
 
 **한계.**
 - 각 a의 정확한 값은 a = 2, 3, 4까지 따로 증명돼 있고(저장소 본문), a ≥ 5는 여전히 열려 있습니다.
-- 상수 65536, 800, 4와 정리 G의 32768은 최적이 아닙니다. 독립적인 전문가 검토는 아직 받지 않았습니다.
+- 상수 65536, 800, 4와 정리 G, G3의 32768은 최적이 아닙니다. 독립적인 전문가 검토는 아직 받지 않았습니다.
 
 ## 파일
 
@@ -66,11 +74,12 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 | `log_lemmaS_elementary_check.txt` | 그 출력 |
 | `charging.py`, `ratio.py` | 이전 단계의 충전 부등식 (★)과 g*에서의 비율 |
 | `stability_test.py` | 이전 단계의 가중 안정성 시험. 점근 정리는 더 약한 안정성(보조정리 S)만 씀 |
-| `SECOND_ORDER.md` | 둘째 항: 원천(정확 계산), 명제 T(문턱 부류), 옛 증명의 손실 분해, 모든 색칠에 대한 정리 G와 그 증명(§6) |
+| `SECOND_ORDER.md` | 둘째 항: 원천(정확 계산), 명제 T(문턱 부류), 옛 증명의 손실 분해, 모든 색칠에 대한 정리 G(§6), 셋째 항의 정리 G3(§7) |
 | `second_order.py`, `log_second_order.txt` | 경계별 효과와 한 매개변수 가족의 정확 계산, 손실 분해 |
 | `threshold_class_check.py`, `log_threshold_class_check.txt` | 명제 T의 부등식 대조 (정확 유리수, 문턱 색칠 10698개) |
 | `fuzzy_check.py`, `log_fuzzy_check.txt` | 흐린 경계 실험 (모두 g*보다 나쁨) |
 | `balanced_check.py`, `log_balanced_check.txt` | 정리 G: 항등식 (B1), (B3), 증명 사슬의 각 부등식, 최종 하한 (정확 유리수) |
+| `third_check.py`, `log_third_check.txt` | 정리 G3: 두-문턱 색칠의 값, 부등식 (R), (P), 명제 G″, 최종 하한 (정확 유리수) |
 
 ## 실행 (Python 3 + numpy)
 
@@ -82,6 +91,7 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
     python3 threshold_class_check.py 1 2 3 4 5 6 7 8 9 10   # 약 30초
     python3 fuzzy_check.py               # 1초
     python3 balanced_check.py all        # 몇 분
+    python3 third_check.py all           # 약 2분
 
 ## 이전 단계 기록
 

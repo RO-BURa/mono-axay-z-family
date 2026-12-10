@@ -1,0 +1,21 @@
+[upper] a=8: J = 1/(2(4a^2+2a-1)) exactly: True;  8a^2 J = 0.9446494465  (g*: 8a^3/D = 0.9444316348)
+[upper] a=16: J = 1/(2(4a^2+2a-1)) exactly: True;  8a^2 J = 0.9706161137  (g*: 8a^3/D = 0.9705873641)
+[upper] a=32: J = 1/(2(4a^2+2a-1)) exactly: True;  8a^2 J = 0.9848521279  (g*: 8a^3/D = 0.9848484279)
+[upper] a=64: J = 1/(2(4a^2+2a-1)) exactly: True;  8a^2 J = 0.9923081582  (g*: 8a^3/D = 0.9923076887)
+[upper] a=128: J = 1/(2(4a^2+2a-1)) exactly: True;  8a^2 J = 0.9961240899  (g*: 8a^3/D = 0.9961240308)
+[chain3] a=8 seed=5: 149 colourings (13 violate the hypotheses); (R), (P), (C) hold
+[chain3] a=16 seed=5: 150 colourings (6 violate the hypotheses); (R), (P), (C) hold
+[chain3] a=32 seed=5: 150 colourings (0 violate the hypotheses); (R), (P), (C) hold
+[final3] a=8 seed=1: 313 colourings satisfying the hypotheses; min 8a^2(J - LB3) = +1.3668e-03 = 0.700/a^3 (mu2c)
+[final3] a=8 seed=2: 310 colourings satisfying the hypotheses; min 8a^2(J - LB3) = +1.4898e-03 = 0.763/a^3 (zero)
+[final3] a=16 seed=1: 367 colourings satisfying the hypotheses; min 8a^2(J - LB3) = +2.4186e-04 = 0.991/a^3 (tiny)
+[final3] a=16 seed=2: 365 colourings satisfying the hypotheses; min 8a^2(J - LB3) = +2.4203e-04 = 0.991/a^3 (tiny)
+[final3] a=32 seed=1: 395 colourings satisfying the hypotheses; min 8a^2(J - LB3) = +3.2260e-05 = 1.057/a^3 (tiny)
+[final3] a=32 seed=2: 396 colourings satisfying the hypotheses; min 8a^2(J - LB3) = +3.2260e-05 = 1.057/a^3 (tiny)
+[final3] a=64 seed=1: 398 colourings satisfying the hypotheses; min 8a^2(J - LB3) = +4.1587e-06 = 1.090/a^3 (tiny)
+[final3] a=64 seed=2: 400 colourings satisfying the hypotheses; min 8a^2(J - LB3) = +4.1680e-06 = 1.093/a^3 (tiny)
+ALL OK
+
+real	1m46.732s
+user	1m45.278s
+sys	0m0.016s

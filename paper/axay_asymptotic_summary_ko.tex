@@ -1,4 +1,4 @@
-% 한국어 요약: "Monochromatic solutions of ax + ay = z: the first two terms as a -> infinity, with a formal proof"
+% 한국어 요약: "Monochromatic solutions of ax + ay = z: the first three terms as a -> infinity, with a formal proof"
 % 빌드: xelatex axay_asymptotic_summary_ko.tex (두 번). fontspec과 Noto Serif/Sans CJK KR 글꼴이 필요하다.
 \documentclass[10pt]{article}
 \usepackage[a4paper,margin=2.1cm]{geometry}
@@ -32,7 +32,7 @@
 \newcommand{\Jmin}{J_{\min}}
 \newcommand{\one}{\mathbf{1}}
 
-\title{\bfseries $ax+ay=z$의 단색 해: $a\to\infty$에서의 선두항과 둘째 항, 그리고 형식 증명\\[3pt]\large 한국어 요약}
+\title{\bfseries $ax+ay=z$의 단색 해: $a\to\infty$에서의 처음 세 항과 형식 증명\\[3pt]\large 한국어 요약}
 \author{RO-BURa}
 \date{2026년 12월 10일}
 
@@ -40,7 +40,7 @@
 \maketitle
 \vspace{-1.5em}
 \begin{center}\small
-이 글은 영어 논문 초고 \emph{Monochromatic solutions of $ax+ay=z$: the first two terms as $a\to\infty$, with a formal proof}(같은 폴더의 \texttt{axay\_asymptotic.pdf}, 19쪽)의 요약이다. 두 글이 다르면 영어 원본이 기준이며, 정리와 명제의 번호도 원본을 따른다. 증명과 Lean 형식화는 AI 어시스턴트의 도움을 크게 받아 만들었다.
+이 글은 영어 논문 초고 \emph{Monochromatic solutions of $ax+ay=z$: the first three terms as $a\to\infty$, with a formal proof}(같은 폴더의 \texttt{axay\_asymptotic.pdf}, 22쪽)의 요약이다. 두 글이 다르면 영어 원본이 기준이며, 정리와 명제의 번호도 원본을 따른다. 증명과 Lean 형식화는 AI 어시스턴트의 도움을 크게 받아 만들었다.
 \end{center}
 
 \section{문제와 결과}
@@ -55,23 +55,23 @@ $M_a(n)$을 $\{1,\dots,n\}$의 모든 2-색칠에 대한, $ax+ay=z$의 단색 �
 따라서 $\displaystyle\lim_{a\to\infty}8a^6\liminf_{n\to\infty}\frac{M_a(n)}{n^2}=\lim_{a\to\infty}8a^6\limsup_{n\to\infty}\frac{M_a(n)}{n^2}=1$이다(따름정리 1.2).
 \end{pthm}
 
-\begin{pthm}[둘째 항]{정리 1.3}
-모든 정수 $a\ge32768$과 모든 $n$에 대해 $M_a(n)\ge\bigl(1-\frac1{2a}-\frac1{a^3}\bigr)\frac{n^2}{8a^6}-4n$이다.
+\begin{pthm}[다음 두 항]{정리 1.3}
+모든 정수 $a\ge32768$과 모든 $n$에 대해 $M_a(n)\ge\bigl(1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\bigr)\frac{n^2}{8a^6}-4n$이다.
 \end{pthm}
 
 \begin{pthm}{추측 1.4}
 모든 정수 $a\ge1$에 대해 $M_a(n)=n^2/(a^3D(a))+O(n)$이다. 여기서 $D(a)=8a^3+4a^2-2a+1$.
 \end{pthm}
-$a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알려진 값과 같다. $a=2,3,4$는 동반 연구에서 증명했다($a=3,4$는 컴퓨터 보조, $a=2$는 Lean으로도 검증). $a^3D(a)=8a^6(1+O(1/a))$이므로 정리 1.1은 이 추측이 선두항까지 맞음을 보인다. $8a^3/D(a)=1-\frac1{2a}+O(a^{-2})$이므로 정리 1.3은 둘째 항까지 맞음을 보인다(맞는 상한 $n^2/(a^3D(a))+O(n)$은 동반 연구의 기호 계산). 이전에 알려진 것은 상한 $n^2/(2a^4)$(De Loera 외, tight하지 않음)과 상수 없는 $\Omega(n^2)$(Costello–Elvin)이었다.
+$a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알려진 값과 같다. $a=2,3,4$는 동반 연구에서 증명했다($a=3,4$는 컴퓨터 보조, $a=2$는 Lean으로도 검증). $a^3D(a)=8a^6(1+O(1/a))$이므로 정리 1.1은 이 추측이 선두항까지 맞음을 보인다. $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$이므로 정리 1.3은 셋째 항까지 맞음을 보인다(맞는 상한 $n^2/(a^3D(a))+O(n)$은 동반 연구의 기호 계산). 이전에 알려진 것은 상한 $n^2/(2a^4)$(De Loera 외, tight하지 않음)과 상수 없는 $\Omega(n^2)$(Costello–Elvin)이었다.
 
-\textbf{둘째 항(원본 9--10절).} 아래 연속 모델에서 $a\ge32768$이면
+\textbf{둘째·셋째 항(원본 9--11절).} 아래 연속 모델에서 $a\ge32768$이면
 \[
-1-\frac1{2a}-\frac1{a^3}\;\le\;8a^2\Jmin(a)\;\le\;1-\frac1{2a+5},
-\qquad\lim_{a\to\infty}a\bigl(1-8a^2\Jmin(a)\bigr)=\frac12
+1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\;\le\;8a^2\Jmin(a)\;\le\;\frac{4a^2}{4a^2+2a-1},
+\qquad\lim_{a\to\infty}a^2\Bigl(8a^2\Jmin(a)-1+\frac1{2a}\Bigr)=\frac12
 \]
-이다(정리 10.1). 9절은 먼저 $a$의 배수가 아닌 수를 문턱 하나로 칠한 색칠(\emph{문턱 색칠})에서 하한 $1-\frac1{2a}-\frac{1.001}{a^2}$($a\ge8192$)을 보이고, 10절은 모든 색칠로 넓힌다. 정리 1.3은 정리 10.1의 이산판이다.
+이다(정리 11.1, 명제 11.2, 따름정리 11.3). 9절은 먼저 $a$의 배수가 아닌 수를 문턱 하나로 칠한 색칠(\emph{문턱 색칠})에서 둘째 항의 하한 $1-\frac1{2a}-\frac{1.001}{a^2}$($a\ge8192$)을 보이고, 10절은 그것을 모든 색칠로 넓히며($1-\frac1{2a}-\frac1{a^3}$, 정리 10.1), 11절은 셋째 항을 더한다. 정리 1.3은 정리 11.1의 이산판이다.
 
-\textbf{형식 검증.} 정리 1.1, 1.3과 9--10절의 결과는 모두 Lean~4와 Mathlib으로 검증했다. sorry가 없고 표준 공리만 쓴다. 추측의 최적 색칠 $g^*$의 값 $J(g^*)=a/D(a)$는 기호 계산이며 형식화하지 않았다. 이 값은 위 결과의 증명에 쓰이지 않는다.
+\textbf{형식 검증.} 정리 1.1, 1.3과 9--11절의 결과는 모두 Lean~4와 Mathlib으로 검증했다(명제 11.2는 필요한 상한만). sorry가 없고 표준 공리만 쓴다. 추측의 최적 색칠 $g^*$의 값 $J(g^*)=a/D(a)$는 기호 계산이며 형식화하지 않았다. 이 값은 위 결과의 증명에 쓰이지 않는다.
 
 \section{연속 모델과 이산 환원}
 
@@ -101,9 +101,9 @@ $a\ge65536$이면 모든 색칠에서 $8a^2J\ge1-800/a$이다.
 \item \textbf{배제(보조정리 5.2, 5.3; H, R).} 문턱이 중간에 있거나, 빨강 구간이 너무 넓으면 $a$와 무관한 상수 비용이 든다.
 \item \textbf{사다리(보조정리 6.1, K)와 세 경우(원본 7절).} 척도를 올리며 문턱을 따라간다. 문턱이 $\frac12$ 근처이면 C, 중간이면 H, $0$ 근처이면 색 교환 후 K와 C 또는 R을 쓴다. 오차를 모두 모으면 $8a^2J\ge1-800/a$이다.
 \end{enumerate}
-상수 $800$의 대부분은 문턱 위치($400/a$), 배수 오차의 거친 상한($110/a$), 사다리($48/a$)에서 온다. 참된 둘째 항은 $1/(2a)$뿐이다. 10절의 증명은 이 손실을 모두 없앤다.
+상수 $800$의 대부분은 문턱 위치($400/a$), 배수 오차의 거친 상한($110/a$), 사다리($48/a$)에서 온다. 참된 둘째 항은 $1/(2a)$뿐이다. 10--11절의 증명은 이 손실을 모두 없앤다.
 
-\section{둘째 항}
+\section{둘째 항과 셋째 항}
 
 \textbf{원천.} 반쪽 빨강 색칠에서 배수의 첫 경계만 $\frac12-\delta$로 옮기면, 작은 $\delta$에서 정확히 $8a^2J=1-4\delta+(8a+12)\delta^2$이다. $\delta=\frac1{4a+6}$에서 최솟값 $1-\frac1{2a+3}$을 갖는다. 배수가 아닌 수의 경계나 배수의 마지막 경계는 혼자 움직여서는 $1$ 아래로 내려가지 않는다. 곧 $-1/(2a)$는 보조정리 5.1(C)의 ``작은 합 대 중간 합'' 맞바꿈에서 나온다.
 
@@ -130,11 +130,25 @@ Q(Y)^2-\int_0^Y(P)_+-\int_0^Y(K-P)_+=\mathrm{Lin}_\gamma+2\gamma G+G^2-\int_0^{2
 \item 비용을 $\min(\RR,\BB)$와 나머지로 정확히 나누고(보조정리 10.2), 바깥 쌍을 남긴 반쪽 정사각형(10.3)과 위 항등식을 쓴다. 오차 항은 그것을 만든 결함 자신의 선형 비용이 갚는다. 결과는 $J\ge\frac{\gamma^2}{a(2a+1)}$이고, $\gamma=\frac12-\delta<\frac12$이면 반-빨강 결손 $2h_a\delta^2$, $h_a=(1-\frac2a)(1-\frac1{2a})^2$이 더해진다(명제 10.5). 결손을 세려면 $(a/2,a]$의 빨강이 적어야 하고, 이것은 보조정리 10.6이 준다.
 \item $\delta$에 대해 최소화하면 $8a^2J\ge\min_\delta\bigl[C_a(1-2\delta)^2+16a^2h_a\delta^2\bigr]=1-\frac1{2a}-\frac5{8a^3}-\cdots$이다($C_a=\frac{2a}{2a+1}$).
 \end{enumerate}
-추측값 $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\cdots$과의 차이는 $a^{-2}$ 차수로 남는다. 항등식과 각 부등식은 정확한 유리수 계산으로도 대조했다.
+추측값 $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\cdots$과의 차이는 여기서는 $a^{-2}$ 차수로 남는다.
+
+\begin{pthm}[셋째 항]{정리 11.1}
+모든 실수 $a\ge32768$과 모든 색칠에서 $8a^2J\ge1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}$이다.
+\end{pthm}
+균형점에서는 $\gamma$ 위의 빨강 질량이 $\gamma$ 아래의 파랑 질량 $\beta$와 같다($Q(2\gamma)=\gamma$). 둘째 항을 만드는 맞바꿈에서는 $\gamma$ 아래의 배수 일부가 파랑이어야 하므로 $\beta\ge N(\gamma)/a\approx\frac1{4a^2}$이고($N$은 파랑 배수의 누적량), 같은 양의 빨강이 $\gamma$ 위로 밀려난다. 그 선형 비용이 셋째 항이다.
+\begin{enumerate}
+\item (보조정리 11.4) $\beta\le\gamma/8$, $T=2\beta$이면 $2T(\gamma-Q(2\gamma-T))+\beta^2\le2\int_\gamma^{2\gamma}r(s)(s-\gamma)\,ds$. 첫 항은 10절에서 갚던 오차이고, 욕조 원리로 $\beta^2$가 더 남는다.
+\item (보조정리 11.5) 배수의 맞바꿈에 강제된 빨강 $(N(\gamma)/a)^2$을 더하면 최솟값이 $\frac{\gamma^2}{a(2a+1)}$에서 $\frac{\gamma^2(a+1)}{a^2(2a+3)}$로 오른다.
+\item 나머지는 10절과 같다(명제 11.6). $C_a$ 대신 $\tilde C_a=\frac{2(a+1)}{2a+3}$로 최소화하면 $1-\frac1{2a}+\frac1{2a^2}-\frac{13}{8a^3}-\cdots$이다.
+\end{enumerate}
+\begin{pthm}[두-문턱 색칠]{명제 11.2}
+배수를 $[0,A)$, 배수가 아닌 수를 $[0,B)$에서 빨강으로, 큰 합을 빨강으로 칠하고 $A=\frac{2a^2}{D'}$, $B=\frac{2a^2+a}{D'}$, $D'=4a^2+2a-1$로 두면 $J=\frac1{2D'}$, 곧 $8a^2J=\frac{4a^2}{4a^2+2a-1}=1-\frac1{2a}+\frac1{2a^2}-\frac3{8a^3}+\cdots$이다.
+\end{pthm}
+$g^*$와 달리 $a$ 근처의 빨강 배수가 없어도 셋째 항까지 맞는다. 넷째 항은 열려 있다. 항등식과 각 부등식은 정확한 유리수 계산으로도 대조했다.
 
 \section{Lean 형식화}
 
-저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 31개 파일, 약 7900줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
+저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 35개 파일, 약 9400줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}}
@@ -149,7 +163,9 @@ Q(Y)^2-\int_0^Y(P)_+-\int_0^Y(K-P)_+=\mathrm{Lin}_\gamma+2\gamma G+G^2-\int_0^{2
 명제 9.1, 전체 상한 & \texttt{J\_shift\_opt}, \texttt{Jmin\_upper\_second} \\
 명제 9.2 & \texttt{threshold\_second\_order}(파랑 먼저: \texttt{\_blue}) \\
 문턱 부류의 경계와 극한 $\frac12$ & \texttt{JminThr\_bounds}, \texttt{JminThr\_second\_order} \\
-정리 1.3, 10.1 & \texttt{Mmin\_lower\_second}, \texttt{J\_second\_order}, \texttt{Jmin\_second\_bounds}, \texttt{Jmin\_second\_order} \\
+정리 10.1 & \texttt{J\_second\_order}, \texttt{Jmin\_second\_bounds}, \texttt{Jmin\_second\_order} \\
+정리 1.3, 11.1, 따름정리 11.3 & \texttt{Mmin\_lower\_third}, \texttt{J\_third\_order}, \texttt{Jmin\_third\_bounds}, \texttt{Jmin\_third\_order} \\
+명제 11.2, 보조정리 11.4, 11.5 & \texttt{J\_two\_opt}, \texttt{red\_above}, \texttt{phi3\_excess} \\
 보조정리 10.2--10.4, 명제 10.5, 보조정리 10.6 & \texttt{J\_ge\_split}, \texttt{E\_ge\_half\_ext}, \texttt{bal\_identity}, \texttt{bal\_core}, \texttt{prop\_G\_lt}, \texttt{far\_red\_small} \\
 \bottomrule
 \end{tabular}
@@ -158,7 +174,8 @@ Q(Y)^2-\int_0^Y(P)_+-\int_0^Y(K-P)_+=\mathrm{Lin}_\gamma+2\gamma G+G^2-\int_0^{2
 \section{더 읽을거리}
 \begin{itemize}
 \item 전체 증명(영어): \texttt{paper/axay\_asymptotic.pdf}.
-\item 전체 증명(한국어, 더 자세함): \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}, 둘째 항은 \texttt{asymptotic/SECOND\_ORDER.md}(정리 G = 정리 10.1은 §6).
+\item 전체 증명(한국어, 더 자세함): \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}.
+\item 둘째·셋째 항(한국어): \texttt{asymptotic/SECOND\_ORDER.md}. 정리 10.1은 §6, 정리 11.1은 §7.
 \item $a=2,3,4$와 추측의 근거: 저장소 \texttt{mono-axay-z-family}의 \texttt{README.ko.md}.
 \end{itemize}
 

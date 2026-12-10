@@ -18,7 +18,13 @@ so 1 − 800/a − 32a⁶/n ≤ 8a⁶·M_a(n)/n² ≤ 1. **The whole inequality 
 - The conjectured formula n²/(a³D(a)), D = 8a³ + 4a² − 2a + 1, is **correct to leading order** as a → ∞.
 - Previously known were the upper bound n²/(2a⁴) (De Loera et al., not tight) and Ω(n²) without a constant (Costello–Elvin). The asymptotic theorem shows that the true order is a⁻⁶ and the constant is 1/8.
 
-**Second-order term for all colourings (Theorem G, new; [`SECOND_ORDER.md`](SECOND_ORDER.md) §6, in Korean; the English version is Section 10 of the paper).** For every integer a ≥ 32768 and every n,
+**Third-order term (Theorem G3, new; [`SECOND_ORDER.md`](SECOND_ORDER.md) §7, in Korean; the English version is Section 11 of the paper).** For every integer a ≥ 32768 and every n,
+
+    M_a(n)  ≥  (1 − 1/(2a) + 1/(2a²) − 2/a³) · n²/(8a⁶) − 4n,
+
+and in the continuum model 1 − 1/(2a) + 1/(2a²) − 2/a³ ≤ 8a²Ĵ_min ≤ 4a²/(4a² + 2a − 1), so a²(8a²Ĵ_min − 1 + 1/(2a)) → 1/2. The conjectured formula 8a³/D = 1 − 1/(2a) + 1/(2a²) − … is therefore correct up to its third term. The new ingredient: at a balanced point c the red mass above c equals the blue mass below c, so the blue multiples needed for the second-order term force the same amount of red above c, whose linear cost is the third-order term. The upper bound comes from a simple colouring (multiples red on [0, A), non-multiples red on [0, B), A = 2a²/(4a² + 2a − 1), B = (2a² + a)/(4a² + 2a − 1)). Verified in Lean (`Asym.J_third_order`, `Jmin_third_bounds`, `Jmin_third_order`, `Mmin_lower_third`) and checked in exact rational arithmetic (`third_check.py`).
+
+**Second-order term for all colourings (Theorem G; [`SECOND_ORDER.md`](SECOND_ORDER.md) §6, in Korean; the English version is Section 10 of the paper).** For every integer a ≥ 32768 and every n,
 
     M_a(n)  ≥  (1 − 1/(2a) − 1/a³) · n²/(8a⁶) − 4n,
 
@@ -40,6 +46,7 @@ So within this class the conjectured formula is correct up to the second-order t
 - The ladder (Lemma K)
 - The main proof, in three cases
 - The second-order term (Theorem G): the balanced identity, stability once at scale a, the far-red lemma
+- The third-order term (Theorem G3): the red mass forced above the balanced point, and a two-threshold colouring for the upper bound
 
 ## Rigour
 
@@ -47,12 +54,13 @@ So within this class the conjectured formula is correct up to the second-order t
 |---|---|
 | Lemmas 0, S, C, H, R, K, identities, main proof | Elementary. Constants written out (a₀(τ) = max(65536, 800/τ), discrete error 4n); each step checked numerically |
 | Proposition T (second-order term, threshold class) | Elementary. Verified in Lean (lower bound `Asym.threshold_second_order`; matching upper bound 1 − 1/(2a+5) and the limit `JminThr_bounds`, `JminThr_second_order`). Only J(g*) = a/D is a symbolic computation (not formalised) |
+| Theorem G3 (third-order term) | Elementary, constants written out. Verified in Lean (`Asym.J_third_order`, upper bound `Asym.J_two_opt`, discrete form `Asym.Mmin_lower_third`); checked in exact rational arithmetic |
 | Theorem G (second-order term, all colourings) | Elementary, constants written out. Verified in Lean (`Asym.J_second_order`, discrete form `Asym.Mmin_lower_second`); each step also checked in exact rational arithmetic |
-| Lean 4 | Fully machine-checked (`mono-axay-z-asymptotic-lean4`, no sorry). The final statements are the discrete inequalities above (`Asym.Mmin_bounds`, `Asym.Mmin_lower_second`) |
+| Lean 4 | Fully machine-checked (`mono-axay-z-asymptotic-lean4`, no sorry). The final statements are the discrete inequalities above (`Asym.Mmin_bounds`, `Asym.Mmin_lower_second`, `Asym.Mmin_lower_third`) |
 
 **Limitations.**
 - Exact values for individual a are proved separately only for a = 2, 3, 4 (main part of the repository); a ≥ 5 remains open.
-- The constants 65536, 800 and 4, and 32768 in Theorem G, are not optimal. No independent expert review yet.
+- The constants 65536, 800 and 4, and 32768 in Theorems G and G3, are not optimal. No independent expert review yet.
 
 ## Files
 
@@ -66,11 +74,12 @@ So within this class the conjectured formula is correct up to the second-order t
 | `log_lemmaS_elementary_check.txt` | Its output |
 | `charging.py`, `ratio.py` | The charging inequality (★) of an earlier stage and its ratio at g* |
 | `stability_test.py` | Weighted stability test of an earlier stage; the asymptotic theorem uses only the weaker stability (Lemma S) |
-| `SECOND_ORDER.md` | Second-order term: its origin (exact computation), Proposition T (threshold class), loss decomposition of the earlier proof, and Theorem G for all colourings with its proof (§6) (Korean) |
+| `SECOND_ORDER.md` | Second-order term: its origin (exact computation), Proposition T (threshold class), loss decomposition of the earlier proof, Theorem G for all colourings (§6) and Theorem G3, the third-order term (§7) (Korean) |
 | `second_order.py`, `log_second_order.txt` | Exact computation of the effect of each boundary and of the one-parameter family; loss decomposition |
 | `threshold_class_check.py`, `log_threshold_class_check.txt` | Checks the inequalities of Proposition T (exact rationals, 10698 threshold colourings) |
 | `fuzzy_check.py`, `log_fuzzy_check.txt` | Blurred-boundary experiment (all worse than g*) |
 | `balanced_check.py`, `log_balanced_check.txt` | Theorem G: the identities (B1), (B3), each inequality of the proof chain and the final bound (exact rationals) |
+| `third_check.py`, `log_third_check.txt` | Theorem G3: the value of the two-threshold colouring, the inequalities (R), (P), Proposition G″ and the final bound (exact rationals) |
 
 ## Running (Python 3 + numpy)
 
@@ -82,6 +91,7 @@ So within this class the conjectured formula is correct up to the second-order t
     python3 threshold_class_check.py 1 2 3 4 5 6 7 8 9 10   # about 30 s
     python3 fuzzy_check.py               # 1 s
     python3 balanced_check.py all        # a few minutes
+    python3 third_check.py all           # about 2 minutes
 
 ## Records of earlier stages
 

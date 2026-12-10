@@ -2,13 +2,13 @@
 
 # Paper draft (English) + Korean summary
 
-`axay_asymptotic.tex` / `axay_asymptotic.pdf` — *Monochromatic solutions of ax + ay = z: the first two terms as a → ∞, with a formal proof* (draft, 2026-12-10, 19 pages, English).
+`axay_asymptotic.tex` / `axay_asymptotic.pdf` — *Monochromatic solutions of ax + ay = z: the first three terms as a → ∞, with a formal proof* (draft, 2026-12-10, 22 pages, English).
 
-**Korean summary (3 pages):** `axay_asymptotic_summary_ko.pdf` (source `axay_asymptotic_summary_ko.tex`). It covers the results, the outline of the proof and the Lean correspondence, and uses the theorem numbers of the English paper. Korean versions of the full proofs are `../asymptotic/PROOF_ASYMPTOTIC.md` and `../asymptotic/SECOND_ORDER.md`.
+**Korean summary (4 pages):** `axay_asymptotic_summary_ko.pdf` (source `axay_asymptotic_summary_ko.tex`). It covers the results, the outline of the proof and the Lean correspondence, and uses the theorem numbers of the English paper. Korean versions of the full proofs are `../asymptotic/PROOF_ASYMPTOTIC.md` and `../asymptotic/SECOND_ORDER.md`.
 
 **Contents.**
 - Main theorem: for every integer a ≥ 65536 and every n, (1 − 800/a)·n²/(8a⁶) − 4n ≤ M_a(n) ≤ n²/(8a⁶).
-- Theorem 1.3 (second-order term): for every integer a ≥ 32768 and every n, M_a(n) ≥ (1 − 1/(2a) − 1/a³)·n²/(8a⁶) − 4n.
+- Theorem 1.3 (the next two terms): for every integer a ≥ 32768 and every n, M_a(n) ≥ (1 − 1/(2a) + 1/(2a²) − 2/a³)·n²/(8a⁶) − 4n.
 - The complete proof (discrete → continuum reduction, stability lemma, charging lemmas C, H and R, the ladder, case analysis).
 - A description of the Lean formalisation with a correspondence table (`mono-axay-z-asymptotic-lean4`).
 - Section 9: the second-order term −1/(2a) for colourings in which the non-multiples form a threshold.
@@ -17,9 +17,14 @@
   - Both propositions and the limit a(1 − 8a²J_min,thr) → 1/2 are verified in Lean. Only the value J(g*) = a/D is a symbolic computation.
   - A more detailed Korean version is `../asymptotic/SECOND_ORDER.md`.
 - Section 10: the second-order term for all colourings.
-  - Theorem 10.1: for every real a ≥ 32768 and every colouring, 8a²J ≥ 1 − 1/(2a) − 1/a³. Hence 1 − 1/(2a) − 1/a³ ≤ 8a²J_min ≤ 1 − 1/(2a+5) and a(1 − 8a²J_min) → 1/2. Theorem 1.3 is its discrete form.
+  - Theorem 10.1: for every real a ≥ 32768 and every colouring, 8a²J ≥ 1 − 1/(2a) − 1/a³. Hence 1 − 1/(2a) − 1/a³ ≤ 8a²J_min ≤ 1 − 1/(2a+5) and a(1 − 8a²J_min) → 1/2.
   - The threshold is measured at a balanced point γ (Q(2γ) = γ). There the half-square bound becomes an identity (Lemma 10.4) that charges every defect exactly twice its distance to γ; Proposition 10.5 and the far-red Lemma 10.6 finish the proof.
   - Verified in Lean (`Asym.J_second_order`, `Asym.Mmin_lower_second`). The Korean version is §6 of `../asymptotic/SECOND_ORDER.md`.
+- Section 11: the third-order term.
+  - Theorem 11.1: for every real a ≥ 32768 and every colouring, 8a²J ≥ 1 − 1/(2a) + 1/(2a²) − 2/a³. Theorem 1.3 is its discrete form.
+  - Proposition 11.2: a colouring with two thresholds (multiples red on [0, A), non-multiples red on [0, B)) has 8a²J = 4a²/(4a² + 2a − 1). Hence a²(8a²J_min − 1 + 1/(2a)) → 1/2 (Corollary 11.3).
+  - The third term is the cost of the red mass that the blue multiples below the balanced point force above it (Lemmas 11.4, 11.5).
+  - Verified in Lean (`Asym.J_third_order`, `Asym.Jmin_third_bounds`, `Asym.Jmin_third_order`, `Asym.Mmin_lower_third`). The Korean version is §7 of `../asymptotic/SECOND_ORDER.md`.
 - The conjecture M_a(n) = n²/(a³D(a)) + O(n) and the companion results for a = 2, 3, 4 are mentioned as background only.
 
 **Build.**
