@@ -13,14 +13,14 @@ M_a(n)은 {1,…,n}의 모든 2-색칠에 대해, ax + ay = z의 단색 순서 �
 
 | a | 하한 | 위치 |
 |---|---|---|
-| 1 | 부호 동역학을 쓴 짧은 새 증명 (슈어 삼중쌍, 순서 해 n²/11) | 논문 v2 13절, Lean `Asym/Gap/One*.lean` |
+| 1 | 부호 동역학을 쓴 짧은 새 증명 (슈어 삼중쌍, 순서 해 n²/11) | 논문 13절, Lean `Asym/Gap/One*.lean` |
 | 2 | 국소 보조정리 + 먼 영역 인증서 | 별도 저장소 `mono-2x2y-z-lean4`, `Far221/`로 가져옴 |
 | 3, 4 | 국소 보조정리 + Lean 커널이 확인한 먼 영역 인증서 | `a34/`, Lean `Axay34/` |
-| 5 … 63 | 해석적 증명: 벌점 항등식, 마지막 영점 경우 나누기, 1차 조건 | `gap_a5_127/proof_a5_127_v2.md`, Lean `Asym/Gap/` |
+| 5 … 63 | 해석적 증명: 벌점 항등식, 마지막 영점 경우 나누기, 1차 조건 | `gap_a5_127/proof_a5_127.md`, Lean `Asym/Gap/` |
 | ≥ 64 | 해석적 증명 (균형점) | `asymptotic/SECOND_ORDER.md` §8, Lean `Asym/Bal*.lean` |
 
 상한 n²/(a³D) + 7n은 a ≥ 2에서 `Asym.Mmin_upper_exact`이고, a = 1에서는 [1, 4t] ∪ (10t, 11t]를 빨강으로 칠한 색칠이다.
-논문은 `paper/axay_asymptotic_v2.pdf`(13절 추가)이다. 아래의 나머지 내용은 각 경우를 찾은 과정이며 그대로 둔다.
+논문은 `paper/axay_asymptotic.pdf`(13절)이다. 아래는 각 경우를 찾은 과정이다.
 
 **정리 (a = 3, 4; 컴퓨터 보조).**
 

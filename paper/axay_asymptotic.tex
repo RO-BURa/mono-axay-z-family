@@ -43,12 +43,12 @@
 \newcommand{\pos}[1]{(#1)_{+}}
 \newcommand{\negp}[1]{(#1)_{-}}
 
-\title[Monochromatic solutions of $ax+ay=z$]{Monochromatic solutions of $ax+ay=z$:\\ the exact constant for large $a$, with a formal proof}
+\title[Monochromatic solutions of $ax+ay=z$]{Monochromatic solutions of $ax+ay=z$:\\ the exact constant for every $a$, with a formal proof}
 
 % TODO: author name and affiliation
 \author{RO-BURa}
 
-\date{Draft, 11 December 2026}
+\date{Draft, 12 December 2026}
 
 \begin{document}
 
@@ -57,7 +57,7 @@ Let $M_a(n)$ be the minimum, over all $2$-colourings of $\{1,\dots,n\}$, of the 
 \[
 \Bigl(1-\frac{800}{a}\Bigr)\frac{n^2}{8a^6}-4n\;\le\;M_a(n)\;\le\;\frac{n^2}{8a^6}.
 \]
-In particular $8a^6M_a(n)/n^2\to 1$ when $n\to\infty$ and then $a\to\infty$, so the minimum is asymptotically attained by a simple colouring in which an initial segment of length $n/(2a^2)$ and the numbers above $n/a$ are red. The upper bound improves the previously known bound $n^2/(2a^4)+O(n)$ by a factor of order $a^2$, and the lower bound shows that this colouring is optimal up to a factor $1-O(1/a)$. The proof is elementary: a discrete-to-continuum reduction that relies on a cancellation of cubic terms, a quantitative stability lemma for a convolution functional with explicit constants, and a short case analysis. We then determine the constant exactly for large $a$: for every integer $a\ge64$ we have $M_a(n)\ge n^2/(a^3D(a))-4n$ with $D(a)=8a^3+4a^2-2a+1$, and the minimum of the continuum problem equals $a/D(a)$ for every real $a\ge64$. Together with the matching upper bound $M_a(n)\le n^2/(a^3D(a))+7n$, which we prove for every $a\ge2$ with an explicit colouring, this proves the conjectured formula $M_a(n)=n^2/(a^3D(a))+O(n)$ for all $a\ge64$. The key is to measure the threshold of a near-optimal colouring at a balanced point, where every defect is charged exactly its linear cost. On the way we obtain the second and third terms of the expansion in $1/a$; the third is the cost of the red mass that the blue multiples below the balanced point force above it. Three further refinements, among them an exact count of the outer red pairs created by red multiples near $n$, make the bound tight at the extremal colouring. The entire argument, including the final discrete statements, has been formalised in the Lean~4 proof assistant with the Mathlib library.
+In particular $8a^6M_a(n)/n^2\to 1$ when $n\to\infty$ and then $a\to\infty$, so the minimum is asymptotically attained by a simple colouring in which an initial segment of length $n/(2a^2)$ and the numbers above $n/a$ are red. The upper bound improves the previously known bound $n^2/(2a^4)+O(n)$ by a factor of order $a^2$, and the lower bound shows that this colouring is optimal up to a factor $1-O(1/a)$. The proof is elementary: a discrete-to-continuum reduction that relies on a cancellation of cubic terms, a quantitative stability lemma for a convolution functional with explicit constants, and a short case analysis. We then determine the constant exactly for large $a$: for every integer $a\ge64$ we have $M_a(n)\ge n^2/(a^3D(a))-4n$ with $D(a)=8a^3+4a^2-2a+1$, and the minimum of the continuum problem equals $a/D(a)$ for every real $a\ge64$. Together with the matching upper bound $M_a(n)\le n^2/(a^3D(a))+7n$, which we prove for every $a\ge2$ with an explicit colouring, this proves the conjectured formula $M_a(n)=n^2/(a^3D(a))+O(n)$ for all $a\ge64$. The key is to measure the threshold of a near-optimal colouring at a balanced point, where every defect is charged exactly its linear cost. On the way we obtain the second and third terms of the expansion in $1/a$; the third is the cost of the red mass that the blue multiples below the balanced point force above it. Three further refinements, among them an exact count of the outer red pairs created by red multiples near $n$, make the bound tight at the extremal colouring. Finally we prove the lower bound for $1\le a\le63$, analytically for $a=1$ and $5\le a\le63$ and with exact certificates for $a=2,3,4$, so that $|M_a(n)-n^2/(a^3D(a))|\le7(n+1)$ for every integer $a\ge1$; for $a=1$ this recovers the Schur-triple value $n^2/11$ with a short new proof. The entire argument, including the final discrete statements and the combined theorem for all $a\ge1$, has been formalised in the Lean~4 proof assistant with the Mathlib library.
 \end{abstract}
 
 \maketitle
@@ -106,14 +106,14 @@ M_a(n)\;\ge\;\Bigl(1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\Bigr)\frac{n^2}{8a^6}-4
 
 For $a\ge32768$ this is the discrete form of Theorem~\ref{thm:G3}, and for $a\ge64$ it follows from Theorem~\ref{thm:exact} below (Corollary~\ref{cor:low}). Together with Proposition~\ref{prop:two} it shows $1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\le8a^2\Jmin(a)\le4a^2/(4a^2+2a-1)$ for the continuum problem, so that $a^2(8a^2\Jmin(a)-1+\frac1{2a})\to\frac12$. In fact the constant can be determined exactly (Theorem~\ref{thm:exact} below).
 
-\subsection{A conjectured formula, and its proof for large \texorpdfstring{$a$}{a}}
+\subsection{A conjectured formula, and its proof}
 Computations suggest an exact formula for every $a$. Put $D(a)=8a^3+4a^2-2a+1$.
 
 \begin{conjecture}\label{conj:D}
 For every integer $a\ge1$, $M_a(n)=n^2/(a^3D(a))+O(n)$.
 \end{conjecture}
 
-For $a=1$ this is the Schur-triple result ($D(1)=11$). The upper bound $M_a(n)\le n^2/(a^3D(a))+O(n)$ holds for all $a\ge2$: it is attained by an explicit colouring that refines~\eqref{eq:half}. Its value was first computed symbolically in the companion repository; here the value of its continuum form is Proposition~\ref{prop:gstar}, and Corollary~\ref{cor:exact} proves the discrete bound with error $7n$. In companion computations (see the repositories listed in Section~\ref{sec:lean}) the conjecture was also checked for $a=2$, with a proof formalised in Lean, and for $a=3,4$, by a computer-assisted argument in exact rational arithmetic. These results are not part of the present paper. Our final result proves the conjecture for all large $a$.
+For $a=1$ this is the Schur-triple result ($D(1)=11$). The upper bound $M_a(n)\le n^2/(a^3D(a))+O(n)$ holds for all $a\ge2$: it is attained by an explicit colouring that refines~\eqref{eq:half}. Its value was first computed symbolically in the companion repository; here the value of its continuum form is Proposition~\ref{prop:gstar}, and Corollary~\ref{cor:exact} proves the discrete bound with error $7n$. In companion computations (see the repositories listed in Section~\ref{sec:lean}) the conjecture was also checked for $a=2$, with a proof formalised in Lean, and for $a=3,4$, by a computer-assisted argument in exact rational arithmetic. Our main new result proves the conjecture for all large $a$, and Section~\ref{sec:all} adds the remaining values.
 
 \begin{theorem}\label{thm:exact}
 For every integer $a\ge64$ and every integer $n\ge0$,
@@ -123,7 +123,7 @@ For every integer $a\ge64$ and every integer $n\ge0$,
 and the upper bound holds for every integer $a\ge2$. Moreover, the minimum of the continuum problem of Section~\ref{sec:continuum} is exactly $\Jmin(a)=a/D(a)$ for every real $a\ge64$.
 \end{theorem}
 
-In particular, Conjecture~\ref{conj:D} holds for every integer $a\ge64$. Since $a^3D(a)=8a^6(1+O(1/a))$, Theorem~\ref{thm:main} confirms the conjecture to leading order with explicit constants, and Theorem~\ref{thm:second} confirms the next two terms. For the continuum problem, Section~\ref{sec:second} proves the second term for threshold colourings of the non-multiples, Section~\ref{sec:general} for all colourings, Section~\ref{sec:third} adds the third term, and Section~\ref{sec:exact} proves Theorem~\ref{thm:exact}.
+In particular, Conjecture~\ref{conj:D} holds for every integer $a\ge64$. Section~\ref{sec:all} proves the lower bound for $1\le a\le63$ and the upper bound for $a=1$, so the conjecture holds for every integer $a\ge1$ (Theorem~\ref{thm:all}): $|M_a(n)-n^2/(a^3D(a))|\le7(n+1)$. Since $a^3D(a)=8a^6(1+O(1/a))$, Theorem~\ref{thm:main} confirms the conjecture to leading order with explicit constants, and Theorem~\ref{thm:second} confirms the next two terms. For the continuum problem, Section~\ref{sec:second} proves the second term for threshold colourings of the non-multiples, Section~\ref{sec:general} for all colourings, Section~\ref{sec:third} adds the third term, and Section~\ref{sec:exact} proves Theorem~\ref{thm:exact}.
 
 \subsection{Strategy}
 The proof has three parts.
@@ -139,7 +139,7 @@ turns it into a sum of two quadratic expressions. These are compared, block by b
 For the second-order term (Section~\ref{sec:general}) we use stability only once, at the largest scale, and measure the threshold at a \emph{balanced point} $\gamma$, where the red mass of $[0,2\gamma]$ is exactly $\gamma$. There the half-square bound of the stability argument becomes an identity in which every defect of the colouring pays exactly twice its distance to the threshold. Comparing these charges with the trade-off behind Lemma~\ref{lem:C} gives the second-order term without losses at order $1/a$. For the third term (Section~\ref{sec:third}) we use one more fact: at a balanced point the red mass above $\gamma$ equals the blue mass below it, so the blue multiples needed for the second-order term force red mass above $\gamma$, and its linear cost is the third term. For the exact value (Section~\ref{sec:exact}) three costs are counted more carefully: the density of the red non-multiples above $\gamma$, the red multiples paid by the red sums, and the outer red pairs created by red multiples near $a$. The resulting lower bound has its minimum exactly at the balanced point of the conjectured extremal colouring.
 
 \subsection{Formal verification}
-All results of Sections~\ref{sec:continuum}--\ref{sec:proof}, from the definitions of the discrete count to Theorem~\ref{thm:main} and Corollary~\ref{cor:limit}, have been formalised in Lean~4~\cite{Lean4} using Mathlib~\cite{Mathlib}, and so have the results of Sections~\ref{sec:second}--\ref{sec:exact} (Propositions~\ref{prop:shift}, \ref{prop:threshold}, \ref{prop:two} and~\ref{prop:gstar}, Theorems~\ref{thm:G}, \ref{thm:G3}, \ref{thm:G4}, \ref{thm:second} and~\ref{thm:exact}). The development has about $13100$ lines, contains no unproved statements, and uses only the standard axioms. Section~\ref{sec:lean} describes it.
+All results of Sections~\ref{sec:continuum}--\ref{sec:proof}, from the definitions of the discrete count to Theorem~\ref{thm:main} and Corollary~\ref{cor:limit}, have been formalised in Lean~4~\cite{Lean4} using Mathlib~\cite{Mathlib}, and so have the results of Sections~\ref{sec:second}--\ref{sec:exact} (Propositions~\ref{prop:shift}, \ref{prop:threshold}, \ref{prop:two} and~\ref{prop:gstar}, Theorems~\ref{thm:G}, \ref{thm:G3}, \ref{thm:G4}, \ref{thm:second} and~\ref{thm:exact}), and so has Theorem~\ref{thm:all} of Section~\ref{sec:all}, for all $a\ge1$. The development has about $39000$ lines, contains no unproved statements, and uses only the standard axioms. Section~\ref{sec:lean} describes it.
 
 \subsection*{Notation}
 Throughout, $\pos{x}=\max(x,0)$. For a measurable $f:\R\to[0,1]$ and an interval $I$ we write $\Red_f(I)=\int_I f$ and $\Blue_f(I)=\int_I(1-f)$. All functions called colour densities are measurable with values in $[0,1]$.
@@ -450,11 +450,11 @@ In every case $J\ge(1-\tau)/(8a^2)$, which proves Theorem~\ref{thm:continuum}.\q
 
 \section{The Lean formalisation}\label{sec:lean}
 
-The whole argument has been formalised in Lean~4 (toolchain \texttt{v4.37.0-rc2}) with Mathlib (commit \texttt{f5b7d335}). The development, about $15000$ lines in $50$ files, is available at
+The whole argument has been formalised in Lean~4 (toolchain \texttt{v4.37.0-rc2}) with Mathlib (commit \texttt{f5b7d335}). The development, about $39000$ lines of proof in $166$ files together with about $86000$ lines of certificate data for $a=3,4$, is available at
 \begin{center}
 \url{https://github.com/RO-BURa/mono-axay-z-asymptotic-lean4}
 \end{center}
-together with the companion repositories \url{https://github.com/RO-BURa/mono-axay-z-family} (computations for small $a$ and an informal version of this paper) and \url{https://github.com/RO-BURa/mono-2x2y-z-lean4} (the case $a=2$).
+together with the companion repositories \url{https://github.com/RO-BURa/mono-axay-z-family} (computations for small $a$ and an informal version of this paper) and \url{https://github.com/RO-BURa/mono-2x2y-z-lean4} (the case $a=2$). Version~2 of the development imports the latter (directory \texttt{Far221}), adds the cases $a=3,4$ (directory \texttt{Axay34}) and $1\le a\le63$ (directory \texttt{Asym/Gap}), and proves the combined theorem.
 
 \subsection*{What is proved}
 The discrete problem is stated with two short definitions, which are all a reader needs to check:
@@ -489,6 +489,13 @@ Theorem~\ref{thm:exact} consists of
 \textbf{theorem} Asym.Jmin_exact_64 \{a : \(\mathbb{R}\)\} (ha : 64 \(\le\) a) : Jmin a = a / Dst a
 \end{alltt}\end{small}
 with \texttt{Dst a = 8 * a \^{} 3 + 4 * a \^{} 2 - 2 * a + 1}; Theorem~\ref{thm:G4} is \texttt{Asym.J\_exact\_64}, and the lower bound of Theorem~\ref{thm:exact} alone is \texttt{Asym.Mmin\_lower\_exact\_64}. The earlier versions, for $a\ge32768$ and $a\ge128$, are kept under the names without a suffix and with the suffix \texttt{\_128}. Theorem~\ref{thm:G3} is \texttt{Asym.J\_third\_order}, and Corollary~\ref{cor:third} is \texttt{Jmin\_third\_bounds} with \texttt{Jmin\_third\_order}. Theorem~\ref{thm:G} is \texttt{Asym.J\_second\_order}; its two-sided bound and limit are \texttt{Jmin\_second\_bounds} and \texttt{Jmin\_second\_order}. Corollary~\ref{cor:low} is \texttt{J\_third\_order\_64}, \texttt{J\_second\_order\_64} and \texttt{Mmin\_lower\_second\_64}. The command \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for all of them.
+
+Theorem~\ref{thm:all} is
+\begin{small}\begin{alltt}
+\textbf{theorem} Asym.Mmin_asymptotic_ge1 \{A : \(\mathbb{N}\)\} (hA : 1 \(\le\) A) (n : \(\mathbb{N}\)) :
+    |(Mmin A n : \(\mathbb{R}\)) - (n:\(\mathbb{R}\)) ^ 2 / ((A:\(\mathbb{R}\)) ^ 3 * Dst A)| \(\le\) 7 * ((n:\(\mathbb{R}\)) + 1)
+\end{alltt}\end{small}
+in the file \texttt{Asym/Gap/AllGe1.lean}, together with \texttt{Asym.Mmin\_bounds\_ge1} (both bounds separately) and \texttt{Asym.mono\_axay\_z\_all}, which states the lower bound for every colouring and the upper bound for some colouring directly in terms of \texttt{monoTriples}. Its parts are \texttt{Asym.Mmin\_lower\_one} and \texttt{Asym.Mmin\_upper\_one} for $a=1$ (files \texttt{OneSys}, \texttt{One}, \texttt{OneUpper}), \texttt{L221.mono\_2x2y\_z} for $a=2$ (whose \texttt{monoTriples} agrees with ours by definition), \texttt{Axay34.M3\_bounds} and \texttt{Axay34.M4\_bounds} for $a=3,4$, and \texttt{Asym.Mmin\_lower\_ge5\_final} for $5\le a\le63$. The relaxed bound~\eqref{eq:relbound} is \texttt{RelBound}, and \texttt{contBound\_of\_relBound} with \texttt{Mmin\_lower\_of\_cont} turns it into the discrete lower bound. The certificates for $a=2,3,4$ are checked with \texttt{decide +kernel}; there is no \texttt{native\_decide}, and again only the three standard axioms are used.
 
 \needspace{8\baselineskip}
 \subsection*{Correspondence}
@@ -1267,10 +1274,88 @@ If $2w\le\gamma/3$, then $w>\frac\gamma{12}(2-\frac1a)\ge\frac1{17}$ and $J\ge\f
 
 \emph{Checks.} Proposition~\ref{prop:steps64} and the resulting Theorem~\ref{thm:G4} for $a\ge64$ are formalised as \texttt{G\_core7} and \texttt{J\_exact\_64}, with Lemmas~\ref{lem:H3}, \ref{lem:F3}, \ref{lem:crude2} as \texttt{lemmaH3}, \texttt{far\_red\_small3}, \texttt{hext\_of\_far3} and \texttt{prop\_G3\_crude2}; the weaker hypotheses are those of \texttt{bal\_core3} ($\gamma>0$) and \texttt{H\_bound} ($\gamma\ge\frac13$). Every inequality of the proof of Proposition~\ref{prop:steps64} was checked in exact rational arithmetic for all $a\ge64$, and Lemma~\ref{lem:H3} on $416$ random triples with $a\in\{8,16,32\}$, each under its own hypotheses. No violation occurred.
 
+\section{All \texorpdfstring{$a\ge1$}{a >= 1}}\label{sec:all}
+
+In this section we complete the proof of Conjecture~\ref{conj:D}. The upper bound of Theorem~\ref{thm:exact} holds for $a\ge2$, and the lower bound for $a\ge64$. It remains to prove the lower bound for $2\le a\le63$ and both bounds for $a=1$.
+
+\begin{theorem}\label{thm:all}
+For every integer $a\ge1$ and every integer $n\ge0$,
+\[
+\Bigl|\,M_a(n)-\frac{n^2}{a^3D(a)}\Bigr|\;\le\;7(n+1).
+\]
+More precisely, $n^2/(a^3D(a))-4n\le M_a(n)\le n^2/(a^3D(a))+7n$ for every $a\ne2$, and $n^2/616-7(n+1)\le M_2(n)\le n^2/616+7n$.
+\end{theorem}
+
+In particular Conjecture~\ref{conj:D} holds for every integer $a\ge1$. The whole statement is formalised in Lean (Section~\ref{sec:lean}).
+
+\subsection*{The relaxed functional}
+For the lower bounds below $64$ we use a second form of the continuum problem. A \emph{relaxed colouring} is a pair $g=(g_0,g_1)$ of measurable functions with values in $[-1,1]$; the value $+1$ stands for blue and $-1$ for red. Here $g_0$ describes the multiples of $a$ and $g_1$ the other summands. Put $\varepsilon=1/a$ and
+\[
+G=\tfrac1a g_0+\bigl(1-\tfrac1a\bigr)g_1,\qquad P(t)=\int_0^tG,
+\]
+\[
+F(g)=\frac{\varepsilon^2}2+\int_0^\varepsilon G(s)\,P(\varepsilon-s)\dd s+2\int_0^\varepsilon g_0(at)\,P(t)\dd t .
+\]
+For a colouring triple $(\mu,q,\rho)$ put $g_0(x)=1-2\mu(a^2x)$ for $x\le\varepsilon$, $g_0(x)=1-2\rho(ax)$ for $x>\varepsilon$, and $g_1(x)=1-2q(a^2x)$. A change of variables and the identity $[u=v=w]=\frac14(1+f_uf_v+f_uf_w+f_vf_w)$, with $f=\pm1$ the colour, give $J(\mu,q,\rho)=\frac{a^4}4F(g)$. Hence $J\ge a/D(a)$ for all triples follows from
+\begin{equation}\label{eq:relbound}
+F(g)\;\ge\;F^*(a):=\frac{4}{a^3D(a)}\qquad\text{for every relaxed colouring }g,
+\end{equation}
+and Lemma~\ref{lem:reduction} turns this into $M_a(n)\ge n^2/(a^3D(a))-4n$. The relaxed set is weak-$*$ compact and $F$ is weak-$*$ continuous, since $P$ converges uniformly; so $F$ attains its minimum. $F$ is a quadratic polynomial in $g$, and its derivative in the direction of $g_0$ at $x\in[0,\varepsilon]$ is $\frac2a d_0(x)$ with
+\[
+d_0(x)=P(\varepsilon-x)+\tfrac1a\int_{ax}^1g_0+P(x/a).
+\]
+Pushing a minimiser in the direction $-\operatorname{sign}d_0$ on a set of positive measure would lower $F$ at first order. Hence every minimiser satisfies the first-order condition $g_0=-\operatorname{sign}d_0$ almost everywhere on $\{d_0\ne0\}$, and the same for $g_1$.
+
+\subsection*{The case \texorpdfstring{$a=1$}{a = 1}}
+This is the Schur-triple problem, whose value $n^2/22+O(n)$ for unordered solutions is known~\cite{RZ,Schoen,Dat}. We give a short proof in the language of~\eqref{eq:relbound}, because it is the one that is formalised.
+
+For $a=1$ only $g_0$ matters: $G=g_0$ on $[0,1]$, and $2\int_0^1g_0P=P(1)^2$ because $P'=g_0$. Write $c=P(1)$. Then
+\[
+F(g)=\tfrac12+\int_0^1g_0(s)P(1-s)\dd s+c^2=\tfrac12+\int_0^1g_0\,u,\qquad u(x):=P(1-x)+c,
+\]
+and $d_0=u$. Let $g$ be a minimiser. By the first-order condition $g_0u=-|u|$ almost everywhere, so $F(g)=\frac12-\int_0^1|u|$.
+
+Put $v(x)=P(x)+c=u(1-x)$. Then $u'(x)=-g_0(1-x)$ and $v'(x)=g_0(x)$, and the first-order condition, applied at $x$ and at $1-x$, gives
+\[
+u'=\operatorname{sign}v\ \text{where }v\ne0,\qquad v'=-\operatorname{sign}u\ \text{where }u\ne0 .
+\]
+So $H=|u|+|v|$ has derivative $\operatorname{sign}u\operatorname{sign}v-\operatorname{sign}v\operatorname{sign}u=0$ wherever $u,v\ne0$, and one checks that $H$ is constant on every interval on which it is positive. The point $(u,v)$ moves with speed $1$ in each coordinate, clockwise along the square $|u|+|v|=H$.
+
+If $c=0$ then $u(0)=v(0)=0$, and $H$ stays $0$ (a positive value could not decrease back to $0$ at $x=1$). Then $u\equiv0$ and $F(g)=\frac12$. If $c>0$ (the case $c<0$ is symmetric under $g\mapsto-g$), the point starts at $(u,v)(0)=(2c,c)$ and ends at $(u,v)(1)=(c,2c)$, so $H\equiv3c$. Clockwise from $(2c,c)$ the point passes $(3c,0)$, $(0,-3c)$, $(-3c,0)$ and $(0,3c)$ before it reaches $(c,2c)$; this takes time $c+3c+3c+3c+c=11c$, plus $12c$ for every further full turn. Hence $11c\le1$. Since $\int_0^1|u|=\int_0^1|v|$,
+\[
+\int_0^1|u|=\tfrac12\int_0^1H=\tfrac32c\le\tfrac3{22},\qquad F(g)\ge\tfrac12-\tfrac3{22}=\tfrac4{11}=F^*(1).
+\]
+This proves~\eqref{eq:relbound} for $a=1$ and $M_1(n)\ge n^2/11-4n$.
+
+For the upper bound let $t=\lfloor n/11\rfloor+1$ and colour $[1,4t]\cup(10t,11t]$ red and $(4t,10t]$ blue. With $T(m)=m(m-1)/2$, the number of ordered solutions of $x+y=z$ with $x+y\le m$, the monochromatic solutions in $[11t]$ number
+\[
+T(4t)+2T(t)+T(2t)=11t^2-4t\le11t^2 ,
+\]
+the three terms counting red solutions inside $[1,4t]$, red solutions with one summand above $10t$, and blue solutions. Restricting to $[n]$ does not add solutions, and $11t^2\le n^2/11+7n$ for $n\ge19$; for $n\le18$ the trivial bound $M_1(n)\le n(n-1)/2$ suffices. Hence $M_1(n)\le n^2/11+7n$.
+
+\subsection*{The case \texorpdfstring{$a=2$}{a = 2}}
+Here $D(2)=77$ and $a^3D(a)=616$. The bounds $n^2/616-7(n+1)\le M_2(n)\le n^2/616+12(n+1)$ were proved and formalised in the companion repository \texttt{mono-2x2y-z-lean4}: an exact expansion of the functional around the optimal colouring gives a local lemma, and a finite certificate excludes colourings far from it. Its count of monochromatic solutions is the same definition as ours, so its lower bound applies directly, and Corollary~\ref{cor:exact} improves its upper bound to $n^2/616+7n$.
+
+\subsection*{The cases \texorpdfstring{$a=3,4$}{a = 3, 4}}
+For $a=3,4$ we use the same scheme as for $a=2$: a local lemma for perturbations of radius $r(3)=5/494$ and $r(4)=75/18208$ around the extremal colouring $g^*$, and a semidefinite certificate in exact rational arithmetic for the far region. Both are checked by the Lean kernel (\texttt{decide +kernel}, no \texttt{native\_decide}); the certificates are in the companion repository \texttt{mono-axay-z-family}.
+
+\subsection*{The cases \texorpdfstring{$5\le a\le63$}{5 <= a <= 63}}
+For these values no certificate is needed. The proof is analytic and uniform in $a$; we only sketch it, and the full argument is written out in the companion repository (\texttt{gap\_a5\_127/proof\_a5\_127.md}) and formalised in Lean. Let $g$ be a minimiser of $F$ with $F(g)<F^*$; by the symmetry $g\mapsto-g$ we may assume $P(\varepsilon)\ge0$.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Penalty identity.} For every relaxed $g$, $F=\mathrm{Pen}_1+\mathrm{Pen}_2+P_3$ with three nonnegative terms. For instance $\mathrm{Pen}_1=\int_0^{\varepsilon/2}2U(s)(1-G(s)\sigma(s))\dd s$ with $\sigma=\operatorname{sign}P$ and $U(s)=\varepsilon-2s-|P(\varepsilon-s)-P(s)|\ge0$, and $\int_0^s(1-G\sigma)=s-|P(s)|$.
+\item \emph{Last zero.} Let $y$ be the last zero of $P$ in $[0,\varepsilon]$. Changing $g_1$ to blue on $[\max(y,\varepsilon^2),\varepsilon]$ does not increase $F$, and the best change of $g_0$ there is bounded explicitly. This gives a lower bound $\Phi_Y$ when $y\le\varepsilon/2$.
+\item \emph{Far cases.} If $y$ is far from the position $(4a+2)/(aD)$ of the threshold of $g^*$, one of four crude bounds already gives $F\ge F^*$. The constants are explicit rational functions of $a$, checked for $5\le a\le63$ (and up to $127$).
+\item \emph{Near case.} Otherwise the first-order conditions fix the innermost structure of $g$: $g_0$ is red, then blue, then red, and $g_1$ is red, then blue, as for $g^*$. The problem reduces to one state variable, and after a rearrangement to a quadratic polynomial in two variables whose exact minimum is $F^*$.
+\end{enumerate}
+The penalty identity and the existence of minimisers hold for every $a\ge1$; the first-order condition was used above for $a=1$ in the same form.
+
+\subsection*{Proof of Theorem~\ref{thm:all}}
+The upper bounds are Corollary~\ref{cor:exact} for $a\ge2$ and the colouring above for $a=1$. The lower bounds are Theorem~\ref{thm:exact} for $a\ge64$, the preceding subsections for $5\le a\le63$, $a=3,4$ and $a=1$, each combined with Lemma~\ref{lem:reduction}, and the bound of the companion repository for $a=2$. In all cases the lower error is at most $7(n+1)$ and the upper error at most $7n$.\qed
+
 \section{Concluding remarks}
 
 \subsection*{Smaller \texorpdfstring{$a$}{a}}
-Theorem~\ref{thm:exact} settles Conjecture~\ref{conj:D} for $a\ge64$. Its upper bound holds for every $a\ge2$, so together with the companion results for $a\le4$ only the lower bound remains open, for $5\le a\le63$. The first version of the proof needed $a\ge32768$, because Steps~1--4 of the proof of Theorem~\ref{thm:G} located the threshold and the balanced point with generous constants. Propositions~\ref{prop:steps128} and~\ref{prop:steps64} lower this to $128$ and then to $64$, and the remarks after them list what each step needs. Below about $60$ the error $2/a$ of Step~1 becomes the obstacle: it is then too large compared with $\gamma\approx\frac12$ to keep the defects $\beta(\gamma)$, $\sigma$ and $\delta$ below fixed fractions of $\gamma$. The arithmetic of cases~B and~C, by contrast, holds for $a\ge7$. For the smallest values of $a$ the computer-assisted method of the companion repository, which proves the cases $a=3,4$, is an alternative.
+Theorem~\ref{thm:exact} settles Conjecture~\ref{conj:D} for $a\ge64$, and Section~\ref{sec:all} for $1\le a\le63$, so the conjecture now holds for every integer $a\ge1$. The first version of the proof of Theorem~\ref{thm:exact} needed $a\ge32768$, because Steps~1--4 of the proof of Theorem~\ref{thm:G} located the threshold and the balanced point with generous constants. Propositions~\ref{prop:steps128} and~\ref{prop:steps64} lower this to $128$ and then to $64$. Below about $60$ the error $2/a$ of Step~1 becomes the obstacle, and the relaxed functional of Section~\ref{sec:all} with its first-order conditions replaces the stability argument. For $a=2,3,4$ we still use finite certificates; an analytic proof along the lines of the case $5\le a\le63$ for these values would remove the last computer-assisted step.
 
 \subsection*{The terms of the expansion}
 Theorems~\ref{thm:G} and~\ref{thm:G3} determine the second and third terms: $8a^2\Jmin(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$. The case analysis of Section~\ref{sec:proof} loses at order $1/a$ in three places: with $\tau=800/a$, the position of the threshold costs $400/a$, the crude error $e=5\varepsilon c+c/a$ in Lemma~\ref{lem:C} costs $110/a$, and the ladder costs $48/a$, against the true second-order term $1/(2a)$. The proof of Theorem~\ref{thm:G} avoids all three: it uses stability once, at the largest scale, and it charges the defects exactly at a balanced point. The third term needs one more observation, the red mass forced above the balanced point, and the exact value three more (Section~\ref{sec:exact}). In the end all terms agree with $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\frac1{2a^3}+\frac7{16a^4}-\dotsb$.

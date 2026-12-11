@@ -1,4 +1,4 @@
-% 한국어 요약: "Monochromatic solutions of ax + ay = z: the exact constant for large a, with a formal proof"
+% 한국어 요약: "Monochromatic solutions of ax + ay = z: the exact constant for every a, with a formal proof"
 % 빌드: xelatex axay_asymptotic_summary_ko.tex (두 번). fontspec과 Noto Serif/Sans CJK KR 글꼴이 필요하다.
 \documentclass[10pt]{article}
 \usepackage[a4paper,margin=2.1cm]{geometry}
@@ -32,15 +32,15 @@
 \newcommand{\Jmin}{J_{\min}}
 \newcommand{\one}{\mathbf{1}}
 
-\title{\bfseries $ax+ay=z$의 단색 해: 큰 $a$에서의 정확한 상수와 형식 증명\\[3pt]\large 한국어 요약}
+\title{\bfseries $ax+ay=z$의 단색 해: 모든 $a$에서의 정확한 상수와 형식 증명\\[3pt]\large 한국어 요약}
 \author{RO-BURa}
-\date{2026년 12월 11일}
+\date{2026년 12월 12일}
 
 \begin{document}
 \maketitle
 \vspace{-1.5em}
 \begin{center}\small
-이 글은 영어 논문 초고 \emph{Monochromatic solutions of $ax+ay=z$: the exact constant for large $a$, with a formal proof}(같은 폴더의 \texttt{axay\_asymptotic.pdf}, 26쪽)의 요약이다. 두 글이 다르면 영어 원본이 기준이며, 정리와 명제의 번호도 원본을 따른다. 증명과 Lean 형식화는 AI 어시스턴트의 도움을 크게 받아 만들었다.
+이 글은 영어 논문 초고 \emph{Monochromatic solutions of $ax+ay=z$: the exact constant for every $a$, with a formal proof}(같은 폴더의 \texttt{axay\_asymptotic.pdf}, 33쪽)의 요약이다. 두 글이 다르면 영어 원본이 기준이며, 정리와 명제의 번호도 원본을 따른다. 증명과 Lean 형식화는 AI 어시스턴트의 도움을 크게 받아 만들었다.
 \end{center}
 
 \section{문제와 결과}
@@ -62,12 +62,12 @@ $M_a(n)$을 $\{1,\dots,n\}$의 모든 2-색칠에 대한, $ax+ay=z$의 단색 �
 \begin{pthm}{추측 1.4}
 모든 정수 $a\ge1$에 대해 $M_a(n)=n^2/(a^3D(a))+O(n)$이다. 여기서 $D(a)=8a^3+4a^2-2a+1$.
 \end{pthm}
-$a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알려진 값과 같다. $a=2,3,4$는 동반 연구에서 증명했다($a=3,4$는 컴퓨터 보조, $a=2$는 Lean으로도 검증). $a^3D(a)=8a^6(1+O(1/a))$이므로 정리 1.1은 이 추측이 선두항까지 맞음을 보인다. $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$이므로 정리 1.3은 셋째 항까지 맞음을 보인다(맞는 상한은 따름정리 12.3). 이전에 알려진 것은 상한 $n^2/(2a^4)$(De Loera 외, tight하지 않음)과 상수 없는 $\Omega(n^2)$(Costello–Elvin)이었다.
+$a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알려진 값과 같다. $a=1$은 13절에서 새로 짧게 증명하고, $a=2,3,4$는 인증서로, $5\le a\le63$은 해석적으로 증명한다(13절, 모두 Lean 검증). $a^3D(a)=8a^6(1+O(1/a))$이므로 정리 1.1은 이 추측이 선두항까지 맞음을 보인다. $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$이므로 정리 1.3은 셋째 항까지 맞음을 보인다(맞는 상한은 따름정리 12.3). 이전에 알려진 것은 상한 $n^2/(2a^4)$(De Loera 외, tight하지 않음)과 상수 없는 $\Omega(n^2)$(Costello–Elvin)이었다.
 
 \begin{pthm}[정확한 값]{정리 1.5}
 모든 정수 $a\ge64$와 모든 $n$에 대해 $n^2/(a^3D(a))-4n\le M_a(n)\le n^2/(a^3D(a))+7n$이고, 상한은 모든 정수 $a\ge2$에서 성립한다. 또 모든 실수 $a\ge64$에서 연속 문제의 최솟값은 정확히 $\Jmin(a)=a/D(a)$이다.
 \end{pthm}
-그래서 \textbf{추측 1.4가 모든 정수 $a\ge64$에서 성립한다.} 처음 증명은 $a\ge32768$이 필요했고, 문턱 위치를 잡는 단계를 다시 해 $128$로, 다시 $64$로 내렸다(원본 12절 끝).
+그래서 \textbf{추측 1.4가 모든 정수 $a\ge64$에서 성립하고}, 13절의 정리 13.1과 합쳐 \textbf{모든 정수 $a\ge1$에서 성립한다}: $|M_a(n)-n^2/(a^3D(a))|\le7(n+1)$. 처음 증명은 $a\ge32768$이 필요했고, 문턱 위치를 잡는 단계를 다시 해 $128$로, 다시 $64$로 내렸다(원본 12절 끝).
 
 \textbf{둘째·셋째 항(원본 9--11절).} 아래 연속 모델에서 $a\ge64$이면
 \[
@@ -76,7 +76,7 @@ $a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알�
 \]
 이다(정리 11.1, 명제 11.2, 따름정리 11.3). 9절은 먼저 $a$의 배수가 아닌 수를 문턱 하나로 칠한 색칠(\emph{문턱 색칠})에서 둘째 항의 하한 $1-\frac1{2a}-\frac{1.001}{a^2}$($a\ge8192$)을 보이고, 10절은 그것을 모든 색칠로 넓히며($1-\frac1{2a}-\frac1{a^3}$, 정리 10.1), 11절은 셋째 항을 더한다. 정리 1.3은 $a\ge32768$에서는 정리 11.1의 이산판이고, $a\ge64$에서는 정리 1.5에서 따라 나온다(따름정리 12.16).
 
-\textbf{형식 검증.} 정리 1.1, 1.3, 1.5와 9--12절의 결과는 모두 Lean~4와 Mathlib으로 검증했다(명제 11.2, 12.2는 필요한 상한만). sorry가 없고 표준 공리만 쓴다.
+\textbf{형식 검증.} 정리 1.1, 1.3, 1.5, 13.1과 9--12절의 결과는 모두 Lean~4와 Mathlib으로 검증했다(명제 11.2, 12.2는 필요한 상한만). sorry가 없고 표준 공리만 쓴다.
 
 \section{연속 모델과 이산 환원}
 
@@ -179,13 +179,45 @@ $g^*$에서는 꼬리 $[T_0,a]$ 덕분에 $z$가 꼬리에 들어가는 합 $\om
 재료는 넷이다. 보조정리 5.3(R)의 창 크기를 $a$와 무관하게 잡는다(보조정리 12.11). 보조정리 5.2(H)의 가정을 약하게 하고, 두 오차(문턱 아래의 파랑과 위의 빨강)를 따로 둔다. 보조정리 S는 둘의 합만 $2/a$로 묶기 때문이다(보조정리 12.12, 12.17). 균형점에서는 $\gamma$ 아래의 파랑 $\beta(\gamma)$가 $[\gamma,2\gamma]$의 빨강과 같아서 $\beta(\gamma)\le(\gamma+2)/a$이고, 먼 빨강은 $9$ 이하다(보조정리 12.18, 12.19). 반쪽 빨강 결손이 $\delta>\gamma/12$이면 명제 11.6을 $\gamma\ge\frac13$에서 흡수 항을 남긴 채 쓰고, 손실 계수가 $2/a$ 이하라서 $8a^2J\ge1$이다(보조정리 12.14, 12.20).
 $a\ge64$의 경우는 $b\ge\frac{13}2$(창 $(5,6)$), $b<\frac9{2a}$(색 교환 뒤 창 $(15,16)$), $\frac9{2a}\le b\le\frac12-\frac6a$(보조정리 12.17), 나머지(균형점 $\gamma\ge\frac9{25}$)로 나눈다. $64$를 정하는 것은 창 $[30,32]\subseteq[0,a/2]$이고, 그다음은 $\kappa\le\frac17$($a\ge62$)과 $\gamma\ge\frac9{25}$($a\ge60$)이다. 따름정리 12.16: 정리 10.1, 11.1, 1.3도 $a\ge64$에서 성립한다.
 
-\textbf{남은 것.} $5\le a\le63$의 하한이다. $60$ 근처 아래로는 보조정리 S의 오차 $2/a$가 $\gamma\approx\frac12$에 비해 커서, 결함을 $\gamma$의 일정 비율 아래로 묶을 수 없다.
+\textbf{$64$ 아래.} $60$ 근처 아래로는 보조정리 S의 오차 $2/a$가 $\gamma\approx\frac12$에 비해 커서 이 논법이 통하지 않는다. 그래서 $1\le a\le63$은 13절에서 다른 방법(완화 범함수와 1차 조건, 또는 인증서)으로 처리한다.
+
+\section{모든 $a\ge1$ (원본 13절)}
+
+\begin{pthm}[모든 $a$]{정리 13.1}
+모든 정수 $a\ge1$과 모든 $n\ge0$에 대해 $\bigl|M_a(n)-n^2/(a^3D(a))\bigr|\le7(n+1)$이다. 더 자세히는 $a\ne2$이면 $n^2/(a^3D(a))-4n\le M_a(n)\le n^2/(a^3D(a))+7n$이고, $n^2/616-7(n+1)\le M_2(n)\le n^2/616+7n$이다.
+\end{pthm}
+곧 \textbf{추측 1.4가 모든 정수 $a\ge1$에서 성립한다.} 상한은 $a\ge2$이면 정리 1.5에서 이미 나왔고, 하한은 $a\ge64$이면 정리 1.5에서 나왔다. 남은 것은 $1\le a\le63$의 하한과 $a=1$의 상한이다.
+
+\textbf{완화 범함수.} 값이 $[-1,1]$인 가측 함수 쌍 $g=(g_0,g_1)$($+1$은 파랑, $-1$은 빨강)에 대해 $\varepsilon=1/a$, $G=\frac1ag_0+(1-\frac1a)g_1$, $P(t)=\int_0^tG$로 두고
+\[
+F(g)=\frac{\varepsilon^2}2+\int_0^\varepsilon G(s)P(\varepsilon-s)\,ds+2\int_0^\varepsilon g_0(at)P(t)\,dt
+\]
+라 하면 $J=\frac{a^4}4F$이다. 그래서 모든 완화 색칠에서 $F\ge F^*(a)=4/(a^3D(a))$를 보이면 보조정리 2.3으로 $M_a(n)\ge n^2/(a^3D(a))-4n$이 된다. $F$는 최소해를 가지며(약* 콤팩트성), 최소해는 1차 조건 $g_0=-\mathrm{sign}\,d_0$(기울기가 $0$이 아닌 곳에서 거의 모든 곳)을 만족한다.
+
+\textbf{$a=1$ (슈어 삼중쌍).} $G=g_0$이고 $2\int_0^1g_0P=P(1)^2$이다. $c=P(1)$, $u(x)=P(1-x)+c$로 두면 $F=\frac12+\int_0^1g_0u$이고, 최소해에서는 1차 조건으로 $F=\frac12-\int_0^1|u|$이다. $v(x)=P(x)+c=u(1-x)$로 두면
+\[
+u'=\mathrm{sign}\,v,\qquad v'=-\mathrm{sign}\,u
+\]
+이므로 $|u|+|v|$는 양수인 동안 일정하고, 점 $(u,v)$는 정사각형 $|u|+|v|=3|c|$ 위를 시계 방향으로 속력 $1$로 돈다. $c>0$이면 $(2c,c)$에서 출발해 $(3c,0)$, $(0,-3c)$, $(-3c,0)$, $(0,3c)$를 지나 $(c,2c)$에 닿는 데 시간 $11c$가 걸리므로 $11c\le1$이다. $\int|u|=\int|v|$이므로 $\int_0^1|u|=\frac32c\le\frac3{22}$이고 $F\ge\frac12-\frac3{22}=\frac4{11}=F^*(1)$이다. 상한은 $t=\lfloor n/11\rfloor+1$로 두고 $[1,4t]\cup(10t,11t]$를 빨강, $(4t,10t]$를 파랑으로 칠하면 단색 해가 $11t^2-4t$개라서 $M_1(n)\le n^2/11+7n$이다.
+
+\textbf{$a=2$.} 동반 저장소 \texttt{mono-2x2y-z-lean4}의 정리($n^2/616-7(n+1)\le M_2(n)$, Lean 검증)를 그대로 쓴다. 개수의 정의가 같다(Lean에서 \texttt{rfl}). 상한은 정리 1.5의 $+7n$을 쓴다.
+
+\textbf{$a=3,4$.} 최적 색칠 주변의 국소 보조정리와 먼 영역의 반정부호 인증서(정확한 유리수)로 증명하고, 둘 다 Lean 커널이 \texttt{decide +kernel}로 확인한다.
+
+\textbf{$5\le a\le63$.} 인증서 없이 $a$에 고르게 해석적으로 증명한다(\texttt{gap\_a5\_127/proof\_a5\_127.md}).
+\begin{enumerate}
+\item 벌점 항등식: $F=\mathrm{Pen}_1+\mathrm{Pen}_2+P_3$, 세 항 모두 음이 아니다.
+\item $P$의 마지막 영점 $y$로 경우를 나눈다. $[\max(y,\varepsilon^2),\varepsilon]$에서 $g_1$을 파랑으로 바꿔도 $F$가 늘지 않는다.
+\item $y$가 $g^*$의 문턱에서 멀면 거친 하한 네 개 중 하나로 끝난다(상수는 $a=5$--$127$에서 정확한 유리수로 확인).
+\item 가까우면 1차 조건이 가장 안쪽 구조를 $g^*$와 같게 고정하고, 문제는 2변수 이차식으로 줄어 그 정확한 최솟값이 $F^*$이다.
+\end{enumerate}
+
 
 
 
 \section{Lean 형식화}
 
-저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 50개 파일, 약 15000줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
+저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 166개 파일, 증명 약 39000줄과 $a=3,4$ 인증서 자료 약 86000줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}}
@@ -206,6 +238,9 @@ $a\ge64$의 경우는 $b\ge\frac{13}2$(창 $(5,6)$), $b<\frac9{2a}$(색 교환 �
 보조정리 10.2--10.6 & \texttt{J\_ge\_split}, \texttt{bal\_identity}, \texttt{bal\_core}, \texttt{far\_red\_small} \\
 정리 1.5, 12.1, 따름정리 12.3 & \texttt{Mmin\_exact\_64}, \texttt{Mmin\_upper\_exact}, \texttt{J\_exact\_64}, \texttt{Jmin\_exact\_64} \\
 명제 12.2 & \texttt{J\_star\_opt}, \texttt{Jmin\_upper\_exact} \\
+정리 13.1 (모든 $a\ge1$) & \texttt{Mmin\_asymptotic\_ge1}, \texttt{Mmin\_bounds\_ge1}, \texttt{mono\_axay\_z\_all} \\
+13절 $a=1$ & \texttt{Mmin\_lower\_one}, \texttt{Mmin\_upper\_one} \\
+13절 $a=2$; $a=3,4$; $5\le a\le63$ & \texttt{L221.mono\_2x2y\_z}; \texttt{Axay34.M3\_bounds}, \texttt{M4\_bounds}; \texttt{Mmin\_lower\_ge5\_final} \\
 보조정리 12.4--12.7, 명제 12.8, 12.10 & \texttt{W0\_seg}, \texttt{red\_above5}, \texttt{phi5\_excess}, \texttt{H5\_bound}, \texttt{bal\_core5}, \texttt{prop\_GB\_lt} \\
 12.11--12.16 & \texttt{lemmaR2}, \texttt{lemmaH2}, \texttt{far\_red\_small2}, \texttt{G\_core6} \\
 12.17--12.21 & \texttt{lemmaH3}, \texttt{far\_red\_small3}, \texttt{prop\_G3\_crude2}, \texttt{G\_core7} \\
@@ -213,6 +248,6 @@ $a\ge64$의 경우는 $b\ge\frac{13}2$(창 $(5,6)$), $b<\frac9{2a}$(색 교환 �
 \end{tabular}
 \end{center}
 
-{\sloppy\textbf{더 읽을거리.} 전체 증명은 \texttt{paper/axay\_asymptotic.pdf}(영어), \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}와 \texttt{asymptotic/SECOND\_ORDER.md}(한국어). $a=2,3,4$와 추측의 근거는 \texttt{README.ko.md}.\par}
+{\sloppy\textbf{더 읽을거리.} 전체 증명은 \texttt{paper/axay\_asymptotic.pdf}(영어), \texttt{gap\_a5\_127/proof\_a5\_127.md}(한국어, $5\le a\le127$), \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}와 \texttt{asymptotic/SECOND\_ORDER.md}(한국어). $a=2,3,4$와 추측의 근거는 \texttt{README.ko.md}.\par}
 
 \end{document}

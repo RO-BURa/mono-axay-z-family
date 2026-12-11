@@ -15,15 +15,14 @@ It is assembled from:
 
 | a | lower bound | where |
 |---|---|---|
-| 1 | short new proof by sign dynamics (Schur triples, value n²/11 ordered) | paper v2 §13, Lean `Asym/Gap/One*.lean` |
+| 1 | short new proof by sign dynamics (Schur triples, value n²/11 ordered) | paper §13, Lean `Asym/Gap/One*.lean` |
 | 2 | local lemma + far-region certificate | separate repository `mono-2x2y-z-lean4`, imported as `Far221/` |
 | 3, 4 | local lemma + far-region certificate checked by the Lean kernel | `a34/`, Lean `Axay34/` |
-| 5 … 63 | analytic: penalty identity, last-zero case split, first-order conditions | `gap_a5_127/proof_a5_127_v2.md`, Lean `Asym/Gap/` |
+| 5 … 63 | analytic: penalty identity, last-zero case split, first-order conditions | `gap_a5_127/proof_a5_127.md`, Lean `Asym/Gap/` |
 | ≥ 64 | analytic (balanced point) | `asymptotic/SECOND_ORDER.md` §8, Lean `Asym/Bal*.lean` |
 
 The upper bound n²/(a³D) + 7n is `Asym.Mmin_upper_exact` for a ≥ 2 and an explicit colouring (red [1, 4t] ∪ (10t, 11t]) for a = 1.
-The paper is `paper/axay_asymptotic_v2.pdf` (new Section 13); the earlier sections below describe how the
-individual cases were found and are kept as they were.
+The paper is `paper/axay_asymptotic.pdf` (Section 13). The sections below describe how the individual cases were found.
 
 **Theorem (a = 3, 4; computer-assisted).**
 

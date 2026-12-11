@@ -2,11 +2,9 @@
 
 # 논문 초고 (영어) + 한국어 요약
 
-**판 2 (2026-12-12): `axay_asymptotic_v2.tex` / `axay_asymptotic_v2.pdf`(33쪽), `axay_asymptotic_summary_ko_v2.tex` / `.pdf`(5쪽).** 제목은 *… the exact constant for every a, with a formal proof*입니다. 새 13절이 추측을 모든 a ≥ 1에서 증명합니다: |M_a(n) − n²/(a³D(a))| ≤ 7(n+1) (정리 13.1, Lean `Asym.Mmin_asymptotic_ge1`). a = 1의 짧은 증명(1차 조건의 부호 동역학, 11c ≤ 1), a = 2, 3, 4(Lean이 확인한 인증서), 5 ≤ a ≤ 63의 해석적 증명 개요(`../gap_a5_127/proof_a5_127_v2.md`)가 들어 있습니다. 초록, 서론, Lean 절, 맺음말도 그에 맞게 고쳤습니다. 아래의 판 1은 그대로 둡니다.
+`axay_asymptotic.tex` / `axay_asymptotic.pdf` — *Monochromatic solutions of ax + ay = z: the exact constant for every a, with a formal proof* (초고, 2026-12-12, 33쪽, 영어).
 
-`axay_asymptotic.tex` / `axay_asymptotic.pdf` — *Monochromatic solutions of ax + ay = z: the exact constant for large a, with a formal proof* (초고, 2026-12-11, 31쪽, 영어).
-
-**한국어 요약(4쪽):** `axay_asymptotic_summary_ko.pdf` (원본 `axay_asymptotic_summary_ko.tex`). 결과, 증명의 흐름, Lean 대응을 담았고, 정리 번호는 영어 원본과 같습니다. 증명 전문의 한국어판은 `../asymptotic/PROOF_ASYMPTOTIC.md`와 `../asymptotic/SECOND_ORDER.md`입니다.
+**한국어 요약(5쪽):** `axay_asymptotic_summary_ko.pdf` (원본 `axay_asymptotic_summary_ko.tex`). 결과, 증명의 흐름, Lean 대응을 담았고, 정리 번호는 영어 원본과 같습니다. 증명 전문의 한국어판은 `../asymptotic/PROOF_ASYMPTOTIC.md`와 `../asymptotic/SECOND_ORDER.md`입니다.
 
 **내용.**
 - 주정리: 정수 a ≥ 65536과 모든 n에 대해 (1 − 800/a)·n²/(8a⁶) − 4n ≤ M_a(n) ≤ n²/(8a⁶).
@@ -34,7 +32,7 @@
   - 32768에서 128로(12절 끝): 창의 크기가 상수인 보조정리 R(보조정리 12.11), 가정 2e ≤ b로 약하게 한 보조정리 H(12.12), a ≥ 108에서 쓰는 먼 빨강 보조정리(12.13), 반쪽 빨강 결손이 클 때 쓰는 명제 11.6의 거친 꼴(12.14)로 1–4단계를 a ≥ 128에서 다시 합니다(명제 12.15). 따름정리 12.16은 정리 10.1, 11.1, 1.3을 a ≥ 64로 넓힙니다.
   - 128에서 64로(12절 끝): 문턱 아래의 파랑과 위의 빨강을 따로 두는 보조정리 H(12.17), 균형점에서 β(γ) = Red_r([γ, 2γ])라서 β(γ) ≤ (γ + 2)/a라는 항등식(12.18), a ≥ 64의 먼 빨강 보조정리(12.19), 흡수 항을 남긴 γ ≥ 1/3의 명제 11.6 거친 꼴(12.20)로 1–4단계를 a ≥ 64에서 다시 합니다(명제 12.21).
   - Lean으로 검증했습니다(`Asym.J_exact_64`, `Asym.Jmin_exact_64`, `Asym.Mmin_lower_exact_64`, `Asym.J_star_opt`, 이산 상한 `Asym.Mmin_upper_exact`, 양쪽 경계 `Asym.Mmin_exact_64`; a ≥ 32768, a ≥ 128인 이전 판은 `Asym.J_exact`, `Asym.J_exact_128`). 한국어 판은 `../asymptotic/SECOND_ORDER.md` §8입니다(문턱 128과 64는 §8.8–8.9).
-- a = 2, 3, 4의 동반 결과는 배경으로만 언급합니다. 5 ≤ a ≤ 63의 하한은 열려 있습니다(맺음말). 상한은 모든 a ≥ 2에서 성립합니다.
+- 13절(모든 a ≥ 1): 정리 13.1, 모든 정수 a ≥ 1에서 |M_a(n) − n²/(a³D(a))| ≤ 7(n+1) (Lean `Asym.Mmin_asymptotic_ge1`). a = 1의 짧은 증명(1차 조건의 부호 동역학, 11c ≤ 1), a = 2, 3, 4(Lean이 확인한 인증서), 5 ≤ a ≤ 63의 해석적 증명 개요(`../gap_a5_127/proof_a5_127.md`)가 들어 있습니다.
 
 **빌드.**
 

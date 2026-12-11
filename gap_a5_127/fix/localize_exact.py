@@ -1,5 +1,5 @@
 # Exact rational re-check of 8.21 (cases 2 and 3) and 8.22-2, with the discriminant (continuity) condition.
-# Repairs review items N1, N2, N3. No grid point is trusted: every y- or v-range is covered by monotone bounds.
+# Repairs review items N1, N2, N3. v2: reports the real closing margin (review2 m4, m5). No grid point is trusted: every y- or v-range is covered by monotone bounds.
 from fractions import Fraction as Fr
 import math, sys
 
@@ -47,7 +47,8 @@ def case3_interval(a,ylo,yhi):
         valid=True
         for y in (ylo,yhi):
             z2=(2*y-E2)/(2-1/a_)
-            if z2>th*y and 2*th*y-Mb<(y-E2)+z2/a_: valid=False
+            assert z2>th*y      # always true: z2/y >= 1/(2-1/a) > 1/2 > th
+            if 2*th*y-Mb<(y-E2)+z2/a_: valid=False
         if not valid: continue
         E=max((yhi-E2+Mb)/(2-1/a_),Mb)
         m=2*E2-yhi*(1+2/a_)-4*E/a_-yhi/(a_*a_)
@@ -58,7 +59,8 @@ def case3_interval(a,ylo,yhi):
         z2h=(2*yhi-E2)/(2-1/a_)
         crude=2*E2-yhi*(1+2/a_)-4*z2h/a_-yhi/(a_*a_)
         if plus_ok or crude>0:
-            if best is None or m>best[0]: best=(m,th,plus_ok,crude>0)
+            real = m if plus_ok else min(m,crude)   # margin that actually closes this interval
+            if best is None or real>best[0]: best=(real,th,plus_ok,crude>0)
     return (best is not None), best
 
 def case3(a,K=60):
@@ -105,5 +107,5 @@ if __name__=="__main__":
         a_,e,Fs=consts(a)
         if not(ok3 and okr): bad.append(a)
         if a in (5,6,7,10,20,63,127) or not(ok3 and okr):
-            print(f"a={a}: case2 from y={float(y1/(e*e)):.5f} eps^2; case3 ok={ok3} worst margin={(float(w/(e*e)) if isinstance(w,Fr) else w)}; rho-case ok={okr} ratio={ratio:.3f} v1={v1:.4f}eps^2",flush=True)
+            print(f"a={a}: case2 from y={float(y1/(e*e)):.5f} eps^2; case3 ok={ok3} worst real margin={(float(w/(e*e)) if isinstance(w,Fr) else w)}; rho-case ok={okr} ratio={ratio:.3f} v1={v1:.4f}eps^2",flush=True)
     print("fail:",bad)
