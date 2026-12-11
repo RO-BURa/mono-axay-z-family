@@ -24,9 +24,9 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 
 이고, 정수 a ≥ 64와 모든 n에 대해
 
-    M_a(n)  ≥  n²/(a³D(a)) − 4n
+    n²/(a³D(a)) − 4n  ≤  M_a(n)  ≤  n²/(a³D(a)) + 7n
 
-입니다. 상한 M_a(n) ≤ n²/(a³D(a)) + O(n)(저장소 본문의 기호 계산, 모든 a ≥ 2, Lean 아님)과 합치면 **정수 a ≥ 64에서 추측 M_a(n) = n²/(a³D(a)) + O(n)이 성립합니다.** 증명은 정리 G3의 세 곳을 다듬습니다. 균형점 위의 빨강은 비배수라 밀도가 1 − 1/a 이하라는 것, [c, 2c]와 [2c, 1]의 빨강 배수는 빨강 합의 항 W₀가 따로 갚는다는 것, g*의 빨강 꼬리가 만드는 바깥 빨강 쌍을 삼각형 Fubini로 정확히 센다는 것입니다. 그러면 하한 c²/((a+1)(2a−1)) + a(1 − 2c)²/(2a+1)의 최솟값이 정확히 a/D이고, 그 최솟값은 g*의 균형점에서 나옵니다. 나머지 경우는 8a²Ĵ ≥ 1입니다. g*가 a/D를 줍니다. 처음 증명은 a ≥ 32768이 필요했습니다(`Asym.J_exact`, `Asym.Jmin_exact`, `Asym.Mmin_lower_exact`). 32768은 색칠의 문턱 위치를 잡을 때 상수를 넉넉하게 잡아서 나온 것뿐이었습니다. **새로:** 창의 크기가 상수인 보조정리 R(보조정리 R₂), 가정을 약하게 한 보조정리 H(보조정리 H₂), 창을 줄인 먼 빨강 보조정리(보조정리 F₂), 반쪽 빨강 결손이 클 때의 명제 G″의 거친 꼴을 쓰면 같은 증명이 a ≥ 128에서 됩니다(`SECOND_ORDER.md` §8.8). **더 새로:** 명제 G″와 (H)의 핵심 보조정리는 c ≥ 2/5가 아니라 c > 0, c ≥ 1/3만 있으면 됩니다. 보조정리 S의 두 오차를 따로 두는 보조정리 H(보조정리 H₃), 균형점에서 β(c)가 [c, 2c]의 빨강 질량과 같다는 항등식(그래서 β(c) ≤ (c + 2)/a), 흡수 항을 남긴 명제 G″의 거친 꼴을 더하면 같은 증명이 a ≥ 64에서 됩니다(`SECOND_ORDER.md` §8.9). Lean으로 검증했고(`Asym.J_exact_64`, `Asym.Jmin_exact_64`, `Asym.Mmin_lower_exact_64`; a ≥ 128판 `Asym.J_exact_128` 등; 상한 `Asym.J_star_opt`), 정확한 유리수 계산으로도 대조했습니다(`exact_check.py`, `threshold_check.py`).
+입니다. 상한은 모든 정수 a ≥ 2에서 성립합니다. 그래서 **정수 a ≥ 64에서 추측 M_a(n) = n²/(a³D(a)) + O(n)이 성립하고, 양쪽 모두 Lean으로 검증했습니다**(`Asym.Mmin_exact_64`). 상한은 이산 g*에서 옵니다. n = a²Dt이면 g*의 문턱이 정확히 블록 끝에 놓여서 계단 밀도가 가산 집합을 빼고 g*와 같고, 이산–연속 비교를 반대 방향으로 쓰면 단색 해가 n²/(a³D) + 4n 이하입니다(`Asym.Mmin_upper_exact`, `SECOND_ORDER.md` §8.6. 처음에는 저장소 본문의 기호 계산으로 얻었습니다). 증명은 정리 G3의 세 곳을 다듬습니다. 균형점 위의 빨강은 비배수라 밀도가 1 − 1/a 이하라는 것, [c, 2c]와 [2c, 1]의 빨강 배수는 빨강 합의 항 W₀가 따로 갚는다는 것, g*의 빨강 꼬리가 만드는 바깥 빨강 쌍을 삼각형 Fubini로 정확히 센다는 것입니다. 그러면 하한 c²/((a+1)(2a−1)) + a(1 − 2c)²/(2a+1)의 최솟값이 정확히 a/D이고, 그 최솟값은 g*의 균형점에서 나옵니다. 나머지 경우는 8a²Ĵ ≥ 1입니다. g*가 a/D를 줍니다. 처음 증명은 a ≥ 32768이 필요했습니다(`Asym.J_exact`, `Asym.Jmin_exact`, `Asym.Mmin_lower_exact`). 32768은 색칠의 문턱 위치를 잡을 때 상수를 넉넉하게 잡아서 나온 것뿐이었습니다. **새로:** 창의 크기가 상수인 보조정리 R(보조정리 R₂), 가정을 약하게 한 보조정리 H(보조정리 H₂), 창을 줄인 먼 빨강 보조정리(보조정리 F₂), 반쪽 빨강 결손이 클 때의 명제 G″의 거친 꼴을 쓰면 같은 증명이 a ≥ 128에서 됩니다(`SECOND_ORDER.md` §8.8). **더 새로:** 명제 G″와 (H)의 핵심 보조정리는 c ≥ 2/5가 아니라 c > 0, c ≥ 1/3만 있으면 됩니다. 보조정리 S의 두 오차를 따로 두는 보조정리 H(보조정리 H₃), 균형점에서 β(c)가 [c, 2c]의 빨강 질량과 같다는 항등식(그래서 β(c) ≤ (c + 2)/a), 흡수 항을 남긴 명제 G″의 거친 꼴을 더하면 같은 증명이 a ≥ 64에서 됩니다(`SECOND_ORDER.md` §8.9). Lean으로 검증했고(`Asym.J_exact_64`, `Asym.Jmin_exact_64`, `Asym.Mmin_lower_exact_64`; a ≥ 128판 `Asym.J_exact_128` 등; 상한 `Asym.J_star_opt`, `Asym.Mmin_upper_exact`), 정확한 계산으로도 대조했습니다(`exact_check.py`, `threshold_check.py`, `discrete_upper_check.py`).
 
 **셋째 항 (정리 G3, [`SECOND_ORDER.md`](SECOND_ORDER.md) §7, 논문 11절).** 정수 a ≥ 64와 모든 n에 대해(처음에는 a ≥ 32768에서 증명했고, a ≥ 64는 정리 G4에서 따라 나옵니다)
 
@@ -65,7 +65,7 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 |---|---|
 | 보조정리 0, S, C, H, R, K, 항등식, 본 증명 | 초등적. 상수까지 적었고(a₀(τ) = max(65536, 800/τ), 이산 오차 4n), 각 단계를 수치로 대조함 |
 | 명제 T (둘째 항, 문턱 부류) | 초등적. Lean으로 검증함(하한 `Asym.threshold_second_order`, 맞는 상한 1 − 1/(2a+5)와 극한 `JminThr_bounds`, `JminThr_second_order`). J(g*) = a/D만 기호 계산(형식화 안 함) |
-| 정리 G4 (정확한 값, a ≥ 64) | 초등적, 상수 명시. Lean으로 검증함(`Asym.J_exact_64`, `Asym.Jmin_exact_64`, 상한 `Asym.J_star_opt`, 이산판 `Asym.Mmin_lower_exact_64`; 이전 판 a ≥ 32768은 `Asym.J_exact`, a ≥ 128은 `Asym.J_exact_128`). 정확한 유리수 계산으로도 대조함 |
+| 정리 G4 (정확한 값, a ≥ 64) | 초등적, 상수 명시. Lean으로 검증함(`Asym.J_exact_64`, `Asym.Jmin_exact_64`, 상한 `Asym.J_star_opt`, 이산판 `Asym.Mmin_lower_exact_64`, 모든 a ≥ 2의 이산 상한 `Asym.Mmin_upper_exact`, 둘을 합친 `Asym.Mmin_exact_64`; 이전 판 a ≥ 32768은 `Asym.J_exact`, a ≥ 128은 `Asym.J_exact_128`). 정확한 유리수 계산으로도 대조함 |
 | 정리 G3 (셋째 항) | 초등적, 상수 명시. Lean으로 검증함(`Asym.J_third_order`, 상한 `Asym.J_two_opt`, 이산판 `Asym.Mmin_lower_third`). 정확한 유리수 계산으로도 대조함 |
 | 정리 G (둘째 항, 모든 색칠) | 초등적, 상수 명시. Lean으로 검증함(`Asym.J_second_order`, 이산판 `Asym.Mmin_lower_second`). 각 단계를 정확한 유리수 계산으로도 대조함 |
 | Lean 4 | 전부 기계 검증함 (`mono-axay-z-asymptotic-lean4`, sorry 없음). 최종 명제는 위의 이산 부등식(`Asym.Mmin_bounds`, `Asym.Mmin_lower_second`, `Asym.Mmin_lower_third`, `Asym.Mmin_lower_exact`)과 Ĵ_min = a/D(`Asym.Jmin_exact`) |
@@ -93,6 +93,7 @@ M_a(n)은 {1, …, n}의 2-색칠 중에서, ax + ay = z의 단색 순서 해 �
 | `balanced_check.py`, `log_balanced_check.txt` | 정리 G: 항등식 (B1), (B3), 증명 사슬의 각 부등식, 최종 하한 (정확 유리수) |
 | `third_check.py`, `log_third_check.txt` | 정리 G3: 두-문턱 색칠의 값, 부등식 (R), (P), 명제 G″, 최종 하한 (정확 유리수) |
 | `exact_check.py`, `log_exact_check.txt` | 정리 G4: J(g*) = a/D, 기호 항등식, 부등식 (W), (R′), (P′), (H′), 명제 G‴, B, 시험 색칠 1440개에서 J ≥ a/D (정확 유리수) |
+| `discrete_upper_check.py`, `log_discrete_upper_check.txt` | 이산 상한: 이산 g*의 정확한 해 개수(a = 2, …, 6)와 `Mmin_upper_exact` 증명의 색칠을 일반 n에서 대조 |
 | `threshold_check.py`, `log_threshold_check.txt` | a ≥ 128과 a ≥ 64의 정리 G4: 각 증명에서 a에 의존하는 부등식 전부와 각각이 성립하기 시작하는 a, 무작위 색칠에서 보조정리 R₂, H₂, H₃, 산수 보조정리 (정확 유리수) |
 
 ## 실행 (Python 3 + numpy)

@@ -62,12 +62,12 @@ $M_a(n)$을 $\{1,\dots,n\}$의 모든 2-색칠에 대한, $ax+ay=z$의 단색 �
 \begin{pthm}{추측 1.4}
 모든 정수 $a\ge1$에 대해 $M_a(n)=n^2/(a^3D(a))+O(n)$이다. 여기서 $D(a)=8a^3+4a^2-2a+1$.
 \end{pthm}
-$a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알려진 값과 같다. $a=2,3,4$는 동반 연구에서 증명했다($a=3,4$는 컴퓨터 보조, $a=2$는 Lean으로도 검증). $a^3D(a)=8a^6(1+O(1/a))$이므로 정리 1.1은 이 추측이 선두항까지 맞음을 보인다. $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$이므로 정리 1.3은 셋째 항까지 맞음을 보인다(맞는 상한 $n^2/(a^3D(a))+O(n)$은 동반 연구의 기호 계산). 이전에 알려진 것은 상한 $n^2/(2a^4)$(De Loera 외, tight하지 않음)과 상수 없는 $\Omega(n^2)$(Costello–Elvin)이었다.
+$a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알려진 값과 같다. $a=2,3,4$는 동반 연구에서 증명했다($a=3,4$는 컴퓨터 보조, $a=2$는 Lean으로도 검증). $a^3D(a)=8a^6(1+O(1/a))$이므로 정리 1.1은 이 추측이 선두항까지 맞음을 보인다. $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$이므로 정리 1.3은 셋째 항까지 맞음을 보인다(맞는 상한은 따름정리 12.3). 이전에 알려진 것은 상한 $n^2/(2a^4)$(De Loera 외, tight하지 않음)과 상수 없는 $\Omega(n^2)$(Costello–Elvin)이었다.
 
 \begin{pthm}[정확한 값]{정리 1.5}
-모든 정수 $a\ge64$와 모든 $n$에 대해 $M_a(n)\ge n^2/(a^3D(a))-4n$이다. 또 모든 실수 $a\ge64$에서 연속 문제의 최솟값은 정확히 $\Jmin(a)=a/D(a)$이다.
+모든 정수 $a\ge64$와 모든 $n$에 대해 $n^2/(a^3D(a))-4n\le M_a(n)\le n^2/(a^3D(a))+7n$이고, 상한은 모든 정수 $a\ge2$에서 성립한다. 또 모든 실수 $a\ge64$에서 연속 문제의 최솟값은 정확히 $\Jmin(a)=a/D(a)$이다.
 \end{pthm}
-그래서 위의 상한과 합치면 \textbf{추측 1.4가 모든 정수 $a\ge64$에서 성립한다.} 처음 증명은 $a\ge32768$이 필요했고, 문턱 위치를 잡는 단계를 다시 해 $128$로, 다시 $64$로 내렸다(원본 12절 끝).
+그래서 \textbf{추측 1.4가 모든 정수 $a\ge64$에서 성립한다.} 처음 증명은 $a\ge32768$이 필요했고, 문턱 위치를 잡는 단계를 다시 해 $128$로, 다시 $64$로 내렸다(원본 12절 끝).
 
 \textbf{둘째·셋째 항(원본 9--11절).} 아래 연속 모델에서 $a\ge64$이면
 \[
@@ -88,7 +88,7 @@ $a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알�
 \end{itemize}
 
 \begin{pthm}[이산 → 연속]{보조정리 2.3}
-$n=a^2m$이고 색칠에서 블록 평균으로 만든 계단 밀도를 쓰면 $m^2J\le\#\mathrm{mono}+3n$이다. 따라서 $M_a(n)\ge\frac{n^2}{a^4}\Jmin-4n$이다.
+$n=a^2m$이고 색칠에서 블록 평균으로 만든 계단 밀도를 쓰면 $m^2J\le\#\mathrm{mono}+3n$이고, 거꾸로 $\#\mathrm{mono}\le m^2J+4n$이다. 따라서 $M_a(n)\ge\frac{n^2}{a^4}\Jmin-4n$이다.
 \end{pthm}
 핵심은 3차항 상쇄 $[u=v=w]=(1-u)(1-v)+w(u+v-1)$이다. 상한은 ``앞 절반 빨강'' 색칠($\mu=q=1$ on $[0,\frac12]$, $\rho=1$)에서 오고, $J=1/(8a^2)$이다(명제 2.1). 이산으로는 $[1,n/(2a^2)]\cup(n/a,n]$을 빨강으로 칠한다(명제 2.2). 그래서 정리 1.1은 다음 연속 정리로 귀결된다.
 
@@ -159,7 +159,7 @@ $g^*$와 달리 $a$ 근처의 빨강 배수가 없어도 셋째 항까지 맞는
 \begin{pthm}[$g^*$]{명제 12.2}
 $a\ge2$, $D=D(a)$, $A^*=4a^3/D$, $B^*=(4a^3+2a^2)/D$, $T_0=a(1-\frac1D)$로 두자. 배수를 $[0,A^*)\cup[T_0,a]$에서, 배수가 아닌 수를 $[0,B^*)$에서 빨강으로 칠하고 큰 합을 빨강으로 두면 $J=a/D$이다.
 \end{pthm}
-따라서 $a\ge64$이면 $\Jmin(a)=a/D(a)$이고, 이산으로는 $M_a(n)\ge n^2/(a^3D(a))-4n$이다(따름정리 12.3, 곧 정리 1.5).
+따라서 $a\ge64$이면 $\Jmin(a)=a/D(a)$이고, 이산으로는 $M_a(n)\ge n^2/(a^3D(a))-4n$이다(따름정리 12.3, 곧 정리 1.5). 상한 $n^2/(a^3D(a))+7n$($a\ge2$)은 $g^*$의 이산판에서 온다($m=Dt$이면 계단 밀도가 $g^*$와 같다).
 
 11절의 하한은 $1-\frac1{2a}+\frac1{2a^2}-\frac{13}{8a^3}$에서 멈추었다. $g^*$에서 정답과의 차이 $\frac98a^{-3}$는 세 곳에서 오고, 다음과 같이 회수한다.
 \begin{enumerate}
@@ -185,7 +185,7 @@ $a\ge64$의 경우는 $b\ge\frac{13}2$(창 $(5,6)$), $b<\frac9{2a}$(색 교환 �
 
 \section{Lean 형식화}
 
-저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 48개 파일, 약 14300줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
+저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 50개 파일, 약 15000줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}}
@@ -193,7 +193,7 @@ $a\ge64$의 경우는 $b\ge\frac{13}2$(창 $(5,6)$), $b<\frac9{2a}$(색 교환 �
 내용 & Lean 이름 \\
 \midrule
 정리 1.1, 따름정리 1.2 & \texttt{Mmin\_bounds}, \texttt{Mmin\_ratio}, \texttt{Mmin\_limit} \\
-보조정리 2.3 (이산 → 연속) & \texttt{mono\_decomp}, \texttt{disc\_reduction} \\
+보조정리 2.3 (이산 $\leftrightarrow$ 연속) & \texttt{mono\_decomp}, \texttt{disc\_reduction}, \texttt{disc\_reduction\_rev} \\
 정리 2.4 (연속 하한) & \texttt{asymptotic\_lower\_explicit}, \texttt{asymptotic\_rate} \\
 명제 2.1, 2.2; $8a^2\Jmin\to1$ & \texttt{J\_half}, \texttt{disc\_upper}; \texttt{Jmin\_bounds}, \texttt{Jmin\_limit} \\
 보조정리 4.1, 5.1--5.3, 6.1 (S, C, H, R, K) & \texttt{lemmaS\_explicit}, \texttt{lemmaC}, \texttt{lemmaH}, \texttt{lemmaR}, \texttt{ladder} \\
@@ -201,18 +201,18 @@ $a\ge64$의 경우는 $b\ge\frac{13}2$(창 $(5,6)$), $b<\frac9{2a}$(색 교환 �
 명제 9.2 & \texttt{threshold\_second\_order}(파랑 먼저: \texttt{\_blue}) \\
 문턱 부류의 경계와 극한 $\frac12$ & \texttt{JminThr\_bounds}, \texttt{JminThr\_second\_order} \\
 정리 10.1 & \texttt{J\_second\_order}, \texttt{Jmin\_second\_bounds}, \texttt{Jmin\_second\_order} \\
-정리 1.3, 11.1, 따름정리 11.3 & \texttt{Mmin\_lower\_third\_64}, \texttt{J\_third\_order}, \texttt{Jmin\_third\_bounds}, \texttt{Jmin\_third\_order} \\
+정리 1.3, 11.1, 따름정리 11.3 & \texttt{Mmin\_lower\_third\_64}, \texttt{J\_third\_order}, \texttt{Jmin\_third\_order} \\
 명제 11.2, 보조정리 11.4, 11.5 & \texttt{J\_two\_opt}, \texttt{red\_above}, \texttt{phi3\_excess} \\
-보조정리 10.2--10.6 & \texttt{J\_ge\_split}, \texttt{E\_ge\_half\_ext}, \texttt{bal\_identity}, \texttt{bal\_core}, \texttt{prop\_G\_lt}, \texttt{far\_red\_small} \\
-정리 1.5, 12.1, 따름정리 12.3 & \texttt{Mmin\_lower\_exact\_64}, \texttt{J\_exact\_64}, \texttt{Jmin\_exact\_64} \\
+보조정리 10.2--10.6 & \texttt{J\_ge\_split}, \texttt{bal\_identity}, \texttt{bal\_core}, \texttt{far\_red\_small} \\
+정리 1.5, 12.1, 따름정리 12.3 & \texttt{Mmin\_exact\_64}, \texttt{Mmin\_upper\_exact}, \texttt{J\_exact\_64}, \texttt{Jmin\_exact\_64} \\
 명제 12.2 & \texttt{J\_star\_opt}, \texttt{Jmin\_upper\_exact} \\
 보조정리 12.4--12.7, 명제 12.8, 12.10 & \texttt{W0\_seg}, \texttt{red\_above5}, \texttt{phi5\_excess}, \texttt{H5\_bound}, \texttt{bal\_core5}, \texttt{prop\_GB\_lt} \\
-12.11--12.16 & \texttt{lemmaR2}, \texttt{lemmaH2}, \texttt{far\_red\_small2}, \texttt{prop\_G3\_crude}, \texttt{G\_core6}, \texttt{J\_third\_order\_64} \\
+12.11--12.16 & \texttt{lemmaR2}, \texttt{lemmaH2}, \texttt{far\_red\_small2}, \texttt{G\_core6} \\
 12.17--12.21 & \texttt{lemmaH3}, \texttt{far\_red\_small3}, \texttt{prop\_G3\_crude2}, \texttt{G\_core7} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-{\sloppy\textbf{더 읽을거리.} 전체 증명(영어) \texttt{paper/axay\_asymptotic.pdf}; 전체 증명(한국어, 더 자세함) \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}; 둘째·셋째 항과 정확한 값(한국어) \texttt{asymptotic/SECOND\_ORDER.md}(정리 10.1은 §6, 11.1은 §7, 12.1은 §8, 문턱 $128$, $64$는 §8.8--8.9); $a=2,3,4$와 추측의 근거는 저장소 \texttt{mono-axay-z-family}의 \texttt{README.ko.md}.\par}
+{\sloppy\textbf{더 읽을거리.} 전체 증명은 \texttt{paper/axay\_asymptotic.pdf}(영어), \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}와 \texttt{asymptotic/SECOND\_ORDER.md}(한국어). $a=2,3,4$와 추측의 근거는 \texttt{README.ko.md}.\par}
 
 \end{document}

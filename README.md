@@ -16,11 +16,12 @@ For a = 5: n²/139281 − O(n) ≤ M_5(n) ≤ n²/136375 + O(n).
     M_a(n) = n²/(a³·D(a)) + O(n)      for every integer a ≥ 64,      D(a) = 8a³ + 4a² − 2a + 1,
 
 and the continuum minimum is exactly J_min(a) = a/D(a) for every real a ≥ 64. So the conjecture below holds
-for all a ≥ 64. The lower bound M_a(n) ≥ n²/(a³D(a)) − 4n and the equality J_min(a) = a/D(a) are fully
-verified in Lean (`Asym.Mmin_lower_exact_64`, `Asym.Jmin_exact_64` in `mono-axay-z-asymptotic-lean4`; no `sorry`,
+for all a ≥ 64. Explicitly, n²/(a³D(a)) − 4n ≤ M_a(n) ≤ n²/(a³D(a)) + 7n for every integer a ≥ 64 (the upper
+bound for every a ≥ 2). Both bounds and the equality J_min(a) = a/D(a) are fully verified in Lean
+(`Asym.Mmin_exact_64`, `Asym.Mmin_upper_exact`, `Asym.Jmin_exact_64` in `mono-axay-z-asymptotic-lean4`; no `sorry`,
 standard axioms only). The first proof needed a ≥ 32768; that threshold came only from generous constants in the
-step that locates the threshold of a colouring, and re-tuning that step lowered it to 128 and then to 64 (`asymptotic/SECOND_ORDER.md` §8.8–8.9). The matching upper bound M_a(n) ≤ n²/(a³D(a)) + O(n) is the symbolic computation of
-part 1 below (all a ≥ 2; not in Lean).
+step that locates the threshold of a colouring, and re-tuning that step lowered it to 128 and then to 64 (`asymptotic/SECOND_ORDER.md` §8.8–8.9). The upper bound was first obtained by the symbolic computation of
+part 1 below; the Lean proof uses the discrete form of g*, whose step colouring is exactly g* when n is a multiple of a²D(a).
 
 **Theorem (a → ∞; analytic proof, `asymptotic/`).**
 
@@ -33,7 +34,7 @@ Quantitatively, for every integer a ≥ 65536 and every n,
 
 This statement is fully verified in Lean 4 with no assumptions (separate repository
 `mono-axay-z-asymptotic-lean4`, theorem `Asym.Mmin_bounds`; no `sorry`, standard axioms only).
-A paper draft (English, 30 pages) and a Korean summary (4 pages) are in [`paper/`](paper/).
+A paper draft (English, 31 pages) and a Korean summary (4 pages) are in [`paper/`](paper/).
 
 **Second- and third-order terms (intermediate steps; `asymptotic/SECOND_ORDER.md` §6–7, paper Sections 10–11).**
 For every integer a ≥ 64 and every n (first proved for a ≥ 32768; for a ≥ 64 it now follows from the exact value),
@@ -73,8 +74,8 @@ Counting unordered solutions {x ≤ y} instead gives n²/(2a³D(a)) + O(n).
 | 5 | 1091 | n²/136375 | Lower bound n²/139281 proved (2.1% gap). Upper bound proved. g* proved to be a local minimum |
 | 6…8 | 1861, 2927, 4337 | | Upper bound proved. g* proved to be a local minimum |
 | 9 … 63 | | | Upper bound proved. g* proved to be a local minimum (radius 1/(3D)). Lower bound open |
-| **all a ≥ 64** | | n²/(a³D) | **Proved** (analytic proof, `asymptotic/SECOND_ORDER.md` §8). Lower bound and J_min = a/D **verified in Lean**; upper bound by symbolic computation |
-| all a ≥ 2 | | | Upper bound proved (symbolic computation). KKT conditions and local optimality (radius 1/(3D)) of g* proved symbolically (`analytic/`) |
+| **all a ≥ 64** | | n²/(a³D) | **Proved** (analytic proof, `asymptotic/SECOND_ORDER.md` §8). Lower bound, upper bound and J_min = a/D **verified in Lean** |
+| all a ≥ 2 | | | Upper bound proved (symbolic computation; the discrete bound n²/(a³D) + 7n verified in Lean). KKT conditions and local optimality (radius 1/(3D)) of g* proved symbolically (`analytic/`) |
 | a → ∞ | ≈ 8a³ | (1+o(1))·n²/(8a⁶) | **Leading term proved** (analytic proof, `asymptotic/`), error within 800/a for a ≥ 65536, **fully verified in Lean** (`mono-axay-z-asymptotic-lean4`). Second and third terms proved for all colourings (`asymptotic/SECOND_ORDER.md` §6–7), then the **exact value** J_min = a/D for a ≥ 64 (§8), all verified in Lean |
 
 **The optimal colouring g*.** D = D(a); positions are fractions of n.
@@ -98,6 +99,7 @@ Counting unordered solutions {x ≤ y} instead gives n²/(2a³D(a)) + O(n).
 - In the coordinate σ = aD·s every breakpoint of every function is a polynomial in a. These 10 points come in the same order for all a ≥ 2: writing the gaps in b = a − 2, all coefficients are nonnegative and the constant terms are positive.
 - Hence c is a single rational function for a ≥ 2, and sympy gives exactly 1/(a³D(a)).
 - Exact counts for large n agree: #mono − n²/(a³D) is O(n) (`family_count.py`, a = 1…5).
+- Verified in Lean for every integer a ≥ 2: M_a(n) ≤ n²/(a³D) + 7n (`Asym.Mmin_upper_exact` in `mono-axay-z-asymptotic-lean4`; `asymptotic/SECOND_ORDER.md` §8.6, `asymptotic/discrete_upper_check.py`).
 
 ### 2. Local minimum: a = 2…8 (`local_lemma_a.py`, `level_search.py`)
 - Every colouring within L¹ mass r(a) of g* (or −g*) has F ≥ F*. The local density may take any value in [−1, 1] at each point.
@@ -151,7 +153,7 @@ The proof has two parts, both checked in exact rational arithmetic.
 - Each lemma was also checked numerically on grids (`asymptotic/asymptotic_checks.py`, `asymptotic/lemmaS_elementary_check.py`, log files).
 - Second-order term (`asymptotic/SECOND_ORDER.md` §6): for a ≥ 32768 (and, as a consequence of the exact value, for a ≥ 64) every colouring has 8a²J ≥ 1 − 1/(2a) − 1/a³, and discretely M_a(n) ≥ (1 − 1/(2a) − 1/a³)n²/(8a⁶) − 4n. Stability is used once, at scale a; the threshold is then measured at a balanced point c (red mass of [0, 2c] exactly c), where the half-square bound becomes an identity that charges every defect exactly twice its distance to c. Verified in Lean (`Bal1`–`Bal7`) and checked step by step in exact rational arithmetic (`asymptotic/balanced_check.py`).
 - Third-order term (`asymptotic/SECOND_ORDER.md` §7): for a ≥ 32768 (and, as a consequence of the exact value, for a ≥ 64) every colouring has 8a²J ≥ 1 − 1/(2a) + 1/(2a²) − 2/a³, and discretely M_a(n) ≥ (1 − 1/(2a) + 1/(2a²) − 2/a³)n²/(8a⁶) − 4n. At a balanced point the red mass above c equals the blue mass below c, so the blue multiples needed for the second-order term force red mass above c, whose linear cost is the third term. A colouring with two thresholds gives exactly 8a²J = 4a²/(4a² + 2a − 1), so the third term is 1/(2a²). Verified in Lean (`Bal8`–`Bal11`) and in exact rational arithmetic (`asymptotic/third_check.py`).
-- **Exact value** (`asymptotic/SECOND_ORDER.md` §8): for every real a ≥ 64 every colouring has J ≥ a/D, and g* attains a/D, so J_min(a) = a/D; discretely M_a(n) ≥ n²/(a³D) − 4n. Three places of the third-order proof are sharpened: the red above the balanced point c consists of non-multiples, whose density is at most 1 − 1/a; the red multiples in [c, 2c] and [2c, 1] are paid separately by the red-sum term W₀; and the outer red pairs created by the red tail of g* are counted exactly (triangle Fubini). The resulting lower bound c²/((a+1)(2a−1)) + a(1 − 2c)²/(2a+1) has minimum exactly a/D, attained at the balanced point of g*; in the remaining cases 8a²J ≥ 1. The first version needed a ≥ 32768 (`Bal12`–`Bal16`: `J_exact`, `Jmin_exact`, `Mmin_lower_exact`, `J_star_opt`). The threshold was then lowered to 128 (`SECOND_ORDER.md` §8.8, `Bal17`–`Bal21`: `J_exact_128`, `Jmin_exact_128`, `Mmin_lower_exact_128`): a version of Lemma R whose windows have constant size, a weaker hypothesis in Lemma H, a shorter window in the far-red lemma, and a crude form of the third-order bound when the half-red deficit is large. Then to 64 (§8.9, `Bal22`–`Bal24`: `J_exact_64`, `Jmin_exact_64`, `Mmin_lower_exact_64`): the core lemmas need only c > 0 and c ≥ 1/3 instead of c ≥ 2/5; Lemma H keeps the two error terms of the stability lemma apart; at a balanced point the blue mass below c equals the red mass of [c, 2c], so it is at most (c + 2)/a; and the crude form keeps its absorption terms. This proof bottoms out near a = 60. Checked in exact rational arithmetic (`asymptotic/exact_check.py`, `asymptotic/threshold_check.py`).
+- **Exact value** (`asymptotic/SECOND_ORDER.md` §8): for every real a ≥ 64 every colouring has J ≥ a/D, and g* attains a/D, so J_min(a) = a/D; discretely n²/(a³D) − 4n ≤ M_a(n) ≤ n²/(a³D) + 7n, the upper bound for every a ≥ 2 (`Mmin_exact_64`, `Mmin_upper_exact`). Three places of the third-order proof are sharpened: the red above the balanced point c consists of non-multiples, whose density is at most 1 − 1/a; the red multiples in [c, 2c] and [2c, 1] are paid separately by the red-sum term W₀; and the outer red pairs created by the red tail of g* are counted exactly (triangle Fubini). The resulting lower bound c²/((a+1)(2a−1)) + a(1 − 2c)²/(2a+1) has minimum exactly a/D, attained at the balanced point of g*; in the remaining cases 8a²J ≥ 1. The first version needed a ≥ 32768 (`Bal12`–`Bal16`: `J_exact`, `Jmin_exact`, `Mmin_lower_exact`, `J_star_opt`). The threshold was then lowered to 128 (`SECOND_ORDER.md` §8.8, `Bal17`–`Bal21`: `J_exact_128`, `Jmin_exact_128`, `Mmin_lower_exact_128`): a version of Lemma R whose windows have constant size, a weaker hypothesis in Lemma H, a shorter window in the far-red lemma, and a crude form of the third-order bound when the half-red deficit is large. Then to 64 (§8.9, `Bal22`–`Bal24`: `J_exact_64`, `Jmin_exact_64`, `Mmin_lower_exact_64`): the core lemmas need only c > 0 and c ≥ 1/3 instead of c ≥ 2/5; Lemma H keeps the two error terms of the stability lemma apart; at a balanced point the blue mass below c equals the red mass of [c, 2c], so it is at most (c + 2)/a; and the crude form keeps its absorption terms. This proof bottoms out near a = 60. Checked in exact rational arithmetic (`asymptotic/exact_check.py`, `asymptotic/threshold_check.py`).
 
 ## How a = 3, 4 were solved
 - The first attempt (uniform grid 1/48 plus the breakpoints) gave an SDP bound 8% below F*.
@@ -204,6 +206,7 @@ python3 qsearch_gen.py 1 1 4 216 12 4/54   # x+y=4z: search for colourings bette
 python3 asymptotic/asymptotic_checks.py 1  # numerical checks of the lemmas of the a → ∞ proof (about 1 s)
 python3 asymptotic/lemmaS_elementary_check.py   # step-by-step check of the elementary proof of Lemma S (about 1 s)
 (cd asymptotic && python3 exact_check.py all)   # exact value: J(g*) = a/D, the new inequalities (about 1 min, needs sympy)
+(cd asymptotic && python3 discrete_upper_check.py)   # the discrete g*: exact counts n^2/(a^3 D) - 4a^2 t for n = a^2 D t (about 1 s)
 (cd asymptotic && python3 threshold_check.py 250)   # a >= 128 and a >= 64: where each constant of the proofs starts to hold, Lemmas R2, H2, H3 (about 1 min)
 (cd analytic && python3 kkt_symbolic.py 3 && python3 local_symbolic.py 3)   # all a >= 3: KKT and local optimality (symbolic)
 ```
@@ -224,8 +227,8 @@ The far-region runs leave `certD_3_3_1_r5-494.json` and `certD_4_4_1_r75-18208.j
 
 ## Caveats
 - The theorems for a = 3, 4 are computer-assisted proofs. The local lemma and the far-region certificates are checked in exact rational arithmetic, and the discrete → continuum reduction is the standard O(n) argument. Lean verification exists only for a = 2.
-- The upper bound (all a ≥ 2) is a symbolic computation of the continuum value; that the discrete count differs from it by O(n) is the same standard argument.
-- The a → ∞ theorem (`asymptotic/`) is an analytic proof with explicit a₀ and rate (800/a), verified in Lean down to the discrete statement (`mono-axay-z-asymptotic-lean4`). The second- and third-order bounds (1 − 1/(2a) − 1/a³ and 1 − 1/(2a) + 1/(2a²) − 2/a³) and the exact value J_min(a) = a/D(a) with M_a(n) ≥ n²/(a³D) − 4n are verified in the same way, all for a ≥ 64. The constants 65536, 800 and 64 are not optimal; where 64 comes from and what would lower it is in `asymptotic/SECOND_ORDER.md` §8.9–8.10.
+- The upper bound (all a ≥ 2) was first a symbolic computation of the continuum value; its discrete form M_a(n) ≤ n²/(a³D) + 7n is now verified in Lean (`Asym.Mmin_upper_exact`).
+- The a → ∞ theorem (`asymptotic/`) is an analytic proof with explicit a₀ and rate (800/a), verified in Lean down to the discrete statement (`mono-axay-z-asymptotic-lean4`). The second- and third-order bounds (1 − 1/(2a) − 1/a³ and 1 − 1/(2a) + 1/(2a²) − 2/a³) and the exact value J_min(a) = a/D(a) with n²/(a³D) − 4n ≤ M_a(n) ≤ n²/(a³D) + 7n are verified in the same way, all for a ≥ 64. The constants 65536, 800 and 64 are not optimal; where 64 comes from and what would lower it is in `asymptotic/SECOND_ORDER.md` §8.9–8.10.
 - The exact values for 5 ≤ a ≤ 63 are still conjectural. For a = 5 the lower bound is within 2.1% of the conjectured value; the same method looks likely to work with more memory, but this has not been checked.
 - Independent review is recommended.
 

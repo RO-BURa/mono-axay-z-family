@@ -13,7 +13,7 @@ M_a(n)은 {1, …, n}의 모든 2-색칠에 대한 최솟값입니다. 세는 �
 - 점근 정리 자체는 각 a에서 정확한 값을 주지 않습니다. 그러나 이후의 정리 G4(`SECOND_ORDER.md` §8)가 **a ≥ 64에서 정확한 값**을 줍니다(처음 증명은 a ≥ 32768이었고, §8.8에서 128로, §8.9에서 64로 내렸습니다). a = 2, 3, 4의 정확한 값은 따로 증명돼 있고(저장소 본문, 컴퓨터 보조), 5 ≤ a ≤ 63에서는 추측식의 하한이 여전히 열려 있습니다(a = 5는 2.1% 차이).
 
 **두 방향.**
-- **상한.** 이미 증명돼 있습니다(`symbolic_upper.py`). limsup M_a(n)/n² ≤ 1/(a³D) < 1/(8a⁶)입니다.
+- **상한.** 이미 증명돼 있습니다(`symbolic_upper.py`). limsup M_a(n)/n² ≤ 1/(a³D) < 1/(8a⁶)입니다. 이산판 M_a(n) ≤ n²/(a³D) + 7n(모든 a ≥ 2)은 Lean으로도 검증했습니다(`Asym.Mmin_upper_exact`, `SECOND_ORDER.md` §8.6).
 - **하한.** 이 문서의 내용입니다. 모든 τ ∈ (0, 1/10)에 대해 a ≥ a₀(τ) := max(65536, 800/τ)이면 liminf M_a(n)/n² ≥ (1 − τ)/(8a⁶)입니다.
 - **명시적 형태.** 정수 a ≥ 65536과 모든 n에 대해 다음이 성립합니다.
 
@@ -23,7 +23,7 @@ M_a(n)은 {1, …, n}의 모든 2-색칠에 대한 최솟값입니다. 세는 �
 - **Lean.** 위 부등식 전체가 Lean 4로 기계 검증됐습니다(`Asym.Mmin_bounds`, `Asym.Mmin_ratio`, `Asym.Mmin_limit`).
 - **둘째 항 (정리 G, `SECOND_ORDER.md` §6).** 정수 a ≥ 64와 모든 n에 대해 M_a(n) ≥ (1 − 1/(2a) − 1/a³) · n²/(8a⁶) − 4n입니다(§6의 증명은 a ≥ 32768, a ≥ 64는 정리 G4에서 따름). 위의 하한 1 − 800/a를 대신합니다. 연속 모델에서는 1 − 1/(2a) − 1/a³ ≤ 8a²Ĵ_min ≤ 1 − 1/(2a+5)이므로, 추측식의 둘째 항 −1/(2a)가 모든 색칠에서 맞습니다. 이것도 Lean으로 검증했습니다(`Asym.J_second_order`, `Asym.Jmin_second_order`, `Asym.Mmin_lower_second`, a ≥ 64판 `Asym.Mmin_lower_second_64`).
 - **셋째 항 (정리 G3, `SECOND_ORDER.md` §7).** 정수 a ≥ 64와 모든 n에 대해 M_a(n) ≥ (1 − 1/(2a) + 1/(2a²) − 2/a³) · n²/(8a⁶) − 4n입니다. 연속 모델에서는 1 − 1/(2a) + 1/(2a²) − 2/a³ ≤ 8a²Ĵ_min ≤ 4a²/(4a² + 2a − 1)이므로 a²(8a²Ĵ_min − 1 + 1/(2a)) → 1/2이고, 추측식 8a³/D = 1 − 1/(2a) + 1/(2a²) − …와 셋째 항까지 같습니다. 상한은 배수를 [0, A), 배수가 아닌 수를 [0, B)에서 빨강으로 칠한 간단한 색칠에서 옵니다. 모두 Lean으로 검증했습니다(`Asym.J_third_order`, `Asym.Jmin_third_bounds`, `Asym.Jmin_third_order`, `Asym.Mmin_lower_third`, a ≥ 64판 `Asym.Mmin_lower_third_64`).
-- **정확한 값 (정리 G4, `SECOND_ORDER.md` §8).** 실수 a ≥ 64이면 연속 모델의 최솟값이 정확히 Ĵ_min(a) = a/D(a)입니다. 모든 색칠에서 Ĵ ≥ a/D이고, g*가 Ĵ = a/D를 줍니다. 이산으로는 정수 a ≥ 64와 모든 n에 대해 M_a(n) ≥ n²/(a³D(a)) − 4n이고, 위의 상한(`symbolic_upper.py`)과 합치면 **a ≥ 64에서 추측 M_a(n) = n²/(a³D(a)) + O(n)이 성립합니다.** 하한과 연속 모델의 등식은 Lean으로 검증했습니다(`Asym.J_exact_64`, `Asym.Jmin_exact_64`, `Asym.Mmin_lower_exact_64`; 이전 판 `J_exact` 등은 a ≥ 32768, `J_exact_128` 등은 a ≥ 128).
+- **정확한 값 (정리 G4, `SECOND_ORDER.md` §8).** 실수 a ≥ 64이면 연속 모델의 최솟값이 정확히 Ĵ_min(a) = a/D(a)입니다. 모든 색칠에서 Ĵ ≥ a/D이고, g*가 Ĵ = a/D를 줍니다. 이산으로는 정수 a ≥ 64와 모든 n에 대해 n²/(a³D(a)) − 4n ≤ M_a(n) ≤ n²/(a³D(a)) + 7n이고(상한은 모든 a ≥ 2), 그래서 **a ≥ 64에서 추측 M_a(n) = n²/(a³D(a)) + O(n)이 성립합니다.** 하한, 상한, 연속 모델의 등식을 모두 Lean으로 검증했습니다(`Asym.J_exact_64`, `Asym.Jmin_exact_64`, `Asym.Mmin_lower_exact_64`, `Asym.Mmin_upper_exact`, `Asym.Mmin_exact_64`; 이전 판 `J_exact` 등은 a ≥ 32768, `J_exact_128` 등은 a ≥ 128). 상한은 처음에 기호 계산(`symbolic_upper.py`)으로 얻었습니다.
 
 **문헌과의 비교 (2026-12 검색 기준).**
 - De Loera–Ventura–Wang–Wesley(arXiv:2410.21651)는 상한 n²/(2a⁴)을 주었고, 저자들도 tight하지 않다고 썼습니다.
@@ -528,6 +528,7 @@ max(M_A, N_A) ≥ L/8이기 때문입니다. ∎
 - 정리 G4(`Bal12`–`Bal16`): `J_exact`, `Mmin_lower_exact`, g*의 값 `J_star_opt`, `Jmin_exact`(Ĵ_min = a/D).
 - 정리 G4를 a ≥ 128로(`Bal17`–`Bal21`): 보조정리 R₂ `lemmaR2`, H₂ `lemmaH2`, F₂ `far_red_small2`, 명제 G″의 거친 꼴 `prop_G3_crude`, `G_core6`, `J_exact_128`, `Jmin_exact_128`, `Mmin_lower_exact_128`, 그리고 정리 G, G3의 a ≥ 128판 `J_second_order_128`, `J_third_order_128`, `Mmin_lower_second_128`, `Mmin_lower_third_128`.
 - 정리 G4를 a ≥ 64로(`Bal22`–`Bal24`, 그리고 `Bal4`, `Bal9`의 가정 완화): 보조정리 H₃ `lemmaH3`, F₃ `far_red_small3`, `hext_of_far3`, 블록 둘째 절반의 RR `RR_ge_half`, 흡수 항을 남긴 거친 꼴 `prop_G3_crude2`, `crude_arith2`, `G_core7`, `J_exact_64`, `Jmin_exact_64`, `Mmin_lower_exact_64`, 그리고 `J_second_order_64`, `J_third_order_64`, `Mmin_lower_second_64`, `Mmin_lower_third_64`. `H_bound`는 c ≥ 1/3, `bal_core3`는 c > 0만 가정합니다.
+- 이산 상한(`DiscRev`, `DiscStar`): 보조정리 0의 반대 방향 `disc_reduction_rev`(#단색 해 ≤ m²Ĵ + 4n), 가산 집합에서의 변화에 대한 Ĵ의 불변성 `J_congr_ctbl`, 이산 g* `colStar`(m = Dt이면 계단 밀도가 g*), `Mmin_upper_exact`(M_a(n) ≤ n²/(a³D) + 7n, 모든 a ≥ 2), 그리고 a ≥ 64의 양쪽 경계 `Mmin_exact_64`.
 
 **다음 일.**
 1. 논문 초고(영어). 끝났습니다(`paper/`, 정리 G, G3, G4 포함).
@@ -538,4 +539,5 @@ max(M_A, N_A) ≥ L/8이기 때문입니다. ∎
 6. 정확한 값(a ≥ 32768). 끝났습니다(`SECOND_ORDER.md` §8, 정리 G4, Lean `Bal12`–`Bal16`).
 7. 문턱을 32768에서 128로. 끝났습니다(`SECOND_ORDER.md` §8.8, Lean `Bal17`–`Bal21`).
 8. 문턱을 128에서 64로. 끝났습니다(`SECOND_ORDER.md` §8.9, Lean `Bal22`–`Bal24`).
-9. 문턱 64 더 낮추기와 5 ≤ a ≤ 63의 하한(`SECOND_ORDER.md` §8.10). a = 5의 2.1% 차이도 여기에 들어갑니다.
+9. 이산 상한 n²/(a³D) + 7n의 Lean 형식화. 끝났습니다(`SECOND_ORDER.md` §8.6, Lean `DiscRev`, `DiscStar`). 이제 a ≥ 64에서 추측의 양쪽이 모두 Lean 검증입니다.
+10. 문턱 64 더 낮추기와 5 ≤ a ≤ 63의 하한(`SECOND_ORDER.md` §8.10). a = 5의 2.1% 차이도 여기에 들어갑니다.

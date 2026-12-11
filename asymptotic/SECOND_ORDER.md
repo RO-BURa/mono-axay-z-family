@@ -10,7 +10,7 @@
 - **맞는 상한 (§1, Lean).** 반쪽 빨강에서 배수의 첫 경계만 1/(4a+10) 앞당긴 색칠은 f ≤ 1 − 1/(2a+5)입니다. 이것도 문턱 부류라서, 문턱 부류의 최솟값은 1 − 1/(2a) − 1.001/a²와 1 − 1/(2a+5) 사이에 있고 a(1 − f_min,문턱) → 1/2입니다. 모든 색칠의 최솟값도 f_min ≤ 1 − 1/(2a+5)입니다. 셋 다 Lean으로 검증했습니다(`JminThr_bounds`, `JminThr_second_order`, `Jmin_upper_second`).
 - **정리 G (§6, 모든 색칠).** a ≥ 64이면 모든 색칠에서 f ≥ 1 − 1/(2a) − 1/a³입니다(§6의 증명은 a ≥ 32768이고, §8.8–8.9에서 정리 G4로부터 a ≥ 128, a ≥ 64를 얻습니다). 그래서 1 − 1/(2a) − 1/a³ ≤ f_min ≤ 1 − 1/(2a+5)이고, **둘째 항은 모든 색칠에서 정확히 −1/(2a)입니다.** 핵심은 문턱을 균형점(Q(2c) = c)에서 재는 항등식입니다. 그러면 결함 비용이 정확히 선형이 됩니다. 사다리, 보조정리 C, 명제 T의 손실 항이 필요 없고, 점근 정리(1 − 800/a)도 이것으로 대체됩니다. 정확한 유리수 계산으로 각 단계를 대조했고, **Lean으로 검증했습니다**(`Asym.J_second_order`, `Jmin_second_bounds`, `Jmin_second_order`, `Mmin_lower_second`; a ≥ 64판 `J_second_order_64`, `Mmin_lower_second_64`).
 - **정리 G3 (§7, 셋째 항).** a ≥ 64이면 모든 색칠에서 f ≥ 1 − 1/(2a) + 1/(2a²) − 2/a³입니다(§7의 증명은 a ≥ 32768, a ≥ 64는 §8.9). 배수는 [0, A), 배수가 아닌 수는 [0, B)에서 빨강인 간단한 색칠이 f = 4a²/(4a² + 2a − 1)을 주므로, a²(f_min − 1 + 1/(2a)) → 1/2입니다. 추측식과 셋째 항까지 같습니다. 핵심은 균형점 위의 빨강 질량이 아래의 파랑 질량과 같다는 사실입니다. c 아래의 파랑 배수가 같은 양의 빨강을 c 위로 밀어내고, 그 비용이 셋째 항입니다. 하한, 상한, 극한 모두 Lean으로 검증했습니다(`J_third_order`, `Jmin_third_bounds`, `Jmin_third_order`, `Mmin_lower_third`; a ≥ 64판 `J_third_order_64`, `Mmin_lower_third_64`).
-- **정리 G4 (§8, 정확한 값).** a ≥ 64이면 모든 색칠에서 Ĵ ≥ a/D (D = 8a³ + 4a² − 2a + 1)이고, g*가 Ĵ = a/D를 주므로 **Ĵ_min(a) = a/D**입니다. 추측이 a ≥ 64에서 정확히 성립합니다. §7의 증명에서 세 곳을 다듬었습니다. c 위의 빨강은 밀도 1 − 1/a 이하인 비배수라는 것, [2c, 1]의 빨강 배수는 W₀가 따로 갚는다는 것, 꼬리의 바깥 쌍을 삼각형으로 정확히 센다는 것입니다. 그러면 하한의 최솟값이 정확히 a/D가 되고, 최솟값을 주는 균형점이 g*의 균형점입니다. 이산으로는 M_a(n) ≥ n²/(a³D) − 4n입니다. 처음에는 a ≥ 32768에서 증명했고(`J_exact`, `Jmin_exact`, `Mmin_lower_exact`), 문턱 위치 잡기의 상수를 다시 맞춰 a ≥ 128로(§8.8; `J_exact_128` 등), 다시 a ≥ 64로 내렸습니다(§8.9; `J_exact_64`, `Jmin_exact_64`, `Mmin_lower_exact_64`). 모두 Lean으로 검증했습니다.
+- **정리 G4 (§8, 정확한 값).** a ≥ 64이면 모든 색칠에서 Ĵ ≥ a/D (D = 8a³ + 4a² − 2a + 1)이고, g*가 Ĵ = a/D를 주므로 **Ĵ_min(a) = a/D**입니다. 추측이 a ≥ 64에서 정확히 성립합니다. §7의 증명에서 세 곳을 다듬었습니다. c 위의 빨강은 밀도 1 − 1/a 이하인 비배수라는 것, [2c, 1]의 빨강 배수는 W₀가 따로 갚는다는 것, 꼬리의 바깥 쌍을 삼각형으로 정확히 센다는 것입니다. 그러면 하한의 최솟값이 정확히 a/D가 되고, 최솟값을 주는 균형점이 g*의 균형점입니다. 이산으로는 M_a(n) ≥ n²/(a³D) − 4n이고, 반대쪽 M_a(n) ≤ n²/(a³D) + 7n(모든 a ≥ 2, §8.6)도 Lean으로 검증했습니다. 처음에는 a ≥ 32768에서 증명했고(`J_exact`, `Jmin_exact`, `Mmin_lower_exact`), 문턱 위치 잡기의 상수를 다시 맞춰 a ≥ 128로(§8.8; `J_exact_128` 등), 다시 a ≥ 64로 내렸습니다(§8.9; `J_exact_64`, `Jmin_exact_64`, `Mmin_lower_exact_64`). 모두 Lean으로 검증했습니다.
 - **§4의 문제(문턱으로 줄이기)** 는 §6으로 풀렸습니다. 문턱으로 줄일 필요 자체가 없었습니다.
 - **옛 증명의 손실 (§5).** 1 − 800/a의 800 가운데 실제 둘째 항은 1/2뿐이고, 나머지는 문턱 위치(400), e₀의 거친 상한(110), 사다리(48)에서 왔습니다. 정리 G가 이것을 모두 없앱니다.
 
@@ -480,7 +480,7 @@ g*에서 이것이 정확히 셋째 항입니다. g*의 c 위 빨강은 [c, B*)�
 >
 >     M_a(n) ≥ n²/(a³D) − 4n     (`Mmin_lower_exact_64`).
 
-- 추측의 상한 M_a(n) ≤ n²/(a³D) + O(n)은 가족 저장소의 기호 계산(모든 a ≥ 2, Lean 아님)이 이미 줍니다. 그래서 **정수 a ≥ 64에서 추측 M_a(n) = n²/(a³D) + O(n)이 성립합니다.** 하한 쪽은 Lean으로 검증한 것입니다.
+- 추측의 상한도 이산판으로 Lean 검증했습니다. 모든 정수 a ≥ 2와 모든 n에 대해 M_a(n) ≤ n²/(a³D) + 7n입니다(`Mmin_upper_exact`, §8.6). 그래서 **정수 a ≥ 64에서 n²/(a³D) − 4n ≤ M_a(n) ≤ n²/(a³D) + 7n이고(`Mmin_exact_64`), 추측 M_a(n) = n²/(a³D) + O(n)이 양쪽 모두 Lean으로 검증됩니다.** 상한은 처음에 가족 저장소의 기호 계산으로 얻었습니다.
 - 8a³/D = 1 − 1/(2a) + 1/(2a²) − 1/(2a³) + 7/(16a⁴) − …이므로 넷째 항 이후도 모두 정해집니다.
 
 ### 8.1 §7의 하한이 남기던 여유
@@ -553,6 +553,12 @@ g*에서 이것이 정확히 셋째 항입니다. g*의 c 위 빨강은 [c, B*)�
 | [T₀, a] | 빨강(자유) | RR = (2/a)(ω − T₀) (꼬리와 [0, a − T₀]의 쌍) | aτ² |
 
 꼬리 덕분에 z = aω가 꼬리에 들어가는 합 ω ∈ [1 − τ, 1]이 파랑(BB)에서 빨강(RR)으로 바뀝니다. 대가는 꼬리가 만드는 바깥 빨강 쌍 aτ²입니다. A = 4a³/D, B = (4a³ + 2a²)/D, τ = 1/D를 넣으면 합이 정확히 a/D입니다. Lean은 ≤를 증명하고, `exact_check.py`가 a = 2, 4, …, 128에서 Ĵ(g*) = a/D를 정확히 확인합니다.
+
+**이산 상한** (`Asym.Mmin_upper_exact`; `DiscRev.lean`, `DiscStar.lean`; `discrete_upper_check.py`). 모든 정수 a ≥ 2와 모든 n에 대해 M_a(n) ≤ n²/(a³D) + 7n입니다.
+- 이산 → 연속 환원(보조정리 0)을 반대 방향으로 씁니다. 같은 계단 밀도에 대해 #단색 해 ≤ m²Ĵ + 4n입니다(n = a²m, `disc_reduction_rev`). 블록과 합 칸마다 다른 쪽 끝의 값과 비교하면 됩니다.
+- m = Dt이면 g*의 문턱이 정확히 블록 끝에 놓입니다: A* = 4a²t·a/m, B* = (4a² + 2a)t·a/m, T₀ = (D − 1)t·a/m. 그래서 배수 ka를 k ≤ 4a²t 또는 k > (D − 1)t일 때, 블록 k의 나머지 수를 k ≤ (4a² + 2a)t일 때 빨강으로 칠하면(`colStar`), 그 계단 밀도는 블록 끝을 빼면 g*와 같습니다. 블록 끝은 가산 집합이고 Ĵ는 가산 집합에서 밀도를 바꿔도 변하지 않으므로(`J_congr_ctbl`), Ĵ ≤ a/D이고 n = a²Dt에서 #단색 해 ≤ n²/(a³D) + 4n입니다.
+- 일반 n: n > 4a²D이면 n을 a²D의 배수 n′ ≤ n + a²D로 올립니다(색칠을 [1, n]으로 줄이면 해가 줄어듭니다). n ≤ 4a²D이면 앞 절반 색칠의 n²/(8a⁶) ≤ n²/(a³D) + n/2를 씁니다.
+- 정확한 계산으로 보면 a = 2, …, 6과 작은 t에서 `colStar`의 단색 해는 정확히 n²/(a³D) − 4a²t개입니다(`discrete_upper_check.py`).
 
 ### 8.7 수치 대조 (`exact_check.py`, `log_exact_check.txt`)
 
@@ -685,7 +691,7 @@ c < 1/2이면 보조정리 F₃로 바깥 쌍 조건을 얻고, δ ≤ c/12이�
 
 ### 8.10 남은 것: 5 ≤ a ≤ 63
 
-- 알려진 값: a = 1(슈어 삼중쌍, Robertson–Zeilberger와 Schoen), a = 2(Lean), a = 3, 4(컴퓨터 보조). 상한과 g*의 국소 최적성은 모든 a ≥ 2에서 증명되어 있습니다(가족 저장소). 그래서 남은 것은 **5 ≤ a ≤ 63의 하한**입니다(처음에는 5 ≤ a ≤ 32767, 그다음 5 ≤ a ≤ 127이었습니다).
+- 알려진 값: a = 1(슈어 삼중쌍, Robertson–Zeilberger와 Schoen), a = 2(Lean), a = 3, 4(컴퓨터 보조). 상한은 모든 a ≥ 2에서 Lean으로 검증됐고(`Mmin_upper_exact`), g*의 국소 최적성은 가족 저장소에 증명되어 있습니다. 그래서 남은 것은 **5 ≤ a ≤ 63의 하한**입니다(처음에는 5 ≤ a ≤ 32767, 그다음 5 ≤ a ≤ 127이었습니다).
 - 걸림돌은 보조정리 S의 오차 2/a입니다. 작은 a에서는 이것이 c ≈ 1/2에 비해 커서, 결함 β, g, δ를 c/8, c/12 같은 비율 아래로 묶을 수 없습니다. 반면 경우 B, C의 산수(`caseB_lt_arith3`, `caseC_arith3`)는 a ≥ 7에서 이미 성립합니다(`threshold_check.py`의 [5]). 막히는 것은 정확한 부분이 아니라 위치 잡기입니다.
 - 다음 단계: (1) 핵심 보조정리들을 더 큰 결함에서 다시 증명해 문턱을 더 내립니다. (2) 작은 a는 a = 3, 4처럼 SDP 인증서로 증명합니다. a = 5에서는 격자 `nu:40:5`의 평범한 SDP가 2.1%, 거리 제약을 넣어도 1.7% 모자랐습니다(가족 저장소). 더 세밀한 격자(`nu:48:5` 등)와 더 큰 메모리가 필요합니다.
 
@@ -699,6 +705,7 @@ c < 1/2이면 보조정리 F₃로 바깥 쌍 조건을 얻고, δ ≤ c/12이�
 | `balanced_check.py`, `log_balanced_check.txt` | §6: 항등식 (B1), (B3)과 증명 사슬의 각 부등식, 정리 G의 최종 부등식(정확 유리수) |
 | `third_check.py`, `log_third_check.txt` | §7: 두-문턱 색칠의 값, (R), (P), 명제 G″, 정리 G3의 최종 부등식(정확 유리수) |
 | `exact_check.py`, `log_exact_check.txt` | §8: g*의 값, 기호 항등식, (W), (R′), (P′), (H′), 명제 G‴, 명제 B, 정리 G4의 최종 부등식(정확 유리수) |
+| `discrete_upper_check.py`, `log_discrete_upper_check.txt` | §8.6: 이산 g*의 단색 해 개수(정확한 정수 계산)와 `Mmin_upper_exact`의 상한 대조 |
 | `threshold_check.py`, `log_threshold_check.txt` | §8.8–8.9: a ≥ 128, a ≥ 64 증명의 부등식 목록과 문턱, 보조정리 R₂, H₂, H₃의 대조, 산수 보조정리(정확 유리수) |
 
-재현: `python3 second_order.py; python3 threshold_class_check.py 1 2 3 4 5 6 7 8 9 10; python3 fuzzy_check.py; python3 balanced_check.py all; python3 third_check.py all; python3 exact_check.py all; python3 threshold_check.py 250` (exact_check까지 마지막 셋은 각각 몇 분, threshold_check는 약 1분)
+재현: `python3 second_order.py; python3 threshold_class_check.py 1 2 3 4 5 6 7 8 9 10; python3 fuzzy_check.py; python3 balanced_check.py all; python3 third_check.py all; python3 exact_check.py all; python3 threshold_check.py 250; python3 discrete_upper_check.py` (exact_check까지 마지막 셋은 각각 몇 분, threshold_check는 약 1분)

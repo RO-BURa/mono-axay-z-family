@@ -1,0 +1,38 @@
+[1] the discrete g* for n = A^2 D t
+    A=2 t=1 n=308: count = 138,  count - n^2/(A^3 D) = -16  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=2 t=2 n=616: count = 584,  count - n^2/(A^3 D) = -32  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=2 t=3 n=924: count = 1338,  count - n^2/(A^3 D) = -48  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=2 t=4 n=1232: count = 2400,  count - n^2/(A^3 D) = -64  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=3 t=1 n=2223: count = 705,  count - n^2/(A^3 D) = -36  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=3 t=2 n=4446: count = 2892,  count - n^2/(A^3 D) = -72  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=3 t=3 n=6669: count = 6561,  count - n^2/(A^3 D) = -108  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=4 t=1 n=9104: count = 2212,  count - n^2/(A^3 D) = -64  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=4 t=2 n=18208: count = 8976,  count - n^2/(A^3 D) = -128  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=5 t=1 n=27275: count = 5355,  count - n^2/(A^3 D) = -100  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+    A=6 t=1 n=66996: count = 11022,  count - n^2/(A^3 D) = -144  (= -4A^2 t: True),  <= n^2/(A^3 D) + 4n: True
+[2] the colouring of the proof, general n, against n^2/(A^3 D) + 7n
+    A=2 n=130 (first half): count = 28, bound = 937.4, ok: True
+    A=2 n=276 (first half): count = 136, bound = 2055.7, ok: True
+    A=2 n=1166 (first half): count = 2556, bound = 10369.1, ok: True
+    A=2 n=1232 (first half): count = 2926, bound = 11088.0, ok: True
+    A=2 n=1233 (g*, t=5): count = 3730, bound = 11099.0, ok: True
+    A=2 n=1353 (g*, t=5): count = 3730, bound = 12442.8, ok: True
+    A=2 n=1494 (g*, t=5): count = 3730, bound = 14081.4, ok: True
+    A=2 n=1740 (g*, t=6): count = 5388, bound = 17094.9, ok: True
+    A=3 n=6220 (first half): count = 6555, bound = 49341.2, ok: True
+    A=3 n=7365 (first half): count = 9180, bound = 59688.6, ok: True
+    A=3 n=7738 (first half): count = 10153, bound = 63144.4, ok: True
+    A=3 n=8892 (first half): count = 13366, bound = 74100.0, ok: True
+    A=3 n=8893 (g*, t=5): count = 18285, bound = 74109.7, ok: True
+    A=3 n=9661 (g*, t=5): count = 18285, bound = 81622.3, ok: True
+    A=3 n=10612 (g*, t=5): count = 18285, bound = 91170.3, ok: True
+    A=3 n=15354 (g*, t=7): count = 35931, bound = 142827.4, ok: True
+    A=4 n=1858 (first half): count = 91, bound = 13100.8, ok: True
+    A=4 n=25547 (first half): count = 19701, bound = 196751.0, ok: True
+    A=4 n=31973 (first half): count = 30876, bound = 251883.1, ok: True
+    A=4 n=36416 (first half): count = 40186, bound = 291328.0, ok: True
+    A=4 n=36417 (g*, t=5): count = 56500, bound = 291337.0, ok: True
+    A=4 n=50597 (g*, t=6): count = 81432, bound = 424479.3, ok: True
+    A=4 n=56321 (g*, t=7): count = 110908, bound = 481353.1, ok: True
+    A=4 n=61395 (g*, t=7): count = 110908, bound = 533273.0, ok: True
+ALL OK (1 s)
