@@ -13,6 +13,7 @@
 \usepackage{alltt}
 \usepackage{xurl}
 \usepackage{needspace}
+\usepackage{longtable}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
 
 \emergencystretch=1.5em
@@ -56,7 +57,7 @@ Let $M_a(n)$ be the minimum, over all $2$-colourings of $\{1,\dots,n\}$, of the 
 \[
 \Bigl(1-\frac{800}{a}\Bigr)\frac{n^2}{8a^6}-4n\;\le\;M_a(n)\;\le\;\frac{n^2}{8a^6}.
 \]
-In particular $8a^6M_a(n)/n^2\to 1$ when $n\to\infty$ and then $a\to\infty$, so the minimum is asymptotically attained by a simple colouring in which an initial segment of length $n/(2a^2)$ and the numbers above $n/a$ are red. The upper bound improves the previously known bound $n^2/(2a^4)+O(n)$ by a factor of order $a^2$, and the lower bound shows that this colouring is optimal up to a factor $1-O(1/a)$. The proof is elementary: a discrete-to-continuum reduction that relies on a cancellation of cubic terms, a quantitative stability lemma for a convolution functional with explicit constants, and a short case analysis. We then determine the constant exactly for large $a$: for every integer $a\ge128$ we have $M_a(n)\ge n^2/(a^3D(a))-4n$ with $D(a)=8a^3+4a^2-2a+1$, and the minimum of the continuum problem equals $a/D(a)$ for every real $a\ge128$. Combined with the upper bound of an explicit colouring, computed symbolically in companion work, this proves the conjectured formula $M_a(n)=n^2/(a^3D(a))+O(n)$ for all $a\ge128$. The key is to measure the threshold of a near-optimal colouring at a balanced point, where every defect is charged exactly its linear cost. On the way we obtain the second and third terms of the expansion in $1/a$; the third is the cost of the red mass that the blue multiples below the balanced point force above it. Three further refinements, among them an exact count of the outer red pairs created by red multiples near $n$, make the bound tight at the extremal colouring. The entire argument, including the final discrete statements, has been formalised in the Lean~4 proof assistant with the Mathlib library.
+In particular $8a^6M_a(n)/n^2\to 1$ when $n\to\infty$ and then $a\to\infty$, so the minimum is asymptotically attained by a simple colouring in which an initial segment of length $n/(2a^2)$ and the numbers above $n/a$ are red. The upper bound improves the previously known bound $n^2/(2a^4)+O(n)$ by a factor of order $a^2$, and the lower bound shows that this colouring is optimal up to a factor $1-O(1/a)$. The proof is elementary: a discrete-to-continuum reduction that relies on a cancellation of cubic terms, a quantitative stability lemma for a convolution functional with explicit constants, and a short case analysis. We then determine the constant exactly for large $a$: for every integer $a\ge64$ we have $M_a(n)\ge n^2/(a^3D(a))-4n$ with $D(a)=8a^3+4a^2-2a+1$, and the minimum of the continuum problem equals $a/D(a)$ for every real $a\ge64$. Combined with the upper bound of an explicit colouring, computed symbolically in companion work, this proves the conjectured formula $M_a(n)=n^2/(a^3D(a))+O(n)$ for all $a\ge64$. The key is to measure the threshold of a near-optimal colouring at a balanced point, where every defect is charged exactly its linear cost. On the way we obtain the second and third terms of the expansion in $1/a$; the third is the cost of the red mass that the blue multiples below the balanced point force above it. Three further refinements, among them an exact count of the outer red pairs created by red multiples near $n$, make the bound tight at the extremal colouring. The entire argument, including the final discrete statements, has been formalised in the Lean~4 proof assistant with the Mathlib library.
 \end{abstract}
 
 \maketitle
@@ -97,13 +98,13 @@ v\ \text{is red}\iff v\le\frac{n}{2a^2}\ \text{ or }\ v>\frac{n}{a}
 The next two terms of the lower bound can be determined as well.
 
 \begin{theorem}\label{thm:second}
-For every integer $a\ge128$ and every integer $n\ge0$,
+For every integer $a\ge64$ and every integer $n\ge0$,
 \[
 M_a(n)\;\ge\;\Bigl(1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\Bigr)\frac{n^2}{8a^6}-4n .
 \]
 \end{theorem}
 
-For $a\ge32768$ this is the discrete form of Theorem~\ref{thm:G3}, and for $a\ge128$ it follows from Theorem~\ref{thm:exact} below (Corollary~\ref{cor:low}). Together with Proposition~\ref{prop:two} it shows $1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\le8a^2\Jmin(a)\le4a^2/(4a^2+2a-1)$ for the continuum problem, so that $a^2(8a^2\Jmin(a)-1+\frac1{2a})\to\frac12$. In fact the constant can be determined exactly (Theorem~\ref{thm:exact} below).
+For $a\ge32768$ this is the discrete form of Theorem~\ref{thm:G3}, and for $a\ge64$ it follows from Theorem~\ref{thm:exact} below (Corollary~\ref{cor:low}). Together with Proposition~\ref{prop:two} it shows $1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\le8a^2\Jmin(a)\le4a^2/(4a^2+2a-1)$ for the continuum problem, so that $a^2(8a^2\Jmin(a)-1+\frac1{2a})\to\frac12$. In fact the constant can be determined exactly (Theorem~\ref{thm:exact} below).
 
 \subsection{A conjectured formula, and its proof for large \texorpdfstring{$a$}{a}}
 Computations suggest an exact formula for every $a$. Put $D(a)=8a^3+4a^2-2a+1$.
@@ -115,14 +116,14 @@ For every integer $a\ge1$, $M_a(n)=n^2/(a^3D(a))+O(n)$.
 For $a=1$ this is the Schur-triple result ($D(1)=11$). The upper bound $M_a(n)\le n^2/(a^3D(a))+O(n)$ holds for all $a\ge2$: it is attained by an explicit colouring that refines~\eqref{eq:half}, whose value was computed symbolically in the companion repository; the value of its continuum form is Proposition~\ref{prop:gstar}. In companion computations (see the repositories listed in Section~\ref{sec:lean}) the conjecture was also checked for $a=2$, with a proof formalised in Lean, and for $a=3,4$, by a computer-assisted argument in exact rational arithmetic. These results are not part of the present paper. Our final result proves the conjecture for all large $a$.
 
 \begin{theorem}\label{thm:exact}
-For every integer $a\ge128$ and every integer $n\ge0$,
+For every integer $a\ge64$ and every integer $n\ge0$,
 \[
 M_a(n)\;\ge\;\frac{n^2}{a^3D(a)}-4n .
 \]
-Moreover, the minimum of the continuum problem of Section~\ref{sec:continuum} is exactly $\Jmin(a)=a/D(a)$ for every real $a\ge128$.
+Moreover, the minimum of the continuum problem of Section~\ref{sec:continuum} is exactly $\Jmin(a)=a/D(a)$ for every real $a\ge64$.
 \end{theorem}
 
-Together with the upper bound above, Conjecture~\ref{conj:D} holds for every integer $a\ge128$. Since $a^3D(a)=8a^6(1+O(1/a))$, Theorem~\ref{thm:main} confirms the conjecture to leading order with explicit constants, and Theorem~\ref{thm:second} confirms the next two terms. For the continuum problem, Section~\ref{sec:second} proves the second term for threshold colourings of the non-multiples, Section~\ref{sec:general} for all colourings, Section~\ref{sec:third} adds the third term, and Section~\ref{sec:exact} proves Theorem~\ref{thm:exact}.
+Together with the upper bound above, Conjecture~\ref{conj:D} holds for every integer $a\ge64$. Since $a^3D(a)=8a^6(1+O(1/a))$, Theorem~\ref{thm:main} confirms the conjecture to leading order with explicit constants, and Theorem~\ref{thm:second} confirms the next two terms. For the continuum problem, Section~\ref{sec:second} proves the second term for threshold colourings of the non-multiples, Section~\ref{sec:general} for all colourings, Section~\ref{sec:third} adds the third term, and Section~\ref{sec:exact} proves Theorem~\ref{thm:exact}.
 
 \subsection{Strategy}
 The proof has three parts.
@@ -471,25 +472,32 @@ Theorem~\ref{thm:main} is the statement
 \end{alltt}\end{small}
 and Corollary~\ref{cor:limit} is \texttt{Asym.Mmin\_ratio} together with the $\varepsilon$-form of the double limit, \texttt{Asym.Mmin\_limit}. Theorem~\ref{thm:second} is
 \begin{small}\begin{alltt}
-\textbf{theorem} Asym.Mmin_lower_third_128 \{A : \(\mathbb{N}\)\} (hA : 128 \(\le\) A) (n : \(\mathbb{N}\)) :
+\textbf{theorem} Asym.Mmin_lower_third_64 \{A : \(\mathbb{N}\)\} (hA : 64 \(\le\) A) (n : \(\mathbb{N}\)) :
     (1 - 1 / (2 * (A:\(\mathbb{R}\))) + 1 / (2 * (A:\(\mathbb{R}\)) ^ 2) - 2 / (A:\(\mathbb{R}\)) ^ 3)
         * (n:\(\mathbb{R}\)) ^ 2 / (8 * (A:\(\mathbb{R}\)) ^ 6) - 4 * n \(\le\) Mmin A n
 \end{alltt}\end{small}
 Theorem~\ref{thm:exact} consists of
 \begin{small}\begin{alltt}
-\textbf{theorem} Asym.Mmin_lower_exact_128 \{A : \(\mathbb{N}\)\} (hA : 128 \(\le\) A) (n : \(\mathbb{N}\)) :
+\textbf{theorem} Asym.Mmin_lower_exact_64 \{A : \(\mathbb{N}\)\} (hA : 64 \(\le\) A) (n : \(\mathbb{N}\)) :
     (n:\(\mathbb{R}\)) ^ 2 / ((A:\(\mathbb{R}\)) ^ 3 * Dst A) - 4 * n \(\le\) Mmin A n
-\textbf{theorem} Asym.Jmin_exact_128 \{a : \(\mathbb{R}\)\} (ha : 128 \(\le\) a) : Jmin a = a / Dst a
+\textbf{theorem} Asym.Jmin_exact_64 \{a : \(\mathbb{R}\)\} (ha : 64 \(\le\) a) : Jmin a = a / Dst a
 \end{alltt}\end{small}
-with \texttt{Dst a = 8 * a \^{} 3 + 4 * a \^{} 2 - 2 * a + 1}; Theorem~\ref{thm:G4} is \texttt{Asym.J\_exact\_128}. The first versions, for $a\ge32768$, are kept under the names without the suffix \texttt{\_128}. Theorem~\ref{thm:G3} is \texttt{Asym.J\_third\_order}, and Corollary~\ref{cor:third} is \texttt{Jmin\_third\_bounds} with \texttt{Jmin\_third\_order}. Theorem~\ref{thm:G} is \texttt{Asym.J\_second\_order}; its two-sided bound and limit are \texttt{Jmin\_second\_bounds} and \texttt{Jmin\_second\_order}. Corollary~\ref{cor:low} is \texttt{J\_third\_order\_128}, \texttt{J\_second\_order\_128} and \texttt{Mmin\_lower\_second\_128}. The command \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for all of them.
+with \texttt{Dst a = 8 * a \^{} 3 + 4 * a \^{} 2 - 2 * a + 1}; Theorem~\ref{thm:G4} is \texttt{Asym.J\_exact\_64}. The earlier versions, for $a\ge32768$ and $a\ge128$, are kept under the names without a suffix and with the suffix \texttt{\_128}. Theorem~\ref{thm:G3} is \texttt{Asym.J\_third\_order}, and Corollary~\ref{cor:third} is \texttt{Jmin\_third\_bounds} with \texttt{Jmin\_third\_order}. Theorem~\ref{thm:G} is \texttt{Asym.J\_second\_order}; its two-sided bound and limit are \texttt{Jmin\_second\_bounds} and \texttt{Jmin\_second\_order}. Corollary~\ref{cor:low} is \texttt{J\_third\_order\_64}, \texttt{J\_second\_order\_64} and \texttt{Mmin\_lower\_second\_64}. The command \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for all of them.
 
-\needspace{0.5\textheight}
+\needspace{8\baselineskip}
 \subsection*{Correspondence}
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
 \toprule
 Paper & Lean name (file) \\
 \midrule
+\endfirsthead
+\toprule
+Paper & Lean name (file) \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 Theorem~\ref{thm:main}, Corollary~\ref{cor:limit} & \texttt{Mmin\_bounds}, \texttt{Mmin\_ratio}, \texttt{Mmin\_limit} (\texttt{DiscMain}) \\
 Proposition~\ref{prop:discrete-upper} & \texttt{disc\_upper} (\texttt{DiscMain}) \\
 Lemma~\ref{lem:reduction} & \texttt{mono\_decomp} (\texttt{DiscCount}), \texttt{disc\_reduction} (\texttt{DiscBound}) \\
@@ -511,15 +519,15 @@ Lemma~\ref{lem:farred}; Section~\ref{sec:general}, proof & \texttt{far\_red\_sma
 Theorems~\ref{thm:G3}, \ref{thm:second}; Corollary~\ref{cor:third} & \texttt{J\_third\_order}, \texttt{Mmin\_lower\_third} (\texttt{Bal10}), \texttt{Jmin\_third\_bounds}, \texttt{Jmin\_third\_order} (\texttt{Bal11}) \\
 Proposition~\ref{prop:two} & \texttt{J\_two}, \texttt{J\_two\_opt}, \texttt{Jmin\_upper\_third} (\texttt{Bal11}) \\
 Lemmas~\ref{lem:redabove}, \ref{lem:phi3}; Proposition~\ref{prop:G3} & \texttt{red\_above}, \texttt{phi3\_excess} (\texttt{Bal8}), \texttt{bal\_core3}, \texttt{prop\_G3\_ge}, \texttt{prop\_G3\_lt} (\texttt{Bal9}) \\
-Theorems~\ref{thm:G4}, \ref{thm:exact}; Corollary~\ref{cor:exact} & \texttt{J\_exact\_128} (\texttt{Bal20}), \texttt{Mmin\_lower\_exact\_128}, \texttt{Jmin\_exact\_128} (\texttt{Bal21}); for $a\ge32768$: \texttt{J\_exact}, \texttt{Mmin\_lower\_exact} (\texttt{Bal15}), \texttt{Jmin\_exact} (\texttt{Bal16}) \\
+Theorems~\ref{thm:G4}, \ref{thm:exact}; Corollary~\ref{cor:exact} & \texttt{J\_exact\_64} (\texttt{Bal23}), \texttt{Mmin\_lower\_exact\_64}, \texttt{Jmin\_exact\_64} (\texttt{Bal24}); for $a\ge128$: \texttt{J\_exact\_128} (\texttt{Bal20}), \texttt{Mmin\_lower\_exact\_128}, \texttt{Jmin\_exact\_128} (\texttt{Bal21}); for $a\ge32768$: \texttt{J\_exact}, \texttt{Mmin\_lower\_exact} (\texttt{Bal15}), \texttt{Jmin\_exact} (\texttt{Bal16}) \\
 Proposition~\ref{prop:gstar} & \texttt{J\_star}, \texttt{J\_star\_opt}, \texttt{Jmin\_upper\_exact} (\texttt{Bal16}) \\
 Lemmas~\ref{lem:W0seg}--\ref{lem:H5} & \texttt{W0\_seg}, \texttt{red\_above5}, \texttt{phi5\_excess}, \texttt{ext\_tri}, \texttt{H5\_bound} (\texttt{Bal12}) \\
 Propositions~\ref{prop:G5}, \ref{prop:GB}; Lemma~\ref{lem:min5}; cases B, C & \texttt{bal\_core5} (\texttt{Bal13}), \texttt{prop\_G5\_lt}, \texttt{prop\_GB\_lt}, \texttt{final\_arith5}, \texttt{caseC\_arith} (\texttt{Bal14}), \texttt{G\_core5} (\texttt{Bal15}) \\
 Lemmas~\ref{lem:R2}, \ref{lem:H2}, \ref{lem:F2}, \ref{lem:crude} & \texttt{lemmaR2} (\texttt{Bal17}), \texttt{lemmaH2} (\texttt{Bal18}), \texttt{far\_red\_small2}, \texttt{prop\_G3\_crude}, \texttt{crude\_arith} (\texttt{Bal19}) \\
-Proposition~\ref{prop:steps128}; Corollary~\ref{cor:low} & \texttt{G\_core6}, with \texttt{caseB\_lt\_arith2}, \texttt{caseC\_arith2} (\texttt{Bal19}, \texttt{Bal20}); \texttt{J\_third\_order\_128}, \texttt{J\_second\_order\_128}, \texttt{Mmin\_lower\_third\_128}, \texttt{Mmin\_lower\_second\_128} (\texttt{Bal21}) \\
-\bottomrule
-\end{tabular}
-\end{center}
+Proposition~\ref{prop:steps128} & \texttt{G\_core6}, with \texttt{caseB\_lt\_arith2}, \texttt{caseC\_arith2} (\texttt{Bal19}, \texttt{Bal20}); \texttt{J\_third\_order\_128}, \texttt{J\_second\_order\_128}, \texttt{Mmin\_lower\_third\_128}, \texttt{Mmin\_lower\_second\_128} (\texttt{Bal21}) \\
+Lemmas~\ref{lem:H3}, \ref{lem:F3}, \ref{lem:crude2} & \texttt{lemmaH3}, \texttt{far\_red\_small3}, \texttt{hext\_of\_far3}, \texttt{prop\_G3\_crude2}, \texttt{crude\_arith2} (\texttt{Bal22}); \texttt{bal\_core3} for $\gamma>0$ (\texttt{Bal9}), \texttt{H\_bound} for $\gamma\ge\frac13$ (\texttt{Bal4}) \\
+Lemma~\ref{lem:betabal}; Proposition~\ref{prop:steps64}; Corollary~\ref{cor:low} & \texttt{G\_core7} (Lemma~\ref{lem:betabal} is part of its proof), with \texttt{RR\_ge\_half}, \texttt{caseB\_lt\_arith3}, \texttt{caseC\_arith3} (\texttt{Bal22}, \texttt{Bal23}); \texttt{J\_third\_order\_64}, \texttt{J\_second\_order\_64}, \texttt{Mmin\_lower\_third\_64}, \texttt{Mmin\_lower\_second\_64} (\texttt{Bal24}) \\
+\end{longtable}}
 
 \subsection*{Remarks on the formal version}
 The formal proofs follow the text closely. The continuum part works with real $a$ and arbitrary measurable densities; integrals are Mathlib's interval integrals, and the Fubini steps are done by integrating indicator kernels over rectangles. The step densities of Lemma~\ref{lem:reduction} are defined with the ceiling function, so that the coupled colour $\mu(a\omega)$ equals $f(a\lceil m\omega\rceil)$ exactly, not only almost everywhere. In the main case of Proposition~\ref{prop:threshold} the formal proof does not use the two bathtub estimates. Instead it integrates one pointwise inequality for $\nu$, with multiplier $\lambda=\frac{2a+1}{a^2}(m-m^*)$. It obtains the same constants.
@@ -638,7 +646,7 @@ For every real $a\ge32768$ and every colouring triple,
 Consequently $1-\frac1{2a}-\frac1{a^3}\le8a^2\Jmin(a)\le1-\frac1{2a+5}$, and $\lim_{a\to\infty}a\bigl(1-8a^2\Jmin(a)\bigr)=\frac12$.
 \end{theorem}
 
-The upper bound for $\Jmin$ is Proposition~\ref{prop:shift}. By Corollary~\ref{cor:low} the theorem holds for every $a\ge128$. For $a\ge65536$ the theorem improves the lower bound $1-800/a$ of Theorem~\ref{thm:continuum}, and it extends Proposition~\ref{prop:threshold} to all triples. The proof gives slightly more. Put
+The upper bound for $\Jmin$ is Proposition~\ref{prop:shift}. By Corollary~\ref{cor:low} the theorem holds for every $a\ge64$. For $a\ge65536$ the theorem improves the lower bound $1-800/a$ of Theorem~\ref{thm:continuum}, and it extends Proposition~\ref{prop:threshold} to all triples. The proof gives slightly more. Put
 \[
 C_a=\frac{2a}{2a+1},\qquad h_a=\Bigl(1-\frac2a\Bigr)\Bigl(1-\frac1{2a}\Bigr)^2,\qquad H_a=16a^2h_a=\frac{4(a-2)(2a-1)^2}{a}.
 \]
@@ -841,7 +849,7 @@ For every real $a\ge32768$,
 hence $\lim_{a\to\infty}a^2\bigl(8a^2\Jmin(a)-1+\frac1{2a}\bigr)=\frac12$.
 \end{corollary}
 
-By Corollary~\ref{cor:low}, Theorem~\ref{thm:G3} and Corollary~\ref{cor:third} hold for every $a\ge128$.
+By Corollary~\ref{cor:low}, Theorem~\ref{thm:G3} and Corollary~\ref{cor:third} hold for every $a\ge64$.
 
 Since $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\frac1{2a^3}+\dotsb$ and $4a^2/(4a^2+2a-1)=1-\frac1{2a}+\frac1{2a^2}-\frac3{8a^3}+\dotsb$, the corollary confirms the conjectured value up to the third term. The triple of Proposition~\ref{prop:two} is simpler than $g^*$: it has no red multiples near $a$. In fact $J(g^*)=1/(8a^2+4a-2+1/a)$, so the two differ only at the next order.
 
@@ -926,7 +934,7 @@ The proof gives $8a^2J\ge\tilde C_aH_a/(4\tilde C_a+H_a)=1-\frac1{2a}+\frac1{2a^
 Three further refinements of the proof of Theorem~\ref{thm:G3} make the lower bound tight at the conjectured extremal colouring.
 
 \begin{theorem}\label{thm:G4}
-For every real $a\ge128$ and every colouring triple,
+For every real $a\ge64$ and every colouring triple,
 \[
 J\;\ge\;\frac a{D(a)},\qquad D(a)=8a^3+4a^2-2a+1 .
 \]
@@ -937,13 +945,13 @@ Let $a\ge2$, $D=D(a)$, $A^*=4a^3/D$, $B^*=(4a^3+2a^2)/D$ and $T_0=a(1-\frac1D)$.
 \end{proposition}
 
 \begin{corollary}\label{cor:exact}
-For every real $a\ge128$ we have $\Jmin(a)=a/D(a)$, that is, $8a^2\Jmin(a)=8a^3/D(a)$. For every integer $a\ge128$ and every integer $n\ge0$,
+For every real $a\ge64$ we have $\Jmin(a)=a/D(a)$, that is, $8a^2\Jmin(a)=8a^3/D(a)$. For every integer $a\ge64$ and every integer $n\ge0$,
 \[
 M_a(n)\;\ge\;\frac{n^2}{a^3D(a)}-4n .
 \]
 \end{corollary}
 
-The triple of Proposition~\ref{prop:gstar} is the continuum form of the conjectured extremal colouring $g^*$. Theorem~\ref{thm:exact} is Corollary~\ref{cor:exact}. With the upper bound $M_a(n)\le n^2/(a^3D(a))+O(n)$ of the companion computations, Conjecture~\ref{conj:D} follows for every integer $a\ge128$.
+The triple of Proposition~\ref{prop:gstar} is the continuum form of the conjectured extremal colouring $g^*$. Theorem~\ref{thm:exact} is Corollary~\ref{cor:exact}. With the upper bound $M_a(n)\le n^2/(a^3D(a))+O(n)$ of the companion computations, Conjecture~\ref{conj:D} follows for every integer $a\ge64$.
 
 \subsection*{Where the proof of Theorem~\ref{thm:G3} loses}
 That proof gives $8a^2J\ge1-\frac1{2a}+\frac1{2a^2}-\frac{13}{8a^3}-\dotsb$, while $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\frac1{2a^3}+\dotsb$. At $g^*$ the difference $\frac98a^{-3}$ comes from three places.
@@ -1053,12 +1061,12 @@ If moreover $\gamma<\frac12$, $\delta\le\gamma/12$ and $\BB^e_Y\ge\RR^e_Y$ on $[
 Follow the proof of Proposition~\ref{prop:Gprime}, but pay the red mass near $2\gamma$ with Lemma~\ref{lem:redabove}; the term $\beta(\gamma)^2$ it leaves over is kept. Step~(f) is unchanged.
 \end{proof}
 
-\emph{Case B: $\beta(\gamma)>\gamma/(5a)$.} Then $8a^2\beta(\gamma)^2>8\gamma^2/25$. If $\gamma\ge\frac12$, Proposition~\ref{prop:GB} gives $8a^2J\ge\frac{2a}{2a+1}+\frac2{25}\ge1$. If $\gamma=\frac12-\delta<\frac12$, it gives $8a^2J\ge C(1-2\delta)^2+H_a\delta^2$ with $C=\frac{2a}{2a+1}+\frac2{25}$. For $a\ge128$ we have $C\ge1+\frac1{26}$ and $H_a\ge15a^2$, so this is at least $C(1-4\delta)+15a^2\delta^2\ge1$.
+\emph{Case B: $\beta(\gamma)>\gamma/(5a)$.} Then $8a^2\beta(\gamma)^2>8\gamma^2/25$. If $\gamma\ge\frac12$, Proposition~\ref{prop:GB} gives $8a^2J\ge\frac{2a}{2a+1}+\frac2{25}\ge1$. If $\gamma=\frac12-\delta<\frac12$, it gives $8a^2J\ge C(1-2\delta)^2+H_a\delta^2$ with $C=\frac{2a}{2a+1}+\frac2{25}$. For $a\ge64$ we have $C\ge1+\frac1{26}$ and $H_a\ge15a^2$, so this is at least $C(1-4\delta)+15a^2\delta^2\ge1$.
 
-\emph{Case C: $\gamma<\frac12$ and $\delta>\gamma/(4a)$.} Then $a\delta>\frac1{10}$. Proposition~\ref{prop:G3} gives $8a^2J\ge\tilde C_a(1-2\delta)^2+H_a\delta^2\ge(1-\frac1a)(1-4\delta)+15(a\delta)^2$. Since $15(a\delta)^2\ge\frac32a\delta\ge\frac1a+4\delta$ for $a\ge128$, this is at least $1$.
+\emph{Case C: $\gamma<\frac12$ and $\delta>\gamma/(4a)$.} Then $a\delta>\frac1{10}$. Proposition~\ref{prop:G3} gives $8a^2J\ge\tilde C_a(1-2\delta)^2+H_a\delta^2\ge(1-\frac1a)(1-4\delta)+15(a\delta)^2$. Since $15(a\delta)^2\ge\frac32a\delta\ge\frac1a+4\delta$ for $a\ge64$, this is at least $1$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:G4}]
-If $J\ge1/(8a^2)$ there is nothing to prove, since $a/D(a)<1/(8a^2)$. So assume $J<1/(8a^2)$. For $a\ge32768$, Steps~1--4 of the proof of Theorem~\ref{thm:G} are unchanged; for $a\ge128$ Proposition~\ref{prop:steps128} below gives the same conclusion: a balanced point $\gamma$ with~(i)--(iii) of Proposition~\ref{prop:Gprime}, and, if $\gamma<\frac12$, $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$ and $\delta\le\gamma/12$. In Step~5 there are three cases. In case~A, that is, $\beta(\gamma)\le\gamma/(5a)$ and, if $\gamma<\frac12$, $\delta\le\gamma/(4a)$, Proposition~\ref{prop:G5} and Lemma~\ref{lem:min5} give $J\ge a/D(a)$. In cases~B and~C we have $8a^2J\ge1$.
+If $J\ge1/(8a^2)$ there is nothing to prove, since $a/D(a)<1/(8a^2)$. So assume $J<1/(8a^2)$. For $a\ge32768$, Steps~1--4 of the proof of Theorem~\ref{thm:G} are unchanged; for $a\ge128$ Proposition~\ref{prop:steps128} below gives the same conclusion, and for $a\ge64$ Proposition~\ref{prop:steps64} does: a balanced point $\gamma$ with~(i)--(iii) of Proposition~\ref{prop:Gprime}, and, if $\gamma<\frac12$, $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$ and $\delta\le\gamma/12$. In Step~5 there are three cases. In case~A, that is, $\beta(\gamma)\le\gamma/(5a)$ and, if $\gamma<\frac12$, $\delta\le\gamma/(4a)$, Proposition~\ref{prop:G5} and Lemma~\ref{lem:min5} give $J\ge a/D(a)$. In cases~B and~C we have $8a^2J\ge1$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:gstar}]
@@ -1143,7 +1151,7 @@ Step~1 of the proof of Theorem~\ref{thm:G} gives $b\in[0,a/2]$ with $\Blue_q([0,
 \end{proof}
 
 \begin{corollary}\label{cor:low}
-Theorems~\ref{thm:G} and~\ref{thm:G3} hold for every real $a\ge128$, and Theorem~\ref{thm:second} holds for every integer $a\ge128$.
+Theorems~\ref{thm:G} and~\ref{thm:G3} hold for every real $a\ge64$, and Theorem~\ref{thm:second} holds for every integer $a\ge64$.
 \end{corollary}
 
 \begin{proof}
@@ -1154,20 +1162,91 @@ Put $T_a=1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}$. Then
 so the lower bounds follow from Theorem~\ref{thm:G4} and, multiplied by $n^2/(8a^6)$, from Corollary~\ref{cor:exact}.
 \end{proof}
 
-\emph{Where $128$ comes from.} Each inequality used above holds from some value of $a$ on. Only three need $a\ge120$: the window $[48,64]\subseteq[0,a/2]$ and the bound $\kappa\le\frac19$, used for $4\gamma+2G\le Y$, need $a\ge128$, and $\gamma\ge\frac25$ needs $a\ge125$. The first two could be relaxed to about $a\ge100$ by other choices of the constants. The condition $\gamma\ge\frac25$ is a hypothesis of Propositions~\ref{prop:Gprime}--\ref{prop:GB}, so going below about $125$ needs those propositions for smaller $\gamma$, or a smaller margin $10/a$ in the third case. The other requirements are $a\ge108$ (Lemma~\ref{lem:F2}), $a\ge107$ (the last subcase), $a\ge100$ ($4\gamma+2G\le Y$), $a\ge98$ ($\beta(\gamma)\le\gamma/8$), and at most $40$ for the rest.
+\emph{Where $128$ comes from.} Each inequality used above holds from some value of $a$ on. Only three need $a\ge120$: the window $[48,64]\subseteq[0,a/2]$ and the bound $\kappa\le\frac19$, used for $4\gamma+2G\le Y$, need $a\ge128$, and $\gamma\ge\frac25$ needs $a\ge125$. The first two could be relaxed to about $a\ge100$ by other choices of the constants. The condition $\gamma\ge\frac25$ is a hypothesis of Propositions~\ref{prop:Gprime}--\ref{prop:GB}, so going below about $125$ needs those propositions for smaller $\gamma$, or a smaller margin $10/a$ in the third case. The next subsection does both. The other requirements are $a\ge108$ (Lemma~\ref{lem:F2}), $a\ge107$ (the last subcase), $a\ge100$ ($4\gamma+2G\le Y$), $a\ge98$ ($\beta(\gamma)\le\gamma/8$), and at most $40$ for the rest.
 
-\emph{Checks.} Theorem~\ref{thm:G4}, Proposition~\ref{prop:gstar} and Corollary~\ref{cor:exact} are formalised as \texttt{J\_exact\_128}, \texttt{J\_star\_opt}, \texttt{Jmin\_exact\_128} and \texttt{Mmin\_lower\_exact\_128}; for Proposition~\ref{prop:gstar} the formal version proves $J\le a/D$, which is all that is used. The first version, for $a\ge32768$, is kept as \texttt{J\_exact}, \texttt{Jmin\_exact} and \texttt{Mmin\_lower\_exact}. Independently, in exact rational arithmetic, $J=a/D$ was confirmed for $a\in\{2,4,8,16,32,64,128\}$, and the identity of Lemma~\ref{lem:min5}, the value of the minimum in Lemma~\ref{lem:phi5}, the integral in Lemma~\ref{lem:H5} and the value in Proposition~\ref{prop:gstar} were checked symbolically. Lemmas~\ref{lem:W0seg}--\ref{lem:H5} and the main inequalities of Propositions~\ref{prop:G5} and~\ref{prop:GB} were checked on $1440$ triples with $a\in\{16,32,64\}$, each under its own hypotheses. No violation occurred, and $J\ge a/D(a)$ held for all $1440$ triples, although these values of $a$ are below $128$. For the last subsection, every inequality of the proof of Proposition~\ref{prop:steps128} was checked in exact rational arithmetic for all $a\ge128$ (each is monotone in $a$), Lemma~\ref{lem:R2} on $500$ random triples with $a\in\{24,32,48\}$ and Lemma~\ref{lem:H2} on $390$ triples with $a\in\{8,16,32\}$, each under its own hypotheses. No violation occurred.
+\emph{Checks.} Theorem~\ref{thm:G4}, Proposition~\ref{prop:gstar} and Corollary~\ref{cor:exact} are formalised as \texttt{J\_exact\_64}, \texttt{J\_star\_opt}, \texttt{Jmin\_exact\_64} and \texttt{Mmin\_lower\_exact\_64}; for Proposition~\ref{prop:gstar} the formal version proves $J\le a/D$, which is all that is used. The earlier versions, for $a\ge32768$ and $a\ge128$, are kept as \texttt{J\_exact}, \texttt{Jmin\_exact}, \texttt{Mmin\_lower\_exact} and \texttt{J\_exact\_128}, \texttt{Jmin\_exact\_128}, \texttt{Mmin\_lower\_exact\_128}. Independently, in exact rational arithmetic, $J=a/D$ was confirmed for $a\in\{2,4,8,16,32,64,128\}$, and the identity of Lemma~\ref{lem:min5}, the value of the minimum in Lemma~\ref{lem:phi5}, the integral in Lemma~\ref{lem:H5} and the value in Proposition~\ref{prop:gstar} were checked symbolically. Lemmas~\ref{lem:W0seg}--\ref{lem:H5} and the main inequalities of Propositions~\ref{prop:G5} and~\ref{prop:GB} were checked on $1440$ triples with $a\in\{16,32,64\}$, each under its own hypotheses. No violation occurred, and $J\ge a/D(a)$ held for all $1440$ triples, although $a=16,32$ are below $64$. For the last subsection, every inequality of the proof of Proposition~\ref{prop:steps128} was checked in exact rational arithmetic for all $a\ge128$ (each is monotone in $a$), Lemma~\ref{lem:R2} on $500$ random triples with $a\in\{24,32,48\}$ and Lemma~\ref{lem:H2} on $390$ triples with $a\in\{8,16,32\}$, each under its own hypotheses. No violation occurred.
+
+\subsection*{From \texorpdfstring{$128$}{128} to \texorpdfstring{$64$}{64}}
+The remark above names the obstacles near $125$: the condition $\gamma\ge\frac25$, and the margin $10/a$ in the third case. Four observations remove them. First, where Proposition~\ref{prop:G3} is needed for a large deficit, $\gamma\ge\frac13$ suffices. Second, the two errors in Lemma~\ref{lem:H} may differ, and Step~1 bounds only their sum. Third, at a balanced point the blue mass below $\gamma$ equals a red mass above $\gamma$, which bounds $\beta(\gamma)$ without a term $|\gamma-b|$. Fourth, the crude form may keep the absorption terms of Proposition~\ref{prop:G3}.
+
+\begin{lemma}[Lemma~\ref{lem:H} with separate errors]\label{lem:H3}
+Let $a\ge1$, $b>0$, $e_1,e_2\ge0$ and $\eta>0$ with $\Blue_r([0,b])\le e_1$, $\Red_r([b,1])\le e_2$ and $\eta\le b-e_1$. Put $\vartheta=\min(b,\frac12-b-e_2)$, $\omega_0=2b+2e_2+2\eta$ and $\Lambda=1-\omega_0-b/a$, and assume $\frac12-b-e_2>0$ and $\Lambda>0$. Then
+\[
+J\ge\min\bigl(\vartheta^2-2\vartheta e_1,\ 2\eta\Lambda\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Follow the proof of Lemma~\ref{lem:H}. For $\omega\in[\omega_0,1]$ we now have $2Q(\omega)\le2b+2e_2\le\omega-2\eta$, so these coupled sums carry the bonus $2\eta\,\nu(a\omega)$. If $\omega_1<a$, the bracket is at least $\pos{\frac12-b-e_2-\xi}\ge\pos{\vartheta-\xi}$, and $\Blue_r([0,\vartheta])\le e_1$ because $\vartheta\le b$. If $\omega_1=a$, then $\int_0^br\ge b-e_1\ge\eta$, so $J\ge2(b-e_1)(\Lambda-y)+2\eta y\ge2\eta\Lambda$.
+\end{proof}
+
+Lemma~\ref{lem:H2} is the case $e_1=e_2=\eta=e$.
+
+\begin{lemma}[Blue mass below a balanced point]\label{lem:betabal}
+If $\gamma$ is a balanced point, then $\beta(\gamma)=\Red_r([\gamma,2\gamma])$. If moreover $\Blue_q([0,b])+\Red_q([b,a/2])\le\frac2a$ and $2\gamma\le a/2$, then $\beta(\gamma)\le(\gamma+2)/a$.
+\end{lemma}
+
+\begin{proof}
+$\beta(\gamma)=\gamma-Q(\gamma)=Q(2\gamma)-Q(\gamma)$. If $\gamma\le b$, then $\beta(\gamma)\le\frac\gamma a+\Blue_q([0,b])$ by~\ref{I0}. If $\gamma>b$, then $[\gamma,2\gamma]\subseteq[b,a/2]$ and $\Red_r([\gamma,2\gamma])\le\frac\gamma a+\Red_q([b,a/2])$.
+\end{proof}
+
+\begin{lemma}[Lemma~\ref{lem:farred} for $a\ge64$]\label{lem:F3}
+Let $a\ge64$, $Y=a/2$, and let $\frac9{25}\le\gamma\le\frac12$ with $\beta(\gamma)\le(\gamma+2)/a$, $Q(Y)\le\gamma+1$ and $E_a(r)\le\frac18$. Then $Q(a)-Q(Y)\le9$, and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$.
+\end{lemma}
+
+\begin{proof}
+Use the window $[u,w]=[Y+1,a-4]$, as in Lemma~\ref{lem:F2}. Now $2(w-u)\beta(\gamma)\le(a-10)\frac{\gamma+2}a\le\gamma+2$, so the computation of Lemma~\ref{lem:farred} gives $\frac18\ge2\gamma(R_{\mathrm{far}}-5-\gamma)-(\gamma+2)$, that is,
+\[
+R_{\mathrm{far}}\le5+\gamma+\frac{\gamma+17/8}{2\gamma}\le9\qquad\text{for }\gamma\in\Bigl[\frac9{25},\frac12\Bigr].
+\]
+For $\omega'\in[2a\gamma,a]$, the second part of the proof of Lemma~\ref{lem:farred} gives $\BB^e_Y(\omega')\ge2\bigl[(2a\gamma-\frac a2)-\gamma-1-9\bigr]\ge2\gamma+2\ge\RR^e_Y(\omega')$, because $2a\gamma-\frac a2-2\gamma\ge\frac9{25}(2a-2)-\frac a2\ge11$ for $a\ge64$.
+\end{proof}
+
+\begin{lemma}[Proposition~\ref{prop:G3} for $\gamma\ge\frac13$, crude form]\label{lem:crude2}
+Assume the hypotheses of Proposition~\ref{prop:Gprime} with $\gamma\ge\frac25$ in~(i) replaced by $\gamma\ge\frac13$. Assume also $\gamma<\frac12$ and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$. Then, with $w=2\delta-\delta/a$,
+\[
+J\ge\frac{\gamma^2(a+1)}{a^2(2a+3)}+2h_a\delta^2-2\bigl(\sigma+\beta_q(\delta)\bigr)w+\frac\gamma3\,\beta_q\Bigl(\frac\gamma2\Bigr)+\gamma\sigma .
+\]
+\end{lemma}
+
+\begin{proof}
+In the proofs of Propositions~\ref{prop:Gprime} and~\ref{prop:G3}, steps~(a)--(e) use $\gamma\ge\frac25$ only through $\gamma>0$. Step~(f) uses it only through $\delta\le\gamma$ and $a/2+\delta\le2a\gamma$, and both hold for $\gamma\ge\frac13$, since then $a(2\gamma-\frac12)\ge\frac a6\ge\frac16\ge\delta$. Insert the bound of step~(f) for $W_1+\mathrm{Ext}$ into the first inequality of Proposition~\ref{prop:G3}.
+\end{proof}
+
+\begin{proposition}[Steps~1--4 for $a\ge64$]\label{prop:steps64}
+Let $a\ge64$ and $J<1/(8a^2)$. Then the conclusions of Proposition~\ref{prop:steps128} hold.
+\end{proposition}
+
+\begin{proof}
+Step~1 gives $b\in[0,a/2]$ with $B_1+R_1\le\frac2a$, where $B_1=\Blue_q([0,b])$ and $R_1=\Red_q([b,a/2])$. We show that $J\ge1/(8a^2)$ in the first three cases and in the last subcase.
+
+\emph{$b\ge\frac{13}2$.} Apply Lemma~\ref{lem:R2} with $(\alpha,\beta)=(5,6)$, $\theta=\frac1{16}$ and $s=\frac12$. On $[5/a,6/a]$ we have $\beta(\omega)\le(\frac1{64}+\frac25)\omega$, so $\RR(\omega)\ge\omega/16$. On $[10,12]$, \ref{I4} with $I=[0,b]$ gives $\RR(\omega)\ge(1-\frac2a)\omega-\frac4a\ge9$ if $\omega\le b$. If $b<\omega\le12$, then \ref{I4} with $I=[\omega-b,b]$ gives $\RR(\omega)\ge(2b-\omega)-2\Blue_r([0,b])\ge1-\frac{2(b+2)}a\ge\frac12$. So $J\ge\min(\frac5{32},\frac14)/a^2$.
+
+\emph{$b<\frac9{2a}$.} After the swap, $\Blue_q([0,x])\le b+\frac2a<\frac{13}{2a}$ for every $x\le a/2$. Apply Lemma~\ref{lem:R2} to the swapped triple with $(\alpha,\beta)=(15,16)$, $\theta=\frac1{32}$ and $s=\frac12$. For $\omega\in[15/a,a/2]$ we have $\beta(\omega)\le(\frac1{64}+\frac{13}{30})\omega$, so $\RR(\omega)\ge\omega/32$, and $[30,32]\subseteq[0,a/2]$. So $J\ge\min(\frac{15}{64},\frac14)/a^2$.
+
+\emph{$\frac9{2a}\le b\le\frac12-\frac6a$.} Apply Lemma~\ref{lem:H3} with $e_1=\frac ba+B_1$, $e_2=\frac{1-b}a+\frac2a-B_1$ and $\eta=\frac1a$. By~\ref{I0}, $\Blue_r([0,b])\le e_1$ and $\Red_r([b,1])\le\frac{1-b}a+R_1\le e_2$. Further $b-e_1\ge(1-\frac1a)\frac9{2a}-\frac2a\ge\eta$, $\frac12-b-e_2\ge\frac3a$ and $\Lambda\ge\frac4a$, so $2\eta\Lambda\ge8/a^2$. If $\vartheta=b$, then $\vartheta^2-2\vartheta e_1\ge b\bigl((1-\frac2a)b-\frac4a\bigr)\ge\frac9{2a}\cdot\frac{23}{64a}$. Otherwise $\vartheta=(1-\frac1a)(\frac12-b)-\frac5{2a}+B_1\ge\frac{17}{5a}$ and $\vartheta-2e_1\ge\frac1{2a}$, so $\vartheta^2-2\vartheta e_1\ge\frac{17}{10a^2}$.
+
+\emph{$\frac12-\frac6a<b<\frac{13}2$.} Put $\kappa'=(b+2)/a$ and $\kappa=(b+2)/(a-2)$. As in Step~3, $\varphi(b-\kappa')\ge Q(b)-b+\kappa'\ge0$ and $\varphi(b+\kappa)\le0$, so there is a balanced point $\gamma\in[b-\kappa',b+\kappa]$. Since $(b-\kappa')a=b(a-1)-2>\frac a2-\frac{17}2\ge\frac9{25}a$, we have $\gamma\ge\frac9{25}$; also $\kappa\le\frac17$ and $2\gamma\ge b$. Lemma~\ref{lem:betabal} gives $\beta(\gamma)\le\frac{\gamma+2}a\le\frac\gamma8$. As in Step~4, $\sigma\le\frac2a\le\frac\gamma8$, $G\le\frac12+\frac2a$ and $4\gamma+2G\le4(\frac{13}2+\frac17)+1+\frac4a\le Y$. If $\gamma\ge\frac12$, (i)--(iii) hold. If $\gamma<\frac12$, then $E_a(r)\le J\le\frac18$ by~\ref{I2} and $Q(Y)\le\gamma+1$, so Lemma~\ref{lem:F3} gives $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$. If moreover $\delta\le\gamma/12$, then $\gamma\ge\frac6{13}>\frac25$, and (i)--(iii) hold. Suppose finally that $\delta>\gamma/12$. As in Proposition~\ref{prop:steps128}, $\sigma+\beta_q(\delta)\le\frac2a$. Since $\delta\le\frac\gamma2$, we have $\beta_q(\delta)\le\beta_q(\frac\gamma2)$, so $\frac\gamma3\beta_q(\frac\gamma2)+\gamma\sigma\ge\frac\gamma3\bigl(\sigma+\beta_q(\delta)\bigr)$. Lemma~\ref{lem:crude2} then gives
+\[
+J\ge\Bigl(1-\frac2a\Bigr)\frac{w^2}2-\frac2a\,\pos{2w-\frac\gamma3}.
+\]
+If $2w\le\gamma/3$, then $w>\frac\gamma{12}(2-\frac1a)\ge\frac1{17}$ and $J\ge\frac1{8a^2}$. Otherwise, with $t=aw$, $a^2J\ge\frac{31}{64}t^2-4t+\frac{2a\gamma}3\ge\frac{2a\gamma}3-\frac{256}{31}\ge7$.
+\end{proof}
+
+\emph{Where $64$ comes from.} The inequalities of this proof hold from the following values of $a$ on: the window $[30,32]\subseteq[0,a/2]$ needs $a\ge64$, $\kappa\le\frac17$ needs $a\ge62$, and $\gamma\ge\frac9{25}$ (from $b>\frac12-\frac6a$ and $\gamma\ge b-\kappa'$) needs $a\ge60$. Further, $4\gamma+2G\le Y$ needs $a\ge56$, the outer pairs in Lemma~\ref{lem:F3} need $a\ge54$, and $\beta(\gamma)\le\gamma/8$ needs $a\ge53$. Everything else holds for $a\ge45$. Below about $60$ this argument fails: then the error $2/a$ of Step~1 is too large compared with $\gamma\approx\frac12$ to keep $\beta(\gamma)$ below $\gamma/8$ and $\gamma$ above $\frac9{25}$.
+
+\emph{Checks.} Proposition~\ref{prop:steps64} and the resulting Theorem~\ref{thm:G4} for $a\ge64$ are formalised as \texttt{G\_core7} and \texttt{J\_exact\_64}, with Lemmas~\ref{lem:H3}, \ref{lem:F3}, \ref{lem:crude2} as \texttt{lemmaH3}, \texttt{far\_red\_small3}, \texttt{hext\_of\_far3} and \texttt{prop\_G3\_crude2}; the weaker hypotheses are those of \texttt{bal\_core3} ($\gamma>0$) and \texttt{H\_bound} ($\gamma\ge\frac13$). Every inequality of the proof of Proposition~\ref{prop:steps64} was checked in exact rational arithmetic for all $a\ge64$, and Lemma~\ref{lem:H3} on $416$ random triples with $a\in\{8,16,32\}$, each under its own hypotheses. No violation occurred.
 
 \section{Concluding remarks}
 
 \subsection*{Smaller \texorpdfstring{$a$}{a}}
-Theorem~\ref{thm:exact} settles Conjecture~\ref{conj:D} for $a\ge128$; together with the companion results for $a\le4$, the lower bound remains open for $5\le a\le127$. The first version of the proof needed $a\ge32768$, because Steps~1--4 of the proof of Theorem~\ref{thm:G} located the threshold and the balanced point with generous constants. Proposition~\ref{prop:steps128} lowers this to $128$, and the remark after Corollary~\ref{cor:low} lists what each step needs. Below about $125$ the condition $\gamma\ge\frac25$ in Propositions~\ref{prop:Gprime}--\ref{prop:GB} becomes the obstacle. For the smallest values of $a$ the computer-assisted method of the companion repository, which proves the cases $a=3,4$, is an alternative.
+Theorem~\ref{thm:exact} settles Conjecture~\ref{conj:D} for $a\ge64$; together with the companion results for $a\le4$, the lower bound remains open for $5\le a\le63$. The first version of the proof needed $a\ge32768$, because Steps~1--4 of the proof of Theorem~\ref{thm:G} located the threshold and the balanced point with generous constants. Propositions~\ref{prop:steps128} and~\ref{prop:steps64} lower this to $128$ and then to $64$, and the remarks after them list what each step needs. Below about $60$ the error $2/a$ of Step~1 becomes the obstacle: it is then too large compared with $\gamma\approx\frac12$ to keep the defects $\beta(\gamma)$, $\sigma$ and $\delta$ below fixed fractions of $\gamma$. The arithmetic of cases~B and~C, by contrast, holds for $a\ge7$. For the smallest values of $a$ the computer-assisted method of the companion repository, which proves the cases $a=3,4$, is an alternative.
 
 \subsection*{The terms of the expansion}
 Theorems~\ref{thm:G} and~\ref{thm:G3} determine the second and third terms: $8a^2\Jmin(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$. The case analysis of Section~\ref{sec:proof} loses at order $1/a$ in three places: with $\tau=800/a$, the position of the threshold costs $400/a$, the crude error $e=5\varepsilon c+c/a$ in Lemma~\ref{lem:C} costs $110/a$, and the ladder costs $48/a$, against the true second-order term $1/(2a)$. The proof of Theorem~\ref{thm:G} avoids all three: it uses stability once, at the largest scale, and it charges the defects exactly at a balanced point. The third term needs one more observation, the red mass forced above the balanced point, and the exact value three more (Section~\ref{sec:exact}). In the end all terms agree with $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\frac1{2a^3}+\frac7{16a^4}-\dotsb$.
 
 \subsection*{Constants}
-The constants $65536$ and $800$ come from the requirements $\varepsilon\le1/32768$ and $\varepsilon\le\tau/400$ in the case analysis and have not been optimised. The constant $128$ in Theorems~\ref{thm:G4}, \ref{thm:second} and~\ref{thm:exact} (and $32768$ in Theorems~\ref{thm:G} and~\ref{thm:G3}, which Corollary~\ref{cor:low} lowers to $128$) is used only to exclude far thresholds and to locate the balanced point. The error term $4n$ in Theorem~\ref{thm:main} comes from the block structure of Lemma~\ref{lem:reduction} and from rounding $n$ down to a multiple of $a^2$.
+The constants $65536$ and $800$ come from the requirements $\varepsilon\le1/32768$ and $\varepsilon\le\tau/400$ in the case analysis and have not been optimised. The constant $64$ in Theorems~\ref{thm:G4}, \ref{thm:second} and~\ref{thm:exact} (and $32768$ in Theorems~\ref{thm:G} and~\ref{thm:G3}, which Corollary~\ref{cor:low} lowers to $64$) is used only to exclude far thresholds and to locate the balanced point. The error term $4n$ in Theorem~\ref{thm:main} comes from the block structure of Lemma~\ref{lem:reduction} and from rounding $n$ down to a multiple of $a^2$.
 
 \subsection*{Acknowledgements}
 The arguments and the Lean formalisation were developed with substantial assistance from an AI assistant. The author is responsible for the content.

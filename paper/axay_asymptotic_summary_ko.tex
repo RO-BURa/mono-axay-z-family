@@ -56,7 +56,7 @@ $M_a(n)$을 $\{1,\dots,n\}$의 모든 2-색칠에 대한, $ax+ay=z$의 단색 �
 \end{pthm}
 
 \begin{pthm}[다음 두 항]{정리 1.3}
-모든 정수 $a\ge128$과 모든 $n$에 대해 $M_a(n)\ge\bigl(1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\bigr)\frac{n^2}{8a^6}-4n$이다.
+모든 정수 $a\ge64$와 모든 $n$에 대해 $M_a(n)\ge\bigl(1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\bigr)\frac{n^2}{8a^6}-4n$이다.
 \end{pthm}
 
 \begin{pthm}{추측 1.4}
@@ -65,16 +65,16 @@ $M_a(n)$을 $\{1,\dots,n\}$의 모든 2-색칠에 대한, $ax+ay=z$의 단색 �
 $a=1$이면 $D=11$로, 슈어 삼중쌍(Robertson–Zeilberger, Schoen)의 알려진 값과 같다. $a=2,3,4$는 동반 연구에서 증명했다($a=3,4$는 컴퓨터 보조, $a=2$는 Lean으로도 검증). $a^3D(a)=8a^6(1+O(1/a))$이므로 정리 1.1은 이 추측이 선두항까지 맞음을 보인다. $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$이므로 정리 1.3은 셋째 항까지 맞음을 보인다(맞는 상한 $n^2/(a^3D(a))+O(n)$은 동반 연구의 기호 계산). 이전에 알려진 것은 상한 $n^2/(2a^4)$(De Loera 외, tight하지 않음)과 상수 없는 $\Omega(n^2)$(Costello–Elvin)이었다.
 
 \begin{pthm}[정확한 값]{정리 1.5}
-모든 정수 $a\ge128$과 모든 $n$에 대해 $M_a(n)\ge n^2/(a^3D(a))-4n$이다. 또 모든 실수 $a\ge128$에서 연속 문제의 최솟값은 정확히 $\Jmin(a)=a/D(a)$이다.
+모든 정수 $a\ge64$와 모든 $n$에 대해 $M_a(n)\ge n^2/(a^3D(a))-4n$이다. 또 모든 실수 $a\ge64$에서 연속 문제의 최솟값은 정확히 $\Jmin(a)=a/D(a)$이다.
 \end{pthm}
-그래서 위의 상한과 합치면 \textbf{추측 1.4가 모든 정수 $a\ge128$에서 성립한다.} 처음 증명은 $a\ge32768$이 필요했고, 문턱 위치를 잡는 단계를 다시 해 $128$로 내렸다(원본 12절 끝).
+그래서 위의 상한과 합치면 \textbf{추측 1.4가 모든 정수 $a\ge64$에서 성립한다.} 처음 증명은 $a\ge32768$이 필요했고, 문턱 위치를 잡는 단계를 다시 해 $128$로, 다시 $64$로 내렸다(원본 12절 끝).
 
-\textbf{둘째·셋째 항(원본 9--11절).} 아래 연속 모델에서 $a\ge128$이면
+\textbf{둘째·셋째 항(원본 9--11절).} 아래 연속 모델에서 $a\ge64$이면
 \[
 1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\;\le\;8a^2\Jmin(a)\;\le\;\frac{4a^2}{4a^2+2a-1},
 \qquad\lim_{a\to\infty}a^2\Bigl(8a^2\Jmin(a)-1+\frac1{2a}\Bigr)=\frac12
 \]
-이다(정리 11.1, 명제 11.2, 따름정리 11.3). 9절은 먼저 $a$의 배수가 아닌 수를 문턱 하나로 칠한 색칠(\emph{문턱 색칠})에서 둘째 항의 하한 $1-\frac1{2a}-\frac{1.001}{a^2}$($a\ge8192$)을 보이고, 10절은 그것을 모든 색칠로 넓히며($1-\frac1{2a}-\frac1{a^3}$, 정리 10.1), 11절은 셋째 항을 더한다. 정리 1.3은 $a\ge32768$에서는 정리 11.1의 이산판이고, $a\ge128$에서는 정리 1.5에서 따라 나온다(따름정리 12.16).
+이다(정리 11.1, 명제 11.2, 따름정리 11.3). 9절은 먼저 $a$의 배수가 아닌 수를 문턱 하나로 칠한 색칠(\emph{문턱 색칠})에서 둘째 항의 하한 $1-\frac1{2a}-\frac{1.001}{a^2}$($a\ge8192$)을 보이고, 10절은 그것을 모든 색칠로 넓히며($1-\frac1{2a}-\frac1{a^3}$, 정리 10.1), 11절은 셋째 항을 더한다. 정리 1.3은 $a\ge32768$에서는 정리 11.1의 이산판이고, $a\ge64$에서는 정리 1.5에서 따라 나온다(따름정리 12.16).
 
 \textbf{형식 검증.} 정리 1.1, 1.3, 1.5와 9--12절의 결과는 모두 Lean~4와 Mathlib으로 검증했다(명제 11.2, 12.2는 필요한 상한만). sorry가 없고 표준 공리만 쓴다.
 
@@ -122,7 +122,7 @@ $a\ge8192$이고 $q$가 문턱 함수($\one_{[0,B)}$ 또는 $\one_{[B,a]}$)이�
 증명은 서로소인 다섯 창(아주 작은 합, 그다음 작은 합, 중간 합 $[B,2B]$, 그리고 $B<\frac12$일 때 결합된 합 $[2B,1]$과 자유로운 합 $[2aB,a]$)에서 비용을 따로 센다. 그다음 배수의 점별 최솟값을 오차 $O(a^{-4})$로 적분한다. 문턱 위치의 손실은 반-빨강 결손 $2\delta^2(1-\frac1a)^2(1-\frac1{2a})^2$이 갚는다.
 
 \begin{pthm}[모든 색칠]{정리 10.1}
-모든 실수 $a\ge32768$과 모든 색칠에서 $8a^2J\ge1-\frac1{2a}-\frac1{a^3}$이다(따름정리 12.16으로 $a\ge128$에서도).
+모든 실수 $a\ge32768$과 모든 색칠에서 $8a^2J\ge1-\frac1{2a}-\frac1{a^3}$이다(따름정리 12.16으로 $a\ge64$에서도).
 \end{pthm}
 임의의 $q$를 문턱 함수로 바꾸는 방법은 통하지 않는다. 보조정리 4.1(S)는 거리 $O(1/a)$만 주고, 문턱 근처의 흐린 경계가 문제로 남는다. 대신 문턱을 \emph{균형점}에서 잰다. $Q(2\gamma)=\gamma$, 곧 $[0,2\gamma]$의 빨강 질량이 정확히 $\gamma$인 점이다. 그러면 안정성 증명의 반쪽 정사각형 하한이 $Y=a/2$에서 항등식이 된다(보조정리 10.4).
 \[
@@ -138,7 +138,7 @@ Q(Y)^2-\int_0^Y(P)_+-\int_0^Y(K-P)_+=\mathrm{Lin}_\gamma+2\gamma G+G^2-\int_0^{2
 추측값 $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\cdots$과의 차이는 여기서는 $a^{-2}$ 차수로 남는다.
 
 \begin{pthm}[셋째 항]{정리 11.1}
-모든 실수 $a\ge32768$과 모든 색칠에서 $8a^2J\ge1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}$이다(따름정리 12.16으로 $a\ge128$에서도).
+모든 실수 $a\ge32768$과 모든 색칠에서 $8a^2J\ge1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}$이다(따름정리 12.16으로 $a\ge64$에서도).
 \end{pthm}
 균형점에서는 $\gamma$ 위의 빨강 질량이 $\gamma$ 아래의 파랑 질량 $\beta$와 같다($Q(2\gamma)=\gamma$). 둘째 항을 만드는 맞바꿈에서는 $\gamma$ 아래의 배수 일부가 파랑이어야 하므로 $\beta\ge N(\gamma)/a\approx\frac1{4a^2}$이고($N$은 파랑 배수의 누적량), 같은 양의 빨강이 $\gamma$ 위로 밀려난다. 그 선형 비용이 셋째 항이다.
 \begin{enumerate}
@@ -151,15 +151,15 @@ Q(Y)^2-\int_0^Y(P)_+-\int_0^Y(K-P)_+=\mathrm{Lin}_\gamma+2\gamma G+G^2-\int_0^{2
 \end{pthm}
 $g^*$와 달리 $a$ 근처의 빨강 배수가 없어도 셋째 항까지 맞는다. 넷째 항부터는 그 빨강 배수가 필요하고, 다음 절이 정확한 값을 준다. 항등식과 각 부등식은 정확한 유리수 계산으로도 대조했다.
 
-\section{$a\ge128$에서의 정확한 값 (원본 12절)}
+\section{$a\ge64$에서의 정확한 값 (원본 12절)}
 
 \begin{pthm}[정확한 값]{정리 12.1}
-모든 실수 $a\ge128$과 모든 색칠에서 $J\ge a/D(a)$이다.
+모든 실수 $a\ge64$와 모든 색칠에서 $J\ge a/D(a)$이다.
 \end{pthm}
 \begin{pthm}[$g^*$]{명제 12.2}
 $a\ge2$, $D=D(a)$, $A^*=4a^3/D$, $B^*=(4a^3+2a^2)/D$, $T_0=a(1-\frac1D)$로 두자. 배수를 $[0,A^*)\cup[T_0,a]$에서, 배수가 아닌 수를 $[0,B^*)$에서 빨강으로 칠하고 큰 합을 빨강으로 두면 $J=a/D$이다.
 \end{pthm}
-따라서 $a\ge128$이면 $\Jmin(a)=a/D(a)$이고, 이산으로는 $M_a(n)\ge n^2/(a^3D(a))-4n$이다(따름정리 12.3, 곧 정리 1.5).
+따라서 $a\ge64$이면 $\Jmin(a)=a/D(a)$이고, 이산으로는 $M_a(n)\ge n^2/(a^3D(a))-4n$이다(따름정리 12.3, 곧 정리 1.5).
 
 11절의 하한은 $1-\frac1{2a}+\frac1{2a^2}-\frac{13}{8a^3}$에서 멈추었다. $g^*$에서 정답과의 차이 $\frac98a^{-3}$는 세 곳에서 오고, 다음과 같이 회수한다.
 \begin{enumerate}
@@ -173,23 +173,19 @@ $a\ge2$, $D=D(a)$, $A^*=4a^3/D$, $B^*=(4a^3+2a^2)/D$, $T_0=a(1-\frac1D)$로 두�
 \]
 이다(보조정리 12.9). 등호는 $\gamma=(4a^3+2a^2-2a)/D$, 곧 $g^*$의 균형점에서만 성립한다. 경우 B($\beta>\frac\gamma{5a}$)는 둘째 항의 맞바꿈에 $\beta^2$를 그대로 더해서(명제 12.10), 경우 C($\delta>\frac\gamma{4a}$)는 명제 11.6으로 $8a^2J\ge1>8a^3/D$를 얻는다.
 
-$g^*$에서는 꼬리 $[T_0,a]$ 덕분에 $z$가 꼬리에 들어가는 합 $\omega\in[1-\frac1D,1]$이 파랑($\BB$)에서 빨강($\RR$)으로 바뀌고, 그 대가는 꼬리의 바깥 빨강 쌍 $a/D^2$이다. 모든 단계를 Lean으로 검증했고, 정확한 유리수 계산(시험 색칠 1440개, $a=16,32,64$)으로도 대조했다. 이 $a$들은 $128$보다 작지만 모든 시험 색칠이 $J\ge a/D$를 만족했다.
+$g^*$에서는 꼬리 $[T_0,a]$ 덕분에 $z$가 꼬리에 들어가는 합 $\omega\in[1-\frac1D,1]$이 파랑($\BB$)에서 빨강($\RR$)으로 바뀌고, 그 대가는 꼬리의 바깥 빨강 쌍 $a/D^2$이다. 모든 단계를 Lean으로 검증했고, 정확한 유리수 계산(시험 색칠 1440개, $a=16,32,64$)으로도 대조했다. $a=16,32$는 $64$보다 작지만 모든 시험 색칠이 $J\ge a/D$를 만족했다.
 
-\textbf{$32768$에서 $128$로.} 처음 증명에서 $a$의 크기는 문턱과 균형점의 위치를 잡는 단계(정리 10.1 증명의 1--4단계)에만 쓰였고, 정밀한 부분(명제 10.5--12.10)은 $a\ge12$면 된다. 그 단계를 $a\ge128$에서 다시 한다(명제 12.15).
-\begin{enumerate}
-\item (보조정리 12.11) 보조정리 5.3(R)의 창 $[\alpha/a,\beta/a]$, $[2\alpha,2\beta]$의 크기를 $a$와 무관하게 잡는다($J\ge\min(\theta\alpha(\beta-\alpha-s),s^2)/a^2$).
-\item (보조정리 12.12, 12.13) 보조정리 5.2(H)의 가정 $4e\le\vartheta$를 $2e\le b$로 약하게 하고, 보조정리 10.6(먼 빨강)의 창을 줄여 $a\ge108$에서 쓴다.
-\item (보조정리 12.14) 반쪽 빨강 결손이 $\delta>\gamma/12$이면 손실을 갚지 않고 둔다. 손실 계수는 보조정리 S의 오차 $2/a$ 이하라서 $J\ge\frac3{8000}$이다.
-\end{enumerate}
-경우는 $b\ge12$(창 $(5,6)$), $b<7/a$(색 교환 뒤 창 $(24,32)$), $7/a\le b\le\frac12-\frac{10}a$($e=3/a$), 나머지(균형점, $\kappa=(b+2)/(a-2)$)로 나눈다. $128$을 정하는 것은 창 $[48,64]\subseteq[0,a/2]$와 $\kappa\le\frac19$($a\ge128$), 그리고 $\gamma\ge\frac25$($a\ge125$)이다. 나머지는 $a\ge108$이면 된다. 따름정리 12.16: 정리 10.1, 11.1, 1.3도 $a\ge128$에서 성립한다.
+\textbf{$32768$에서 $128$로, 다시 $64$로.} 처음 증명에서 $a$의 크기는 문턱과 균형점의 위치를 잡는 단계(정리 10.1 증명의 1--4단계)에만 쓰였고, 정밀한 부분(명제 10.5--12.10)은 $a\ge12$면 된다. 그 단계를 $a\ge128$에서(명제 12.15), 다시 $a\ge64$에서(명제 12.21) 한다.
+재료는 넷이다. 보조정리 5.3(R)의 창 크기를 $a$와 무관하게 잡는다(보조정리 12.11). 보조정리 5.2(H)의 가정을 약하게 하고, 두 오차(문턱 아래의 파랑과 위의 빨강)를 따로 둔다. 보조정리 S는 둘의 합만 $2/a$로 묶기 때문이다(보조정리 12.12, 12.17). 균형점에서는 $\gamma$ 아래의 파랑 $\beta(\gamma)$가 $[\gamma,2\gamma]$의 빨강과 같아서 $\beta(\gamma)\le(\gamma+2)/a$이고, 먼 빨강은 $9$ 이하다(보조정리 12.18, 12.19). 반쪽 빨강 결손이 $\delta>\gamma/12$이면 명제 11.6을 $\gamma\ge\frac13$에서 흡수 항을 남긴 채 쓰고, 손실 계수가 $2/a$ 이하라서 $8a^2J\ge1$이다(보조정리 12.14, 12.20).
+$a\ge64$의 경우는 $b\ge\frac{13}2$(창 $(5,6)$), $b<\frac9{2a}$(색 교환 뒤 창 $(15,16)$), $\frac9{2a}\le b\le\frac12-\frac6a$(보조정리 12.17), 나머지(균형점 $\gamma\ge\frac9{25}$)로 나눈다. $64$를 정하는 것은 창 $[30,32]\subseteq[0,a/2]$이고, 그다음은 $\kappa\le\frac17$($a\ge62$)과 $\gamma\ge\frac9{25}$($a\ge60$)이다. 따름정리 12.16: 정리 10.1, 11.1, 1.3도 $a\ge64$에서 성립한다.
 
-\textbf{남은 것.} $5\le a\le127$의 하한이다. $125$ 근처 아래로는 명제 10.5--12.10의 가정 $\gamma\ge\frac25$가 걸림돌이다.
+\textbf{남은 것.} $5\le a\le63$의 하한이다. $60$ 근처 아래로는 보조정리 S의 오차 $2/a$가 $\gamma\approx\frac12$에 비해 커서, 결함을 $\gamma$의 일정 비율 아래로 묶을 수 없다.
 
 
 
 \section{Lean 형식화}
 
-저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 45개 파일, 약 13100줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
+저장소 \texttt{mono-axay-z-asymptotic-lean4}에 있다(Lean v4.37.0-rc2와 Mathlib, 48개 파일, 약 14300줄, sorry 없음). 정리가 문제를 바르게 말하는지는 두 정의 \texttt{monoTriples}(단색 순서 해의 개수)와 \texttt{Mmin}(그 최솟값)만 읽으면 확인할 수 있다.
 
 \begin{center}\small
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.56\textwidth}}
@@ -205,17 +201,18 @@ $g^*$에서는 꼬리 $[T_0,a]$ 덕분에 $z$가 꼬리에 들어가는 합 $\om
 명제 9.2 & \texttt{threshold\_second\_order}(파랑 먼저: \texttt{\_blue}) \\
 문턱 부류의 경계와 극한 $\frac12$ & \texttt{JminThr\_bounds}, \texttt{JminThr\_second\_order} \\
 정리 10.1 & \texttt{J\_second\_order}, \texttt{Jmin\_second\_bounds}, \texttt{Jmin\_second\_order} \\
-정리 1.3, 11.1, 따름정리 11.3 & \texttt{Mmin\_lower\_third\_128}, \texttt{J\_third\_order}, \texttt{Jmin\_third\_bounds}, \texttt{Jmin\_third\_order} \\
+정리 1.3, 11.1, 따름정리 11.3 & \texttt{Mmin\_lower\_third\_64}, \texttt{J\_third\_order}, \texttt{Jmin\_third\_bounds}, \texttt{Jmin\_third\_order} \\
 명제 11.2, 보조정리 11.4, 11.5 & \texttt{J\_two\_opt}, \texttt{red\_above}, \texttt{phi3\_excess} \\
 보조정리 10.2--10.6 & \texttt{J\_ge\_split}, \texttt{E\_ge\_half\_ext}, \texttt{bal\_identity}, \texttt{bal\_core}, \texttt{prop\_G\_lt}, \texttt{far\_red\_small} \\
-정리 1.5, 12.1, 따름정리 12.3 & \texttt{Mmin\_lower\_exact\_128}, \texttt{J\_exact\_128}, \texttt{Jmin\_exact\_128} \\
+정리 1.5, 12.1, 따름정리 12.3 & \texttt{Mmin\_lower\_exact\_64}, \texttt{J\_exact\_64}, \texttt{Jmin\_exact\_64} \\
 명제 12.2 & \texttt{J\_star\_opt}, \texttt{Jmin\_upper\_exact} \\
 보조정리 12.4--12.7, 명제 12.8, 12.10 & \texttt{W0\_seg}, \texttt{red\_above5}, \texttt{phi5\_excess}, \texttt{H5\_bound}, \texttt{bal\_core5}, \texttt{prop\_GB\_lt} \\
-12.11--12.16 & \texttt{lemmaR2}, \texttt{lemmaH2}, \texttt{far\_red\_small2}, \texttt{prop\_G3\_crude}, \texttt{G\_core6}, \texttt{J\_third\_order\_128} \\
+12.11--12.16 & \texttt{lemmaR2}, \texttt{lemmaH2}, \texttt{far\_red\_small2}, \texttt{prop\_G3\_crude}, \texttt{G\_core6}, \texttt{J\_third\_order\_64} \\
+12.17--12.21 & \texttt{lemmaH3}, \texttt{far\_red\_small3}, \texttt{prop\_G3\_crude2}, \texttt{G\_core7} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-{\sloppy\textbf{더 읽을거리.} 전체 증명(영어) \texttt{paper/axay\_asymptotic.pdf}; 전체 증명(한국어, 더 자세함) \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}; 둘째·셋째 항과 정확한 값(한국어) \texttt{asymptotic/SECOND\_ORDER.md}(정리 10.1은 §6, 11.1은 §7, 12.1은 §8, 문턱 $128$은 §8.8); $a=2,3,4$와 추측의 근거는 저장소 \texttt{mono-axay-z-family}의 \texttt{README.ko.md}.\par}
+{\sloppy\textbf{더 읽을거리.} 전체 증명(영어) \texttt{paper/axay\_asymptotic.pdf}; 전체 증명(한국어, 더 자세함) \texttt{asymptotic/PROOF\_ASYMPTOTIC.md}; 둘째·셋째 항과 정확한 값(한국어) \texttt{asymptotic/SECOND\_ORDER.md}(정리 10.1은 §6, 11.1은 §7, 12.1은 §8, 문턱 $128$, $64$는 §8.8--8.9); $a=2,3,4$와 추측의 근거는 저장소 \texttt{mono-axay-z-family}의 \texttt{README.ko.md}.\par}
 
 \end{document}

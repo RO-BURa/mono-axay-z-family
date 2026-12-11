@@ -29,4 +29,33 @@
 [4] a=256: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
 [4] a=1000: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
 [4] a=10000: crude_arith True, caseB_lt_arith2 True, caseC_arith2 True
-ALL OK (36 s)
+[5] audit of the a >= 64 proof: least integer a from which each inequality holds
+    a >=    4   Lemma S at scale a (E <= 2J)   [E_le_two_J]
+    a >=   15   b >= 13/2: RR >= w/16 on [5/a, 6/a]  (blue <= w/a + 2/a, w >= 5/a)   [G_core7]
+    a >=   29   b >= 13/2: RR >= 1/a^2 on [10, 12], beyond b via RR_ge_half: 2b - 12 - 2(b + 2)/a, b <= 12   [G_core7]
+    a >=   20   b < 9/(2a): RR' >= w/32 on [15/a, 16/a]  (blue' <= w/a + 13/(2a))   [G_core7]
+    a >=   64   b < 9/(2a): sums [30, 32] inside [0, a/2]   [G_core7]  <- binding
+    a >=    2   Lemma H3 on 9/(2a) <= b <= 1/2 - 6/a, all B1 in [0, 2/a]   [lemmaH3, G_core7]
+    a >=   60   main case: b >= 2/5   [G_core7]  <- binding
+    a >=   60   main case: c >= 9/25  ((b - kappa')a = b(a - 1) - 2, b > 1/2 - 6/a)   [G_core7, hc925]  <- binding
+    a >=   53   main case: beta <= c/8 from beta <= (c + 2)/a   [G_core7, hbeta]
+    a >=   45   main case: g <= c/8  (g <= 2/a)   [G_core7, hg]
+    a >=   62   main case: kappa <= 1/7  (b < 13/2)   [G_core7, hk1]  <- binding
+    a >=   56   main case: 4c + 2(Q(a/2) - c) <= a/2  (c <= 13/2 + kappa)   [G_core7, hY]
+    a >=   12   c >= 1/2: Propositions G5, GB; case-B arithmetic   [prop_G5_ge, prop_GB_ge]
+    a >=   10   Lemma F3: window [a/2 + 1, a - 4] nonempty (R_far <= 9 needs only c in [9/25, 1/2])   [far_red_small3]
+    a >=   54   outer pairs: 2(c + 1) + 9 <= 2ac - a/2 at c = 9/25   [hext_of_far3]
+    a >=   12   c < 1/2, delta <= c/12 (so c >= 6/13): Propositions G5, G'', GB   [prop_G5_lt, prop_G3_lt, prop_GB_lt]
+    a >=   31   delta > c/12: crude form keeping (c/3)B(c/2) + c g   [crude_arith2]
+    a >=    7   case B, c < 1/2   [caseB_lt_arith3]
+    a >=    7   case C   [caseC_arith3]
+    all hold for every a >= 64: True  (largest of the thresholds: 64)
+[6] Lemma H3 seed=1: 215 colourings satisfy the hypotheses; J >= min(m^2 - 2m e1, 2 eta Y_max) for all
+[6] Lemma H3 seed=2: 201 colourings satisfy the hypotheses; J >= min(m^2 - 2m e1, 2 eta Y_max) for all
+[7] a=64: crude_arith2 True, caseB_lt_arith3 True, caseC_arith3 True, Lemma H3 range True
+[7] a=65: crude_arith2 True, caseB_lt_arith3 True, caseC_arith3 True, Lemma H3 range True
+[7] a=80: crude_arith2 True, caseB_lt_arith3 True, caseC_arith3 True, Lemma H3 range True
+[7] a=128: crude_arith2 True, caseB_lt_arith3 True, caseC_arith3 True, Lemma H3 range True
+[7] a=1000: crude_arith2 True, caseB_lt_arith3 True, caseC_arith3 True, Lemma H3 range True
+[7] a=10000: crude_arith2 True, caseB_lt_arith3 True, caseC_arith3 True, Lemma H3 range True
+ALL OK (57 s)

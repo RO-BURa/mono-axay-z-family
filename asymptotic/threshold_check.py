@@ -1,5 +1,8 @@
-"""Theorem G4 for every a >= 128: the re-tuned localisation (SECOND_ORDER.md section 8.8;
-Lean files Bal17-Bal21: lemmaR2, lemmaH2, far_red_small2, prop_G3_crude, G_core6, J_exact_128).
+"""Theorem G4 for every a >= 128 and then for every a >= 64: the re-tuned localisations
+(SECOND_ORDER.md sections 8.8 and 8.9).
+
+The a >= 128 proof (section 8.8; Lean files Bal17-Bal21: lemmaR2, lemmaH2, far_red_small2,
+prop_G3_crude, G_core6, J_exact_128):
 
 Model and notation as in balanced_check.py (xi-units, r = mu/a + (1-1/a) q, Q, RR, BB, J).
 
@@ -12,6 +15,15 @@ Model and notation as in balanced_check.py (xi-units, r = mu/a + (1-1/a) q, Q, R
       on [0, b] and the red mass on [b, 1], whenever 2e <= b, 1/2 - b - e > 0 and Y_max > 0,
       J >= min(m^2 - 2me, 2e Y_max),  m = min(b, 1/2 - b - e),  Y_max = 1 - (2b + 4e) - b/a.
   [4] the three arithmetic lemmas (crude_arith, caseB_lt_arith2, caseC_arith2) on exact grids.
+
+The a >= 64 proof (SECOND_ORDER.md section 8.9; Lean Bal22-Bal24: lemmaH3, far_red_small3, G_core7,
+J_exact_64):
+
+  [5] audit: every a-dependent inequality used by G_core7 / J_exact_64, with its least integer a.
+  [6] Lemma H3 (lemmaH3) on random red-first colourings: with e1 the blue mass of r on [0, b],
+      e2 the red mass on [b, 1] and eta = min(1/a, b - e1), whenever 1/2 - b - e2 > 0 and Y_max > 0,
+      J >= min(m^2 - 2 m e1, 2 eta Y_max),  m = min(b, 1/2 - b - e2),  Y_max = 1 - (2b + 2e2 + 2eta) - b/a.
+  [7] crude_arith2, caseB_lt_arith3, caseC_arith3 on exact grids.
 """
 from fractions import Fraction as Fr
 import random
@@ -242,6 +254,154 @@ def arith():
     return ok
 
 
+# ---------------------------------------------------------------- [5] the audit of the a >= 64 proof
+
+def crude2_ok(a, n=200):
+    """crude_arith2 with the worst defect split: g + B_delta = 2/a and B_c = B_delta, for c in [9/25, 6/13)
+    (delta = 1/2 - c > c/12); J >= c^2(a+1)/(a^2(2a+3)) + (1-2/a)w^2/2 - 2(g+Bd)w + (c/3)Bc + c g
+    is smallest when all of g + Bd sits in Bd if 2w > c/3, and the bound is then
+    (1-2/a)w^2/2 - (2/a)(2w - c/3) + c^2(a+1)/(a^2(2a+3))"""
+    a = Fr(a)
+    lo, hi = Fr(9, 25), Fr(6, 13)
+    for k in range(n + 1):
+        c = lo + (hi - lo) * Fr(k, n)
+        if c >= hi:
+            continue
+        d = Fr(1, 2) - c
+        w = 2 * d - d / a
+        defect = min(Fr(0), -(2 / a) * (2 * w - c / 3))
+        v = c * c * (a + 1) / (a * a * (2 * a + 3)) + (1 - 2 / a) * w * w / 2 + defect
+        if v < 1 / (8 * a * a):
+            return False
+    return True
+
+
+def lemmaH3_arith_ok(a, n=60):
+    """min(m^2 - 2 m e1, 2 eta Y_max) >= 1/(8a^2) on 9/(2a) <= b <= 1/2 - 6/a and 0 <= B1 <= 2/a,
+    with e1 = b/a + B1, e2 = (1-b)/a + 2/a - B1, eta = 1/a"""
+    a = Fr(a)
+    b_lo, b_hi = Fr(9, 2) / a, Fr(1, 2) - 6 / a
+    if b_lo > b_hi:
+        return True
+    for i in range(n + 1):
+        b = b_lo + (b_hi - b_lo) * Fr(i, n)
+        for j in range(5):
+            B1 = Fr(2) / a * Fr(j, 4)
+            e1 = b / a + B1
+            e2 = (1 - b) / a + 2 / a - B1
+            eta = 1 / a
+            if not (eta <= b - e1 and Fr(1, 2) - b - e2 > 0):
+                return False
+            Y = 1 - (2 * b + 2 * e2 + 2 * eta) - b / a
+            if Y <= 0:
+                return False
+            m = min(b, Fr(1, 2) - b - e2)
+            if min(m * m - 2 * m * e1, 2 * eta * Y) < 1 / (8 * a * a):
+                return False
+    return True
+
+
+def kap(a, b):
+    return (b + 2) / (a - 2)
+
+
+REQS64 = [
+    ("Lemma S at scale a (E <= 2J)", "E_le_two_J", lambda a: a >= 4),
+    ("b >= 13/2: RR >= w/16 on [5/a, 6/a]  (blue <= w/a + 2/a, w >= 5/a)", "G_core7",
+     lambda a: 1 - 2 / a - Fr(4, 5) >= Fr(1, 16)),
+    ("b >= 13/2: RR >= 1/a^2 on [10, 12], beyond b via RR_ge_half: 2b - 12 - 2(b + 2)/a, b <= 12", "G_core7",
+     lambda a: 13 - 12 - 2 * Fr(14) / a >= 1 / a ** 2),
+    ("b < 9/(2a): RR' >= w/32 on [15/a, 16/a]  (blue' <= w/a + 13/(2a))", "G_core7",
+     lambda a: 1 - 2 / a - Fr(13, 15) >= Fr(1, 32)),
+    ("b < 9/(2a): sums [30, 32] inside [0, a/2]", "G_core7", lambda a: 32 <= a / 2),
+    ("Lemma H3 on 9/(2a) <= b <= 1/2 - 6/a, all B1 in [0, 2/a]", "lemmaH3, G_core7", lemmaH3_arith_ok),
+    ("main case: b >= 2/5", "G_core7", lambda a: Fr(1, 2) - 6 / a >= Fr(2, 5)),
+    ("main case: c >= 9/25  ((b - kappa')a = b(a - 1) - 2, b > 1/2 - 6/a)", "G_core7, hc925",
+     lambda a: (Fr(1, 2) - 6 / a) * (a - 1) - 2 >= Fr(9, 25) * a),
+    ("main case: beta <= c/8 from beta <= (c + 2)/a", "G_core7, hbeta",
+     lambda a: (Fr(9, 25) + 2) / a <= Fr(9, 25) / 8),
+    ("main case: g <= c/8  (g <= 2/a)", "G_core7, hg", lambda a: 2 / a <= Fr(9, 25) / 8),
+    ("main case: kappa <= 1/7  (b < 13/2)", "G_core7, hk1", lambda a: kap(a, Fr(13, 2)) <= Fr(1, 7)),
+    ("main case: 4c + 2(Q(a/2) - c) <= a/2  (c <= 13/2 + kappa)", "G_core7, hY",
+     lambda a: 4 * (Fr(13, 2) + kap(a, Fr(13, 2))) + 1 + 4 / a <= a / 2),
+    ("c >= 1/2: Propositions G5, GB; case-B arithmetic", "prop_G5_ge, prop_GB_ge", lambda a: a >= 12),
+    ("Lemma F3: window [a/2 + 1, a - 4] nonempty (R_far <= 9 needs only c in [9/25, 1/2])",
+     "far_red_small3", lambda a: a / 2 + 1 <= a - 4),
+    ("outer pairs: 2(c + 1) + 9 <= 2ac - a/2 at c = 9/25", "hext_of_far3",
+     lambda a: 2 * (Fr(9, 25) + 1) + 9 <= 2 * a * Fr(9, 25) - a / 2),
+    ("c < 1/2, delta <= c/12 (so c >= 6/13): Propositions G5, G'', GB", "prop_G5_lt, prop_G3_lt, prop_GB_lt",
+     lambda a: a >= 12),
+]
+
+REQS64_NUM = [
+    ("delta > c/12: crude form keeping (c/3)B(c/2) + c g", "crude_arith2", crude2_ok),
+    ("case B, c < 1/2", "caseB_lt_arith3", caseB_lt_ok),
+    ("case C", "caseC_arith3", caseC_ok),
+]
+
+
+def audit64():
+    print("[5] audit of the a >= 64 proof: least integer a from which each inequality holds")
+    ok = True
+    worst = 0
+    for name, where, pred in REQS64 + REQS64_NUM:
+        m = least_a(pred)
+        ok &= m is not None and m <= 64
+        worst = max(worst, m or 10 ** 9)
+        flag = "  <- binding" if m is not None and m >= 60 else ""
+        print(f"    a >= {m:>4}   {name}   [{where}]{flag}")
+    print(f"    all hold for every a >= 64: {ok}  (largest of the thresholds: {worst})")
+    return ok
+
+
+# ---------------------------------------------------------------- [6] Lemma H3
+
+def lemmaH3_test(seed, n):
+    rng = random.Random(seed)
+    tested = 0
+    fails = 0
+    for i in range(n):
+        a = Fr(rng.choice([8, 16, 32]))
+        b = Fr(rng.randrange(8, 46), 100)
+        segs = [(Fr(0), b, 1)]
+        for _ in range(rng.randrange(0, 4)):
+            x = Fr(rng.randrange(0, 128)) / 128
+            segs.append((x, x + Fr(rng.randrange(1, 9)) / 512, rng.choice([0, 1])))
+        for _ in range(rng.randrange(0, 3)):
+            x = 1 + Fr(rng.randrange(0, 64 * int(a - 1))) / 64
+            segs.append((x, x + Fr(rng.randrange(1, 64)) / 16, rng.choice([0, 1])))
+        q = from_breaks(a, segs, 0)
+        mu = rand_mu(rng, a, rng.randrange(0, 6))
+        col = Colouring(a, mu, q)
+        e1 = b - col.Q(b)
+        e2 = col.Q(Fr(1)) - col.Q(b)
+        eta = min(1 / a, b - e1)
+        if eta <= 0:
+            continue
+        Ymax = 1 - (2 * b + 2 * e2 + 2 * eta) - b / a
+        if not (Fr(1, 2) - b - e2 > 0 and Ymax > 0):
+            continue
+        tested += 1
+        m = min(b, Fr(1, 2) - b - e2)
+        low = min(m * m - 2 * m * e1, 2 * eta * Ymax)
+        J = col.J()
+        if not J >= low:
+            fails += 1
+            print("    FAIL lemmaH3", float(a), float(b), float(e1), float(e2), float(J), float(low))
+    print(f"[6] Lemma H3 seed={seed}: {tested} colourings satisfy the hypotheses; "
+          + ("J >= min(m^2 - 2m e1, 2 eta Y_max) for all" if fails == 0 else f"{fails} FAILURES"))
+    return fails == 0 and tested > 0
+
+
+def arith64():
+    ok = True
+    for a in (64, 65, 80, 128, 1000, 10 ** 4):
+        r = (crude2_ok(a), caseB_lt_ok(a), caseC_ok(a), lemmaH3_arith_ok(a))
+        ok &= all(r)
+        print(f"[7] a={a}: crude_arith2 {r[0]}, caseB_lt_arith3 {r[1]}, caseC_arith3 {r[2]}, Lemma H3 range {r[3]}")
+    return ok
+
+
 if __name__ == "__main__":
     t0 = time.time()
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 300
@@ -250,4 +410,8 @@ if __name__ == "__main__":
         ok &= lemmaR2_test(seed, n)
         ok &= lemmaH2_test(seed, n)
     ok &= arith()
+    ok &= audit64()
+    for seed in (1, 2):
+        ok &= lemmaH3_test(seed, n)
+    ok &= arith64()
     print("ALL OK" if ok else "SOMETHING FAILED", f"({time.time() - t0:.0f} s)")
