@@ -2,6 +2,8 @@
 
 # Paper draft (English) + Korean summary
 
+**Version 2 (2026-12-12): `axay_asymptotic_v2.tex` / `axay_asymptotic_v2.pdf` (33 pages) and `axay_asymptotic_summary_ko_v2.tex` / `.pdf` (5 pages).** Title: *… the exact constant for every a, with a formal proof*. New Section 13 proves the conjecture for every a ≥ 1: |M_a(n) − n²/(a³D(a))| ≤ 7(n+1) (Theorem 13.1, Lean `Asym.Mmin_asymptotic_ge1`). It contains a short proof for a = 1 (sign dynamics of the first-order conditions, 11c ≤ 1), the cases a = 2, 3, 4 (certificates checked by Lean) and an outline of the analytic proof for 5 ≤ a ≤ 63 (`../gap_a5_127/proof_a5_127_v2.md`). The abstract, the introduction, the Lean section and the concluding remarks are updated accordingly. Version 1 below is kept unchanged.
+
 `axay_asymptotic.tex` / `axay_asymptotic.pdf` — *Monochromatic solutions of ax + ay = z: the exact constant for large a, with a formal proof* (draft, 2026-12-11, 31 pages, English).
 
 **Korean summary (4 pages):** `axay_asymptotic_summary_ko.pdf` (source `axay_asymptotic_summary_ko.tex`). It covers the results, the outline of the proof and the Lean correspondence, and uses the theorem numbers of the English paper. Korean versions of the full proofs are `../asymptotic/PROOF_ASYMPTOTIC.md` and `../asymptotic/SECOND_ORDER.md`.

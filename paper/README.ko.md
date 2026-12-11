@@ -2,6 +2,8 @@
 
 # 논문 초고 (영어) + 한국어 요약
 
+**판 2 (2026-12-12): `axay_asymptotic_v2.tex` / `axay_asymptotic_v2.pdf`(33쪽), `axay_asymptotic_summary_ko_v2.tex` / `.pdf`(5쪽).** 제목은 *… the exact constant for every a, with a formal proof*입니다. 새 13절이 추측을 모든 a ≥ 1에서 증명합니다: |M_a(n) − n²/(a³D(a))| ≤ 7(n+1) (정리 13.1, Lean `Asym.Mmin_asymptotic_ge1`). a = 1의 짧은 증명(1차 조건의 부호 동역학, 11c ≤ 1), a = 2, 3, 4(Lean이 확인한 인증서), 5 ≤ a ≤ 63의 해석적 증명 개요(`../gap_a5_127/proof_a5_127_v2.md`)가 들어 있습니다. 초록, 서론, Lean 절, 맺음말도 그에 맞게 고쳤습니다. 아래의 판 1은 그대로 둡니다.
+
 `axay_asymptotic.tex` / `axay_asymptotic.pdf` — *Monochromatic solutions of ax + ay = z: the exact constant for large a, with a formal proof* (초고, 2026-12-11, 31쪽, 영어).
 
 **한국어 요약(4쪽):** `axay_asymptotic_summary_ko.pdf` (원본 `axay_asymptotic_summary_ko.tex`). 결과, 증명의 흐름, Lean 대응을 담았고, 정리 번호는 영어 원본과 같습니다. 증명 전문의 한국어판은 `../asymptotic/PROOF_ASYMPTOTIC.md`와 `../asymptotic/SECOND_ORDER.md`입니다.

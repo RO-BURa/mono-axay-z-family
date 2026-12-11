@@ -1,0 +1,8 @@
+a=5: case2 from y=1.08739 eps^2; case3 ok=True worst real margin=0.3862875781171688; rho-case ok=True ratio=2.017 v1=0.1974eps^2
+a=6: case2 from y=1.06834 eps^2; case3 ok=True worst real margin=0.5156898646268432; rho-case ok=True ratio=4.366 v1=0.1655eps^2
+a=7: case2 from y=1.05569 eps^2; case3 ok=True worst real margin=0.6005780901810187; rho-case ok=True ratio=7.608 v1=0.1426eps^2
+a=10: case2 from y=1.03513 eps^2; case3 ok=True worst real margin=0.7389223485749769; rho-case ok=True ratio=22.677 v1=0.1007eps^2
+a=20: case2 from y=1.01514 eps^2; case3 ok=True worst real margin=0.8791229348111049; rho-case ok=True ratio=130.723 v1=0.0509eps^2
+a=63: case2 from y=1.00425 eps^2; case3 ok=True worst real margin=0.9634731420750797; rho-case ok=True ratio=1608.289 v1=0.0163eps^2
+a=127: case2 from y=1.00205 eps^2; case3 ok=True worst real margin=0.9820700757314547; rho-case ok=True ratio=6851.032 v1=0.0081eps^2
+fail: []

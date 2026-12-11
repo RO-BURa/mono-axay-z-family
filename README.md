@@ -1,9 +1,29 @@
 **English** | [한국어](README.ko.md)
 
-# Monochromatic solutions of ax + ay = z — a = 2, 3, 4 and every a ≥ 64 proved, general a conjectured
+# Monochromatic solutions of ax + ay = z — the formula n²/(a³D(a)) proved for every a ≥ 1
 
 Let M_a(n) be the minimum, over all 2-colourings of {1,…,n}, of the number of monochromatic
 ordered solutions (x, y, z) ∈ [n]³ of ax + ay = z.
+
+**Theorem (every a ≥ 1; Lean-verified, updated 2026-12-12).** For every integer a ≥ 1 and every n,
+
+    |M_a(n) − n²/(a³·D(a))| ≤ 7(n + 1),      D(a) = 8a³ + 4a² − 2a + 1.
+
+So the conjecture below is now a theorem for every a ≥ 1. The combined statement is
+`Asym.Mmin_asymptotic_ge1` in `mono-axay-z-asymptotic-lean4` (file `Asym/Gap/AllGe1.lean`; no `sorry`, standard axioms only).
+It is assembled from:
+
+| a | lower bound | where |
+|---|---|---|
+| 1 | short new proof by sign dynamics (Schur triples, value n²/11 ordered) | paper v2 §13, Lean `Asym/Gap/One*.lean` |
+| 2 | local lemma + far-region certificate | separate repository `mono-2x2y-z-lean4`, imported as `Far221/` |
+| 3, 4 | local lemma + far-region certificate checked by the Lean kernel | `a34/`, Lean `Axay34/` |
+| 5 … 63 | analytic: penalty identity, last-zero case split, first-order conditions | `gap_a5_127/proof_a5_127_v2.md`, Lean `Asym/Gap/` |
+| ≥ 64 | analytic (balanced point) | `asymptotic/SECOND_ORDER.md` §8, Lean `Asym/Bal*.lean` |
+
+The upper bound n²/(a³D) + 7n is `Asym.Mmin_upper_exact` for a ≥ 2 and an explicit colouring (red [1, 4t] ∪ (10t, 11t]) for a = 1.
+The paper is `paper/axay_asymptotic_v2.pdf` (new Section 13); the earlier sections below describe how the
+individual cases were found and are kept as they were.
 
 **Theorem (a = 3, 4; computer-assisted).**
 
@@ -67,13 +87,11 @@ Counting unordered solutions {x ≤ y} instead gives n²/(2a³D(a)) + O(n).
 
 | a | D(a) | value (ordered) | status |
 |---|---|---|---|
-| 1 | 11 | n²/11 | Known theorem: Schur triples x + y = z, unordered n²/22 (Robertson–Zeilberger, Schoen) |
+| 1 | 11 | n²/11 | Known theorem: Schur triples x + y = z, unordered n²/22 (Robertson–Zeilberger, Schoen). New short proof, **verified in Lean** |
 | 2 | 77 | n²/616 | Proved, fully verified in Lean (separate repository `mono-2x2y-z-lean4`) |
-| 3 | 247 | n²/6669 | **Proved** (computer-assisted, exact rational verification) |
-| 4 | 569 | n²/36416 | **Proved** (computer-assisted, exact rational verification) |
-| 5 | 1091 | n²/136375 | Lower bound n²/139281 proved (2.1% gap). Upper bound proved. g* proved to be a local minimum |
-| 6…8 | 1861, 2927, 4337 | | Upper bound proved. g* proved to be a local minimum |
-| 9 … 63 | | | Upper bound proved. g* proved to be a local minimum (radius 1/(3D)). Lower bound open |
+| 3 | 247 | n²/6669 | **Proved** (computer-assisted, exact rational verification), **verified in Lean** |
+| 4 | 569 | n²/36416 | **Proved** (computer-assisted, exact rational verification), **verified in Lean** |
+| 5 … 63 | 1091, 1861, … | n²/(a³D) | **Proved** (analytic proof, `gap_a5_127/`), **verified in Lean**. Earlier: lower bound n²/139281 for a = 5 by SDP, local minimality of g* |
 | **all a ≥ 64** | | n²/(a³D) | **Proved** (analytic proof, `asymptotic/SECOND_ORDER.md` §8). Lower bound, upper bound and J_min = a/D **verified in Lean** |
 | all a ≥ 2 | | | Upper bound proved (symbolic computation; the discrete bound n²/(a³D) + 7n verified in Lean). KKT conditions and local optimality (radius 1/(3D)) of g* proved symbolically (`analytic/`) |
 | a → ∞ | ≈ 8a³ | (1+o(1))·n²/(8a⁶) | **Leading term proved** (analytic proof, `asymptotic/`), error within 800/a for a ≥ 65536, **fully verified in Lean** (`mono-axay-z-asymptotic-lean4`). Second and third terms proved for all colourings (`asymptotic/SECOND_ORDER.md` §6–7), then the **exact value** J_min = a/D for a ≥ 64 (§8), all verified in Lean |
@@ -226,10 +244,10 @@ SDP_OBJ_SCALE=100000 python3 sdp_clarabel.py 5 5 1 "nu:40:5:20/1091,22/1091,218/
 The far-region runs leave `certD_3_3_1_r5-494.json` and `certD_4_4_1_r75-18208.json`, which correspond to the two certificates in `certificates/`. Because of numerical error in the SDP solver, the values of regenerated certificates may differ slightly.
 
 ## Caveats
-- The theorems for a = 3, 4 are computer-assisted proofs. The local lemma and the far-region certificates are checked in exact rational arithmetic, and the discrete → continuum reduction is the standard O(n) argument. Lean verification exists only for a = 2.
+- The theorems for a = 3, 4 are computer-assisted proofs. The local lemma and the far-region certificates are checked in exact rational arithmetic, and the discrete → continuum reduction is the standard O(n) argument. All of a = 1 … 4 are now also verified in Lean (see the theorem at the top).
 - The upper bound (all a ≥ 2) was first a symbolic computation of the continuum value; its discrete form M_a(n) ≤ n²/(a³D) + 7n is now verified in Lean (`Asym.Mmin_upper_exact`).
 - The a → ∞ theorem (`asymptotic/`) is an analytic proof with explicit a₀ and rate (800/a), verified in Lean down to the discrete statement (`mono-axay-z-asymptotic-lean4`). The second- and third-order bounds (1 − 1/(2a) − 1/a³ and 1 − 1/(2a) + 1/(2a²) − 2/a³) and the exact value J_min(a) = a/D(a) with n²/(a³D) − 4n ≤ M_a(n) ≤ n²/(a³D) + 7n are verified in the same way, all for a ≥ 64. The constants 65536, 800 and 64 are not optimal; where 64 comes from and what would lower it is in `asymptotic/SECOND_ORDER.md` §8.9–8.10.
-- The exact values for 5 ≤ a ≤ 63 are still conjectural. For a = 5 the lower bound is within 2.1% of the conjectured value; the same method looks likely to work with more memory, but this has not been checked.
+- The exact values for 5 ≤ a ≤ 63 are now proved (analytic proof in `gap_a5_127/`, verified in Lean). The SDP lower bound for a = 5 described above is no longer needed.
 - Independent review is recommended.
 
 **AI assistance.** The proofs, computations, Lean formalisations and documents in this repository were developed with substantial help from an AI assistant.

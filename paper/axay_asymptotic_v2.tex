@@ -1,0 +1,1403 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{alltt}
+\usepackage{xurl}
+\usepackage{needspace}
+\usepackage{longtable}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=1.5em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\BB}{\mathrm{BB}}
+\newcommand{\cost}{\mathrm{cost}}
+\newcommand{\Red}{\mathrm{Red}}
+\newcommand{\Blue}{\mathrm{Blue}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\mono}{\mathrm{mono}}
+\newcommand{\Jmin}{J_{\min}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\negp}[1]{(#1)_{-}}
+
+\title[Monochromatic solutions of $ax+ay=z$]{Monochromatic solutions of $ax+ay=z$:\\ the exact constant for every $a$, with a formal proof}
+
+% TODO: author name and affiliation
+\author{RO-BURa}
+
+\date{Draft, version 2, 12 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $M_a(n)$ be the minimum, over all $2$-colourings of $\{1,\dots,n\}$, of the number of monochromatic ordered solutions $(x,y,z)$ of $ax+ay=z$. We prove that for every integer $a\ge 65536$ and every $n\ge 1$,
+\[
+\Bigl(1-\frac{800}{a}\Bigr)\frac{n^2}{8a^6}-4n\;\le\;M_a(n)\;\le\;\frac{n^2}{8a^6}.
+\]
+In particular $8a^6M_a(n)/n^2\to 1$ when $n\to\infty$ and then $a\to\infty$, so the minimum is asymptotically attained by a simple colouring in which an initial segment of length $n/(2a^2)$ and the numbers above $n/a$ are red. The upper bound improves the previously known bound $n^2/(2a^4)+O(n)$ by a factor of order $a^2$, and the lower bound shows that this colouring is optimal up to a factor $1-O(1/a)$. The proof is elementary: a discrete-to-continuum reduction that relies on a cancellation of cubic terms, a quantitative stability lemma for a convolution functional with explicit constants, and a short case analysis. We then determine the constant exactly for large $a$: for every integer $a\ge64$ we have $M_a(n)\ge n^2/(a^3D(a))-4n$ with $D(a)=8a^3+4a^2-2a+1$, and the minimum of the continuum problem equals $a/D(a)$ for every real $a\ge64$. Together with the matching upper bound $M_a(n)\le n^2/(a^3D(a))+7n$, which we prove for every $a\ge2$ with an explicit colouring, this proves the conjectured formula $M_a(n)=n^2/(a^3D(a))+O(n)$ for all $a\ge64$. The key is to measure the threshold of a near-optimal colouring at a balanced point, where every defect is charged exactly its linear cost. On the way we obtain the second and third terms of the expansion in $1/a$; the third is the cost of the red mass that the blue multiples below the balanced point force above it. Three further refinements, among them an exact count of the outer red pairs created by red multiples near $n$, make the bound tight at the extremal colouring. Finally we prove the lower bound for $1\le a\le63$, analytically for $a=1$ and $5\le a\le63$ and with exact certificates for $a=2,3,4$, so that $|M_a(n)-n^2/(a^3D(a))|\le7(n+1)$ for every integer $a\ge1$; for $a=1$ this recovers the Schur-triple value $n^2/11$ with a short new proof. The entire argument, including the final discrete statements and the combined theorem for all $a\ge1$, has been formalised in the Lean~4 proof assistant with the Mathlib library.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a linear equation $\mathcal E$ and a $2$-colouring of $[n]=\{1,\dots,n\}$, a solution of $\mathcal E$ is \emph{monochromatic} if all its entries have the same colour. Counting the minimum number of monochromatic solutions over all colourings is a quantitative refinement of Rado's theorem; see Frankl, Graham and R\"odl~\cite{FGR} for the general lower bound $\Omega(n^{k-1})$ for regular equations in $k$ variables. Exact asymptotics are known in only a few cases. For Schur triples $x+y=z$ the minimum is $n^2/22+O(n)$ unordered solutions (Robertson and Zeilberger~\cite{RZ}, Schoen~\cite{Schoen}, Datskovsky~\cite{Dat}); for three-term arithmetic progressions only bounds are known (Parrilo, Robertson and Saracino~\cite{PRS}).
+
+We consider the family
+\[
+\mathcal E_a:\quad ax+ay=z\qquad(a\in\N),
+\]
+and write $M_a(n)$ for the minimum, over all $2$-colourings $\chi$ of $[n]$, of the number $\mono(\chi)$ of monochromatic \emph{ordered} solutions $(x,y,z)\in[n]^3$. For $a\ge2$ the equation is not partition regular, yet Costello and Elvin~\cite{CE} proved that every $2$-colouring of $[n]$ has $\Omega(n^2)$ monochromatic solutions of $ax+ay=cz$. De Loera, Ventura, Wang and Wesley~\cite{DVWW} developed integer and semidefinite programming tools for these problems; for $\mathcal E_a$ they showed $M_a(n)\le\lfloor n^2/(2a^4)+n/(2a^2)\rfloor$, by colouring the multiples of $a$ red and all other numbers blue, and remarked that this bound is not tight. Dong, Mani, Pham and Tidor~\cite{DMPT} study general linear equations over the integers.
+
+\subsection{Main result}
+
+\begin{theorem}\label{thm:main}
+For every integer $a\ge 65536$ and every integer $n\ge0$,
+\[
+\Bigl(1-\frac{800}{a}\Bigr)\frac{n^2}{8a^6}-4n\;\le\;M_a(n)\;\le\;\frac{n^2}{8a^6}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:limit}
+For $a\ge65536$ and $n\ge1$,
+\[
+1-\frac{800}{a}-\frac{32a^6}{n}\;\le\;\frac{8a^6M_a(n)}{n^2}\;\le\;1 .
+\]
+Consequently $\lim_{a\to\infty}\liminf_{n\to\infty}8a^6M_a(n)/n^2=\lim_{a\to\infty}\limsup_{n\to\infty}8a^6M_a(n)/n^2=1$.
+\end{corollary}
+
+The upper bound is attained by the colouring
+\begin{equation}\label{eq:half}
+v\ \text{is red}\iff v\le\frac{n}{2a^2}\ \text{ or }\ v>\frac{n}{a}
+\end{equation}
+(Proposition~\ref{prop:discrete-upper}). Compared with~\cite{DVWW} this improves the upper bound by a factor of about $4a^2$; the lower bound shows that no colouring does better to leading order. The constants $800$, $65536$ and $4$ are artefacts of the proof and have not been optimised.
+
+The next two terms of the lower bound can be determined as well.
+
+\begin{theorem}\label{thm:second}
+For every integer $a\ge64$ and every integer $n\ge0$,
+\[
+M_a(n)\;\ge\;\Bigl(1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\Bigr)\frac{n^2}{8a^6}-4n .
+\]
+\end{theorem}
+
+For $a\ge32768$ this is the discrete form of Theorem~\ref{thm:G3}, and for $a\ge64$ it follows from Theorem~\ref{thm:exact} below (Corollary~\ref{cor:low}). Together with Proposition~\ref{prop:two} it shows $1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\le8a^2\Jmin(a)\le4a^2/(4a^2+2a-1)$ for the continuum problem, so that $a^2(8a^2\Jmin(a)-1+\frac1{2a})\to\frac12$. In fact the constant can be determined exactly (Theorem~\ref{thm:exact} below).
+
+\subsection{A conjectured formula, and its proof}
+Computations suggest an exact formula for every $a$. Put $D(a)=8a^3+4a^2-2a+1$.
+
+\begin{conjecture}\label{conj:D}
+For every integer $a\ge1$, $M_a(n)=n^2/(a^3D(a))+O(n)$.
+\end{conjecture}
+
+For $a=1$ this is the Schur-triple result ($D(1)=11$). The upper bound $M_a(n)\le n^2/(a^3D(a))+O(n)$ holds for all $a\ge2$: it is attained by an explicit colouring that refines~\eqref{eq:half}. Its value was first computed symbolically in the companion repository; here the value of its continuum form is Proposition~\ref{prop:gstar}, and Corollary~\ref{cor:exact} proves the discrete bound with error $7n$. In companion computations (see the repositories listed in Section~\ref{sec:lean}) the conjecture was also checked for $a=2$, with a proof formalised in Lean, and for $a=3,4$, by a computer-assisted argument in exact rational arithmetic. Our main new result proves the conjecture for all large $a$, and Section~\ref{sec:all} adds the remaining values.
+
+\begin{theorem}\label{thm:exact}
+For every integer $a\ge64$ and every integer $n\ge0$,
+\[
+\frac{n^2}{a^3D(a)}-4n\;\le\;M_a(n)\;\le\;\frac{n^2}{a^3D(a)}+7n ,
+\]
+and the upper bound holds for every integer $a\ge2$. Moreover, the minimum of the continuum problem of Section~\ref{sec:continuum} is exactly $\Jmin(a)=a/D(a)$ for every real $a\ge64$.
+\end{theorem}
+
+In particular, Conjecture~\ref{conj:D} holds for every integer $a\ge64$. Section~\ref{sec:all} proves the lower bound for $1\le a\le63$ and the upper bound for $a=1$, so the conjecture holds for every integer $a\ge1$ (Theorem~\ref{thm:all}): $|M_a(n)-n^2/(a^3D(a))|\le7(n+1)$. Since $a^3D(a)=8a^6(1+O(1/a))$, Theorem~\ref{thm:main} confirms the conjecture to leading order with explicit constants, and Theorem~\ref{thm:second} confirms the next two terms. For the continuum problem, Section~\ref{sec:second} proves the second term for threshold colourings of the non-multiples, Section~\ref{sec:general} for all colourings, Section~\ref{sec:third} adds the third term, and Section~\ref{sec:exact} proves Theorem~\ref{thm:exact}.
+
+\subsection{Strategy}
+The proof has three parts.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Reduction to a continuum problem} (Section~\ref{sec:continuum}). The monochromatic count is cubic in the colouring, but the identity
+\[
+[u=v=w]=(1-u)(1-v)+w\,(u+v-1)\qquad(u,v,w\in\{0,1\})
+\]
+turns it into a sum of two quadratic expressions. These are compared, block by block, with a functional $J$ of three colour densities: one for the multiples of $a$, one for the other summands, and one for the large sums. The error is at most $3n$.
+\item \emph{Stability} (Section~\ref{sec:stability}). If $J$ is small, the colour density of the non-multiples is close in $L^1$, at every scale, to a threshold function: an initial red block followed by blue, or the reverse. We prove this with explicit constants by an elementary argument about a $1$-Lipschitz path.
+\item \emph{Case analysis} (Sections~\ref{sec:charging}--\ref{sec:proof}). Following the threshold up the scales, one either reaches the configuration of~\eqref{eq:half}, which costs at least $(1-O(1/a))/(8a^2)$, or one of three other configurations, each of which costs much more.
+\end{enumerate}
+For the second-order term (Section~\ref{sec:general}) we use stability only once, at the largest scale, and measure the threshold at a \emph{balanced point} $\gamma$, where the red mass of $[0,2\gamma]$ is exactly $\gamma$. There the half-square bound of the stability argument becomes an identity in which every defect of the colouring pays exactly twice its distance to the threshold. Comparing these charges with the trade-off behind Lemma~\ref{lem:C} gives the second-order term without losses at order $1/a$. For the third term (Section~\ref{sec:third}) we use one more fact: at a balanced point the red mass above $\gamma$ equals the blue mass below it, so the blue multiples needed for the second-order term force red mass above $\gamma$, and its linear cost is the third term. For the exact value (Section~\ref{sec:exact}) three costs are counted more carefully: the density of the red non-multiples above $\gamma$, the red multiples paid by the red sums, and the outer red pairs created by red multiples near $a$. The resulting lower bound has its minimum exactly at the balanced point of the conjectured extremal colouring.
+
+\subsection{Formal verification}
+All results of Sections~\ref{sec:continuum}--\ref{sec:proof}, from the definitions of the discrete count to Theorem~\ref{thm:main} and Corollary~\ref{cor:limit}, have been formalised in Lean~4~\cite{Lean4} using Mathlib~\cite{Mathlib}, and so have the results of Sections~\ref{sec:second}--\ref{sec:exact} (Propositions~\ref{prop:shift}, \ref{prop:threshold}, \ref{prop:two} and~\ref{prop:gstar}, Theorems~\ref{thm:G}, \ref{thm:G3}, \ref{thm:G4}, \ref{thm:second} and~\ref{thm:exact}), and so has Theorem~\ref{thm:all} of Section~\ref{sec:all}, for all $a\ge1$. The development has about $39000$ lines, contains no unproved statements, and uses only the standard axioms. Section~\ref{sec:lean} describes it.
+
+\subsection*{Notation}
+Throughout, $\pos{x}=\max(x,0)$. For a measurable $f:\R\to[0,1]$ and an interval $I$ we write $\Red_f(I)=\int_I f$ and $\Blue_f(I)=\int_I(1-f)$. All functions called colour densities are measurable with values in $[0,1]$.
+
+\section{The continuum functional and the reduction}\label{sec:continuum}
+
+\subsection{Definitions}
+Let $a\ge1$ be real. A \emph{colouring triple} is a triple $(\mu,q,\rho)$ of colour densities on $\R$. Think of a summand $x\le n/a$ placed at position $\xi=a^2x/n\in[0,a]$: then $\mu(\xi)$ is the red density of the multiples of $a$ near $\xi$, and $q(\xi)$ that of the other numbers. A sum $z=a(x+y)$ sits at $\omega=\xi+\eta\in[0,a]$. If $\omega\le1$ then $z\le n/a$ is itself a multiple of $a$ among the summands, at position $a^2z/n=a\omega$; we call it a \emph{coupled sum}. If $\omega>1$ then $z$ is never a summand, and $\rho(\omega)$ is its red density; we call it a \emph{free sum}. Accordingly, put
+\begin{align*}
+r&=\tfrac1a\mu+\bigl(1-\tfrac1a\bigr)q, & Q(t)&=\int_0^t r,\\
+\RR(\omega)&=\int_0^\omega r(\xi)\,r(\omega-\xi)\dd\xi, & \BB(\omega)&=\int_0^\omega (1-r(\xi))\,(1-r(\omega-\xi))\dd\xi,
+\end{align*}
+\[
+c(\omega)=\begin{cases}\mu(a\omega),&\omega\le1,\\ \rho(\omega),&\omega>1,\end{cases}\qquad
+\cost(\omega)=c(\omega)\RR(\omega)+(1-c(\omega))\BB(\omega),
+\]
+\[
+J(\mu,q,\rho)=\int_0^a\cost(\omega)\dd\omega,\qquad \Jmin(a)=\inf_{(\mu,q,\rho)}J(\mu,q,\rho).
+\]
+We write $\RR_f,\BB_f,Q_f$ when these quantities are formed with another density $f$ in place of $r$.
+
+\subsection{The upper bound}
+
+\begin{proposition}\label{prop:half}
+Let $a\ge1$ and $h=\one_{(-\infty,1/2]}$. Then $J(h,h,1)=1/(8a^2)$.
+\end{proposition}
+
+\begin{proof}
+Here $r=h$. If $\omega\le1$ then $\BB(\omega)=0$, because $(1-h(\xi))(1-h(\omega-\xi))\ne0$ forces $\xi>\frac12$ and $\omega-\xi>\frac12$. If $\omega>1$ then $\RR(\omega)=0$ for the same reason. Hence $\cost(\omega)=h(a\omega)\RR(\omega)$ for $\omega\le1$ and $\cost(\omega)=0$ for $\omega>1$. Finally $h(a\omega)=1$ exactly when $\omega\le1/(2a)$, and there $\RR(\omega)=\omega$. So $J=\int_0^{1/(2a)}\omega\dd\omega=1/(8a^2)$.
+\end{proof}
+
+\begin{proposition}\label{prop:discrete-upper}
+Let $a,n\ge1$ be integers. The colouring~\eqref{eq:half} has at most $n^2/(8a^6)$ monochromatic solutions; hence $M_a(n)\le n^2/(8a^6)$.
+\end{proposition}
+
+\begin{proof}
+A solution is $(x,y,a(x+y))$ with $x,y\ge1$ and $a(x+y)\le n$; in particular $ax,ay\le n$.
+\begin{itemize}[leftmargin=2em]
+\item If $x$ and $y$ are red, then $2a^2x\le n$ and $2a^2y\le n$, so $a\cdot a(x+y)\le n$. Hence $z=a(x+y)$ is red only if $2a^2z\le n$, that is, $2a^3(x+y)\le n$.
+\item If $x$ and $y$ are blue, then $2a^2(x+y)>2n$, so $az>n$ and $z$ is red. There are no blue solutions.
+\end{itemize}
+With $K=\lfloor n/(2a^3)\rfloor$, the number of pairs $x,y\ge1$ with $x+y\le K$ is $K(K-1)/2\le n^2/(8a^6)$.
+\end{proof}
+
+\subsection{The reduction}
+
+\begin{lemma}\label{lem:reduction}
+Let $a,m\ge1$ be integers and $n=a^2m$. For every $2$-colouring $\chi$ of $[n]$ there is a colouring triple $(\mu,q,\rho)$ with
+\[
+m^2\,J(\mu,q,\rho)\le\mono(\chi)+3n\qquad\text{and}\qquad\mono(\chi)\le m^2\,J(\mu,q,\rho)+4n .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $f(v)=1$ if $v$ is red and $f(v)=0$ otherwise, $g=1-f$, $F(t)=\sum_{v\le t}f(v)$ and $G(t)=t-F(t)$. Both $F$ and $G$ are nondecreasing and grow by at most $1$ per step. Put $N=n/a=am$.
+
+\emph{Step 1: two quadratic sums.} The solutions are $(x,y,a(x+y))$ with $x,y\ge1$ and $x+y\le N$. Apply the identity $[u=v=w]=(1-u)(1-v)+w(u+v-1)$ to $u=f(x)$, $v=f(y)$, $w=f(a(x+y))$, and group the second part by $s=x+y$, using $\sum_{x+y=s}(f(x)+f(y)-1)=2F(s-1)-(s-1)$:
+\begin{equation}\label{eq:decomp}
+\mono(\chi)=\sum_{x=1}^{N}g(x)\,G(N-x)\;+\;\sum_{s=1}^{N}f(as)\bigl(2F(s-1)-(s-1)\bigr).
+\end{equation}
+
+\emph{Step 2: step densities.} Use positions $\xi=x/m$. For $k\ge1$, block $k$ is the set of positions $((k-1)a/m,\,ka/m]$, corresponding to the integers $(k-1)a+1,\dots,ka$. For $\xi$ in block $k$ let $\mu(\xi)=f(ka)$, the colour of the multiple of $a$ in the block, and let $q(\xi)$ be the average of $f$ over the $a-1$ other integers of the block ($q=0$ if $a=1$). Let $\rho(\omega)=f(a\lceil m\omega\rceil)$. Then on block $k$ the density $r$ equals the block average
+\[
+r_k=\frac1a\sum_{j=1}^{a}f\bigl((k-1)a+j\bigr).
+\] Hence $Q(ka/m)=F(ka)/m$ for every $k\ge0$, and $B(ka/m)=G(ka)/m$ for $B(t)=t-Q(t)=\int_0^t(1-r)$. For $\omega\le1$ the coupled colour is $\mu(a\omega)=f(a\lceil m\omega\rceil)$, because $a\omega$ lies in block $\lceil m\omega\rceil$. So $c(\omega)=f(a\lceil m\omega\rceil)$ for every $\omega$. By the identity $\RR-\BB=2Q-\omega$ (see~(I1) below),
+\begin{equation}\label{eq:Jsplit}
+J=\int_0^a\BB(\omega)\dd\omega+\int_0^a c(\omega)\bigl(2Q(\omega)-\omega\bigr)\dd\omega .
+\end{equation}
+
+\emph{Step 3: blue pairs.} By Fubini on the triangle $0\le\xi\le\omega\le a$, $\int_0^a\BB=\int_0^a(1-r(\xi))B(a-\xi)\dd\xi$. On block $k$, $1-r$ is a constant $1-r_k\ge0$, and $B(a-\xi)\le B(a-(k-1)a/m)=G(a(m-k+1))/m$ because $B$ is nondecreasing. Hence
+\[
+m^2\int_0^a\BB\le\sum_{k=1}^{m}\sum_{j=1}^{a}g\bigl((k-1)a+j\bigr)\,G\bigl(a(m-k+1)\bigr).
+\]
+For $x=(k-1)a+j$ with $1\le j\le a$ we have $N-x=a(m-k+1)-j$, so $G(a(m-k+1))\le G(N-x)+a$. Therefore $m^2\int_0^a\BB\le\sum_{x\le N}g(x)G(N-x)+a^2m$.
+
+\emph{Step 4: the colour of the sums.} Split $[0,a]$ into the cells $((s-1)/m,s/m]$, $1\le s\le N$. On cell $s$ we have $c=f(as)\ge0$ and $2Q(\omega)-\omega\le 2Q(s/m)-(s-1)/m$. If $s$ lies in block $k$, then $mQ(s/m)\le mQ(ka/m)=F(ka)\le F(s-1)+(ka-s+1)\le F(s-1)+a$. Hence
+\[
+m^2\int_0^a c\,(2Q-\omega)\le\sum_{s=1}^{N}f(as)\bigl(2F(s-1)-(s-1)\bigr)+2aN .
+\]
+Adding Steps 3 and 4 and comparing with~\eqref{eq:decomp} and~\eqref{eq:Jsplit} gives $m^2J\le\mono(\chi)+a^2m+2a^2m=\mono(\chi)+3n$.
+
+\emph{Step 5: the other direction.} Compare each block and each cell with its other end. In Step~3, $B(a-\xi)\ge B(a-ka/m)=G(a(m-k))/m$ on block~$k$, and $G(N-x)\le G(a(m-k))+a$ for $x=(k-1)a+j$, $1\le j\le a$. Hence $\sum_{x\le N}g(x)G(N-x)\le m^2\int_0^a\BB+a^2m$. In Step~4, $2Q(\omega)-\omega\ge2Q((s-1)/m)-s/m$ on cell~$s$, and $mQ((s-1)/m)\ge F(s-1)-a$ by comparison with the last block end before $(s-1)/m$. Since $0\le f(as)\le1$, the term $f(as)(2F(s-1)-(s-1))$ is at most $m^2\int_{(s-1)/m}^{s/m}c\,(2Q-\omega)+2a+1$. Adding up, $\mono(\chi)\le m^2J+a^2m+(2a+1)am\le m^2J+4n$.
+\end{proof}
+
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+The heart of the paper is the following continuum bound, proved in Sections~\ref{sec:tools}--\ref{sec:proof}.
+
+\begin{theorem}\label{thm:continuum}
+Let $\tau\in(0,\frac1{10})$, $\varepsilon=\min(\tau/400,\,1/32768)$ and
+\[
+a\ge a_0(\tau):=\max\Bigl(16384,\ \frac{128}{\tau},\ \frac{2}{\varepsilon}\Bigr)=\max\Bigl(65536,\ \frac{800}{\tau}\Bigr).
+\]
+Then $J(\mu,q,\rho)\ge(1-\tau)/(8a^2)$ for every colouring triple. In particular, for every real $a\ge65536$, taking $\tau=800/a$,
+\[
+1-\frac{800}{a}\;\le\;8a^2\Jmin(a)\;\le\;1 .
+\]
+\end{theorem}
+
+The upper bound here is Proposition~\ref{prop:half}. For the specialisation note that $\varepsilon=2/a$ when $\tau=800/a$ and $a\ge65536$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The upper bound is Proposition~\ref{prop:discrete-upper}. For the lower bound let $\chi$ be a colouring of $[n]$, $m=\lfloor n/a^2\rfloor$ and $L_0=(1-800/a)/(8a^2)\in[0,\,1/(8a^2)]$. Solutions inside $[a^2m]$ are solutions inside $[n]$, so by Lemma~\ref{lem:reduction} and Theorem~\ref{thm:continuum}
+\[
+\mono(\chi)\ge m^2L_0-3a^2m\ge m^2L_0-3n
+\]
+(trivially if $m=0$). Since $m>n/a^2-1$ and $m\ge0$, we have $m^2\ge n^2/a^4-2n/a^2$. As $2nL_0/a^2\le n$, this gives $\mono(\chi)\ge n^2L_0/a^4-4n$.
+\end{proof}
+
+Corollary~\ref{cor:limit} follows by dividing by $n^2/(8a^6)$.
+
+\section{Basic tools}\label{sec:tools}
+
+Fix a colouring triple and write $\nu=1-\mu$.
+
+\begin{enumerate}[label=(I\arabic*),start=0,leftmargin=2.6em]
+\item\label{I0} Since $r-q=(\mu-q)/a$, we have $\Blue_r(I)\le|I|/a+\Blue_q(I)$ and $\Red_r(I)\le|I|/a+\Red_q(I)$. Also $r\ge\mu/a$, $r\ge(1-\frac1a)q$, $1-r\ge(1-\frac1a)(1-q)$ and $1-r\ge\nu/a$.
+\item\label{I1} $\RR(\omega)-\BB(\omega)=2Q(\omega)-\omega$, since the integrand difference is $r(\xi)+r(\omega-\xi)-1$. Hence $\min(\RR,\BB)=\RR$ exactly when $2Q(\omega)\le\omega$.
+\item\label{I2} $\cost=\BB+c\,(2Q-\omega)=\RR+(1-c)(\omega-2Q)$. In particular $\cost\ge\min(\RR,\BB)\ge0$.
+\item\label{I3} For $a\ge4$ and $0\le X\le a$, put $E_X(q)=\int_0^X\min(\RR_q,\BB_q)$. Then $E_X(q)\le 2J$. Indeed $\RR\ge(1-\frac1a)^2\RR_q$ and $\BB\ge(1-\frac1a)^2\BB_q$ by~\ref{I0}, and $(1-\frac1a)^2\ge\frac12$.
+\item\label{I4} Let $I$ be an interval and $P_\omega=\{\xi\in[0,\omega]:\xi\in I,\ \omega-\xi\in I\}$. Then $\RR(\omega)\ge|P_\omega|-2\Blue_r(I)$ and $\BB(\omega)\ge|P_\omega|-2\Red_r(I)$, because $r(\xi)r(\omega-\xi)\ge1-(1-r(\xi))-(1-r(\omega-\xi))$.
+\item\label{I5} If $0\le b$ and $2b\le\omega$ then $\RR(\omega)\ge2\int_0^b r(\xi)r(\omega-\xi)\dd\xi$: the pairs $(\xi,\omega-\xi)$ with $\xi<b$ and their reflections are disjoint.
+\item\label{I6} The colour swap $(\mu,q,\rho)\mapsto(1-\mu,1-q,1-\rho)$ maps $r\mapsto1-r$, exchanges $\RR$ and $\BB$, and replaces $c$ by $1-c$. Hence it preserves $J$ and $E_X$.
+\end{enumerate}
+
+\section{Stability}\label{sec:stability}
+
+A \emph{threshold function} on $[0,Y]$ is $\one_{[0,c)}$ (red first) or $\one_{[c,Y]}$ (blue first) with $c\in[0,Y]$. For a colour density $q$ we write $Q=Q_q$; the $L^1[0,Y]$ distances from $q$ to these threshold functions are
+\[
+D_{\mathrm{red}}(c)=(c-Q(c))+(Q(Y)-Q(c)),\qquad D_{\mathrm{blue}}(c)=Q(c)+\bigl((Y-c)-(Q(Y)-Q(c))\bigr).
+\]
+
+\begin{lemma}[Stability]\label{lem:stability}
+Let $\varepsilon>0$, $X>0$ and let $q$ be a colour density with $E_X(q)\le\varepsilon^2X^2/16$. Then $q|_{[0,X/2]}$ is within $L^1$ distance $\varepsilon X$ of a threshold function on $[0,X/2]$.
+\end{lemma}
+
+Let $Y=X/2$ and $\Delta=E_X(q)$. The path $P(t)=2Q(t)-t$ is the red mass minus the blue mass of $[0,t]$; it is $1$-Lipschitz with $P(0)=0$. Let $M_R=Q(Y)$, $M_B=Y-Q(Y)$ and $K=P(Y)=M_R-M_B$. The swap $q\mapsto1-q$ preserves $E_X$, replaces $K$ by $-K$ and exchanges the two kinds of threshold functions, so we may assume $K\ge0$. Write $M=M_B$; then $Y=K+2M$.
+
+\subsection*{Step 1: the half-square}
+Keep only the pairs $(\xi,\omega-\xi)$ with both entries in $[0,Y]$. For $\omega\le Y$ nothing is lost, and by~\ref{I1}, $\min(\RR,\BB)=\RR(\omega)-\pos{P(\omega)}$. For $\omega\in[Y,2Y]$ the remaining pairs have $\xi\in[\omega-Y,Y]$; the restricted counts satisfy $\RR^{h}\le\RR$, $\BB^{h}\le\BB$ and, as in~\ref{I1}, $\RR^h-\BB^h=K-P(\omega-Y)$. Hence $\min(\RR,\BB)\ge\RR^h(\omega)-\pos{K-P(\omega-Y)}$. The $\RR$-parts of the two ranges together cover the square $[0,Y]^2$, so by Fubini $\int_0^Y\RR+\int_Y^{2Y}\RR^h=Q(Y)^2=M_R^2$. Therefore
+\[
+\Delta\ge M_R^2-\int_0^Y\bigl[\pos{P}+\pos{K-P}\bigr].
+\]
+For $K\ge0$ we have $\pos{P}+\pos{K-P}=K+\pos{P-K}+\pos{-P}$, and $M_R^2-KY=M_B^2$. So
+\begin{equation}\label{eq:S1}
+\Delta\ge M^2-\int_0^Y\pos{-P}-\int_0^Y\pos{P-K}.
+\end{equation}
+
+\subsection*{Step 2: the excursion lemma}
+
+\begin{lemma}\label{lem:excursion}
+Let $K,M\ge0$, $Y=K+2M$, and let $P:[0,Y]\to\R$ be $1$-Lipschitz with $P(0)=0$ and $P(Y)=K$. Put $h=\max P-K\ge0$ and $d=-\min P\ge0$. Then
+\[
+\int_0^Y\pos{-P}\le d(2M-2h)-d^2\qquad\text{and}\qquad\int_0^Y\pos{P-K}\le h(2M-2d)-h^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $P(t_h)=K+h$ and $P(t_d)=-d$, and write $\ell=\pos{-P}$ (the \emph{dip}). The Lipschitz property gives:
+\begin{itemize}[leftmargin=2em]
+\item $\ell(t)\le d$, $\ell(t)\le t$ (from $P(0)=0$), and $\ell(t)\le\pos{2M-t}$ (from $P(Y)=K$);
+\item $P(t)\ge K+h-|t-t_h|$, so $\ell$ vanishes on the window $[a_1,b_1]$, where $a_1=t_h-K-h$ and $b_1=t_h+K+h$, and outside the window $\ell$ is at most the distance to it.
+\end{itemize}
+From $P(t_h)\le t_h$ and $P(t_h)-K\le Y-t_h$ we get $0\le a_1\le b_1$ and $a_1\le 2M-2h$. If $t_d\le t_h$ then $d\le\min(t_d,a_1-t_d)$, so $a_1\ge2d$. If $t_d\ge t_h$ then $d\le\min(t_d-b_1,2M-t_d)$, so $b_1+2d\le2M$.
+
+We use two estimates for a function $\phi$ on $[\alpha,\beta]$: if $\phi\le d$ then $\int_\alpha^\beta\phi\le d(\beta-\alpha)$; if moreover $\phi(t)\le\min(t-\alpha,\beta-t)$ and $\beta-\alpha\ge2d$, then $\int_\alpha^\beta\phi\le d(\beta-\alpha)-d^2$ (a tent of height $d$, cut off).
+
+If $b_1\le2M$, split $[0,Y]$ at $a_1,b_1,2M$. The dip vanishes on $[a_1,b_1]$ and on $[2M,Y]$; on $[0,a_1]$ and on $[b_1,2M]$ it is bounded by a tent of height $d$; and by the previous paragraph one of these two pieces has length at least $2d$. Hence
+\[
+\int_0^Y\ell\le d a_1+d(2M-b_1)-d^2=d(2M-2K-2h)-d^2\le d(2M-2h)-d^2 .
+\]
+If $b_1>2M$, then $t_d\le t_h$ and $a_1\ge2d$, and $\ell$ vanishes on $[a_1,Y]$. Hence $\int_0^Y\ell\le da_1-d^2\le d(2M-2h)-d^2$.
+
+For the second inequality apply the first to $\tilde P(t)=K-P(Y-t)$. It satisfies the same hypotheses with $h$ and $d$ exchanged, and $\pos{-\tilde P(t)}=\pos{P(Y-t)-K}$.
+\end{proof}
+
+\subsection*{Step 3: conclusion}
+By~\eqref{eq:S1} and Lemma~\ref{lem:excursion},
+\[
+\Delta\ge M^2-\bigl[d(2M-2h)-d^2\bigr]-\bigl[h(2M-2d)-h^2\bigr]=(M-h-d)^2+2hd .
+\]
+Now estimate the two threshold distances.
+\begin{itemize}[leftmargin=2em]
+\item Red first with $c=M_R$: $D_{\mathrm{red}}(M_R)=M_R-P(M_R)$. Since $K+h\le t_h\le Y-h$ and $M_R=K+M=Y-M$, we have $|t_h-M_R|\le M-h$, so $P(M_R)\ge K+h-(M-h)$ and $D_{\mathrm{red}}(M_R)\le2M-2h$.
+\item Blue first with $c=M_B=M$: $D_{\mathrm{blue}}(M)=2Q(M)=M+P(M)$. Since $d\le t_d\le 2M-d$, we have $|t_d-M|\le M-d$, so $P(M)\le-d+(M-d)$ and $D_{\mathrm{blue}}(M)\le2M-2d$.
+\end{itemize}
+Let $s=\sqrt\Delta$ and suppose both distances exceed $4s$, so that $h,d<M-2s$. If $h+d\le M-s$ then $(M-h-d)^2\ge s^2$ forces $hd=0$; but if $h=0$ then $(M-d)^2>4s^2\ge\Delta$, and if $d=0$ then $(M-h)^2>4s^2$, a contradiction. If $h+d>M-s$ then $h,d>s$, so $2hd>2s^2\ge\Delta$, again a contradiction. Hence one of the distances is at most $4\sqrt\Delta\le\varepsilon X$. This proves Lemma~\ref{lem:stability}.\qed
+
+\begin{remark}
+Lemma~\ref{lem:stability} is a stability version, with the explicit constant $\eta=\varepsilon^2/16$, of the extremal property of threshold functions for the functional $E_X$. A qualitative version can also be obtained from compactness and the Macbeath--Kneser inequality on the circle; the elementary proof above has the advantage that all constants in Theorem~\ref{thm:continuum} become explicit.
+\end{remark}
+
+\section{Three charging lemmas}\label{sec:charging}
+
+\begin{lemma}[A red-first threshold]\label{lem:C}
+Let $a\ge4$, $0<B\le a/2$ and $e\ge0$ with $\Blue_r([0,B])\le e$, $\Red_r([B,2B])\le e$ and $40e\le B$. Then
+\[
+J\ge\frac{(B-5e)^2}{a(2a+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $B'=B-4e$, $B''=B-5e$ and $t_0=B'/a$. Then $B'\ge0.9B$, $B''\ge0.875B$, $t_0\le B/4$ and $t_0\le\frac12$. Since $\cost\ge0$, $J$ is at least the sum of the integrals of $\cost$ over the disjoint windows $[0,t_0]$ and $[B,2B-4e]$.
+
+\emph{Tiny sums.} For $\omega\in[0,t_0]$ the sum is coupled, so $\cost(\omega)\ge\mu(a\omega)\RR(\omega)$. By~\ref{I4} with $I=[0,\omega]$, $\RR(\omega)\ge\omega-2\Blue_r([0,t_0])$. Substituting $\zeta=a\omega$,
+\[
+\int_0^{t_0}\cost\ge\frac1{a^2}\int_0^{B'}\mu(\zeta)\,\zeta\dd\zeta-2t_0\Blue_r([0,t_0]).
+\]
+
+\emph{Middle sums.} Let $\omega\in[B,2B-4e]$. By~\ref{I4} with $I=[0,B]$, $\RR(\omega)\ge(2B-\omega)-2e\ge2e$. The pairs with $\xi<\omega-B$ and their reflections (with $\xi>B$) are disjoint, so
+\[
+\BB(\omega)\ge\BB_{\mathrm{out}}(\omega):=2\int_0^{\omega-B}(1-r(\zeta))(1-r(\omega-\zeta))\dd\zeta,
+\]
+and $\BB_{\mathrm{out}}(\omega)\le2\Blue_r([0,B])\le2e\le\RR(\omega)$. Hence $\cost(\omega)\ge\min(\RR,\BB)\ge\BB_{\mathrm{out}}(\omega)$. By Fubini, with $u=\omega-\zeta$,
+\[
+\int_B^{2B-4e}\cost\ge2\int_0^{B'}(1-r(\zeta))\,k(\zeta)\dd\zeta,\qquad k(\zeta)=\int_B^{2B-4e-\zeta}(1-r(u))\dd u .
+\]
+Since $\Red_r([B,2B])\le e$, we have $k(\zeta)\ge B''-\zeta$; also $k\ge0$ on $[0,B']$.
+
+\emph{Absorption.} Write $2t_0\Blue_r([0,t_0])=2\int_0^{B'}(1-r(\zeta))\,t_0\one[\zeta\le t_0]\dd\zeta$ and put $k'=k-t_0\one[\zeta\le t_0]$. Then $k'\ge0$: for $\zeta>t_0$ this is $k\ge0$, and for $\zeta\le t_0$ we have $k'\ge B''-2t_0\ge0.375B$. Using $1-r\ge\nu/a$ from~\ref{I0},
+\[
+J\ge\frac1a\int_0^{B'}\Bigl[\mu(\zeta)\frac{\zeta}{a}+2(1-\mu(\zeta))\,k'(\zeta)\Bigr]\dd\zeta\ge\frac1a\int_0^{B'}\min\Bigl(\frac{\zeta}{a},\,2k'(\zeta)\Bigr)\dd\zeta .
+\]
+For $\zeta>t_0$, $2k'\ge2\pos{B''-\zeta}$. For $\zeta\le t_0$, $\zeta/a\le B/16<0.75B\le2k'$. Hence the minimum is at least $\min(\zeta/a,2\pos{B''-\zeta})$, and
+\[
+J\ge\frac1a\int_0^{B''}\min\Bigl(\frac\zeta a,\,2(B''-\zeta)\Bigr)\dd\zeta=\frac{B''^2}{a(2a+1)},
+\]
+the two terms crossing at $\zeta^*=2aB''/(2a+1)$.
+\end{proof}
+
+\begin{lemma}[An intermediate threshold]\label{lem:H}
+Let $a\ge1$, $b>0$, $e>0$ with $\Blue_r([0,b])\le e$ and $\Red_r([b,1])\le e$. Put $\vartheta=\min(b,\frac12-b-e)$, $\omega_0=2b+4e$ and $\Lambda=1-\omega_0-b/a$, and assume $4e\le\vartheta$ and $\Lambda>0$. Then
+\[
+J\ge\min\Bigl(\frac{\vartheta^2}{2},\ 2e\Lambda\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For $\omega\in[b,1]$ we have $Q(\omega)\le Q(1)\le b+e$, so $2Q(\omega)\le\omega-2e$ for $\omega\in[\omega_0,1]$. Let $\omega_1=\inf\{\omega\in[\omega_0,a]:2Q(\omega)>\omega\}$, or $\omega_1=a$ if this set is empty; then $\omega_1\ge1$ and, by~\ref{I1}, $\cost\ge\RR$ on $[\omega_0,\omega_1]$. On the coupled sums $\omega\in[\omega_0,1]$, \ref{I2} gives the stronger bound $\cost(\omega)\ge\RR(\omega)+2e\,\nu(a\omega)$. With~\ref{I5} and Fubini,
+\[
+J\ge2\int_0^b r(\xi)\bigl[Q(\omega_1-\xi)-Q(\omega_0-\xi)\bigr]\dd\xi+2e\int_{\omega_0}^1\nu(a\omega)\dd\omega .
+\]
+\emph{If $\omega_1<a$}, continuity gives $Q(\omega_1)=\omega_1/2\ge\frac12$. Then $Q(\omega_1-\xi)\ge\frac12-\xi$ and $Q(\omega_0-\xi)\le b+e$, so the bracket is at least $\pos{\vartheta-\xi}$, and
+\[
+J\ge2\int_0^\vartheta r(\xi)(\vartheta-\xi)\dd\xi\ge\vartheta^2-2\vartheta\Blue_r([0,\vartheta])\ge\vartheta^2-2\vartheta e\ge\frac{\vartheta^2}{2}.
+\]
+\emph{If $\omega_1=a$}, then for $\xi\in[0,b]$ the bracket is at least $\int_{\omega_0}^{a-b}r\ge\frac1a\int_{a\omega_0}^{a-b}\mu=\Lambda-y$, where $y=\frac1a\int_{a\omega_0}^{a-b}\nu=\int_{\omega_0}^{1-b/a}\nu(a\omega)\dd\omega\in[0,\Lambda]$; here we used $r\ge\mu/a$ and $\omega_0\le a\omega_0\le a-b$. Since $\int_0^br\ge b-e\ge e$,
+\[
+J\ge2(b-e)(\Lambda-y)+2ey\ge2e\Lambda.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[A long red initial segment]\label{lem:R}
+Let $a\ge64$ and $L\in[a/16,a/8]$ with $\Blue_q([0,L])\le L/32$ and $\Blue_q([0,\frac1{16}])\le\frac1{1024}$. Then $J\ge L^2/(64a^2)$.
+\end{lemma}
+
+\begin{proof}
+Let $A=[L/4,L/2]$, $M_A=\int_A\mu$ and $N_A=\int_A\nu$, so $M_A+N_A=L/4$.
+
+\emph{Red multiples make tiny coupled sums red.} For $\omega\in[L/(4a),L/(2a)]\subseteq[\frac1{64},\frac1{16}]$, \ref{I0} and~\ref{I4} give $\RR(\omega)\ge\omega-2\omega/a-2/1024\ge\omega/2$. These sums are coupled, so $\cost\ge\mu(a\omega)\,\omega/2$, and substituting $\zeta=a\omega$ the integral over this range is at least $LM_A/(8a^2)$.
+
+\emph{Blue multiples make free sums blue.} For $\omega\in[L/2,L]$ (free sums, since $L/2\ge2$) we have $\RR(\omega)\ge\omega-2\omega/a-L/16\ge\omega/2$. With $\nu_A=\nu\one_A$ and $1-r\ge\nu/a$, $\BB(\omega)\ge(\nu_A*\nu_A)(\omega)/a^2$, and $(\nu_A*\nu_A)(\omega)/a^2\le\omega/a^2\le\RR(\omega)$. So $\cost\ge(\nu_A*\nu_A)/a^2$ there. Since $\nu_A*\nu_A$ is supported in $[L/2,L]$ with total mass $N_A^2$, the integral over this range is at least $N_A^2/a^2$.
+
+The two ranges are disjoint, so $J\ge LM_A/(8a^2)+N_A^2/a^2\ge L^2/(64a^2)$, because $\max(M_A,N_A)\ge L/8$.
+\end{proof}
+
+\section{Following the threshold up the scales}\label{sec:ladder}
+
+For $\varepsilon>0$ we say that a colour density $q$ satisfies $(S_\varepsilon)$ up to scale $a$ if, for every $X\in[1,a]$, $q|_{[0,X/2]}$ is within $L^1$ distance $\varepsilon X$ of a threshold function on $[0,X/2]$.
+
+\begin{lemma}[Ladder]\label{lem:K}
+Let $q$ satisfy $(S_\varepsilon)$ up to scale $a$, with $\varepsilon\le\frac1{100}$. Let $\lambda\in[8\varepsilon,\frac1{32}]$ and $\beta_0\in[\frac14,\frac a{16})$ with $\Blue_q([0,\beta_0])\le\lambda\beta_0$. Then one of the following holds.
+\begin{enumerate}[label=(K\arabic*),leftmargin=3em]
+\item There is $c\in[(1-\lambda-4\varepsilon)\beta_0,\,a/16)$ with $\Blue_q([0,c])+\Red_q([c,2c])\le5\varepsilon c$.
+\item There is $L\in[a/16,a/8]$ with $\Blue_q([0,L])\le\lambda L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The set $S=\{\beta\in[\beta_0,a/8]:\Blue_q([0,\beta])\le\lambda\beta\}$ is closed and contains $\beta_0$; let $\beta^*=\max S$. If $\beta^*\ge a/16$ we are in case (K2). Otherwise apply $(S_\varepsilon)$ at scale $X=4\beta^*\in[1,a)$: there is a threshold function $T$ with $\|q-T\|_{L^1[0,2\beta^*]}\le4\varepsilon\beta^*$.
+
+If $T=\one_{[c,2\beta^*]}$ is blue first, then $\min(c,\beta^*)\le\Blue_q([0,\beta^*])+4\varepsilon\beta^*\le(\lambda+4\varepsilon)\beta^*<\beta^*$, so $c\le(\lambda+4\varepsilon)\beta^*$ and $\Blue_q([0,2\beta^*])\le c+4\varepsilon\beta^*\le(\lambda+8\varepsilon)\beta^*\le2\lambda\beta^*$. Thus $2\beta^*\in S$, contradicting maximality.
+
+If $T=\one_{[0,c)}$ is red first, then $c\le\beta^*$: otherwise $\beta'=\min(c,2\beta^*)>\beta^*$ satisfies $\Blue_q([0,\beta'])\le4\varepsilon\beta^*\le\lambda\beta'$, so $\beta'\in S$. Hence $\beta^*-c\le\Blue_q([c,\beta^*])+\Red_q([c,\beta^*])\le(\lambda+4\varepsilon)\beta^*$, that is, $c\ge(1-\lambda-4\varepsilon)\beta^*$. Finally $\Blue_q([0,c])+\Red_q([c,2c])\le4\varepsilon\beta^*\le4\varepsilon c/(1-\lambda-4\varepsilon)\le5\varepsilon c$, and $c\le\beta^*<a/16$. This is case (K1).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:continuum}}\label{sec:proof}
+
+Let $\tau$, $\varepsilon$ and $a\ge a_0(\tau)$ be as in Theorem~\ref{thm:continuum}, and let $(\mu,q,\rho)$ be a colouring triple. If $J\ge1/(8a^2)$ there is nothing to prove, so assume $J<1/(8a^2)$. By~\ref{I3}, $E_X(q)\le2J<1/(4a^2)\le\varepsilon^2X^2/16$ for $1\le X\le a$, because $a\ge2/\varepsilon$. By Lemma~\ref{lem:stability}, $q$ satisfies $(S_\varepsilon)$ up to scale $a$, and so does $1-q$ (the swap exchanges the two kinds of threshold function).
+
+At scale $X=2$, $q|_{[0,1]}$ is within $2\varepsilon$ of a threshold function. If it is blue first we apply the swap~\ref{I6}, which changes neither $J$ nor the property $(S_\varepsilon)$. So we may assume that $\Blue_q([0,b])+\Red_q([b,1])\le2\varepsilon$ for some $b\in[0,1]$. Note $a\ge16384$, $a\tau\ge128$ and $\varepsilon\le\tau/400$.
+
+\emph{Case I: $b\ge\frac12-\frac\tau8$.} Apply Lemma~\ref{lem:K} with $\beta_0=b$ and $\lambda=8\varepsilon$.
+
+In case (K1) we have $c\ge(1-12\varepsilon)(\frac12-\frac\tau8)$. Apply Lemma~\ref{lem:C} with $B=c$ and $e=5\varepsilon c+c/a$. Its hypotheses hold by~\ref{I0}, and $40e\le c$ because $200\varepsilon+40/a<1$. Writing $\kappa=1-25\varepsilon-5/a\ge1-\tau/8$,
+\[
+J\ge\frac{c^2\kappa^2}{a(2a+1)}\ge\frac{(1-0.82\,\tau)}{4a(2a+1)}\ge\frac{1-\tau}{8a^2}.
+\]
+Here $2c\kappa\ge(1-\frac\tau{30})(1-\frac\tau4)(1-\frac\tau8)\ge1-0.41\tau$, and the last inequality is equivalent to $0.36\,a\tau\ge1-\tau$.
+
+In case (K2), Lemma~\ref{lem:R} applies, since $\Blue_q([0,L])\le\lambda L\le L/32$ and $\Blue_q([0,\frac1{16}])\le2\varepsilon\le\frac1{1024}$. It gives $J\ge L^2/(64a^2)\ge1/16384\ge1/(8a^2)$.
+
+\emph{Case II: $\frac1{2048}\le b<\frac12-\frac\tau8$.} Apply Lemma~\ref{lem:H} with $e=2\varepsilon+1/a$. By~\ref{I0}, $\Blue_r([0,b])\le e$ and $\Red_r([b,1])\le e$. Moreover $e\le\min(\frac1{8192},\frac\tau{64})$, so $4e\le\vartheta$, $\vartheta\ge\min(\frac1{2048},\frac\tau{16})$ and $\Lambda\ge\frac\tau8$. Since $a\min(\frac1{2048},\frac\tau{16})\ge8$, we get $\vartheta^2/2\ge32/a^2$, and $2e\Lambda\ge\tau/(4a)\ge1/(8a^2)$. Hence $J\ge(1-\tau)/(8a^2)$.
+
+\emph{Case III: $b<\frac1{2048}$.} Swap the colours: for $q'=1-q$ we have $\Blue_{q'}([0,1])=Q_q(1)\le b+2\varepsilon$. Apply Lemma~\ref{lem:K} to $q'$ with $\beta_0=1$ and $\lambda=\frac1{2048}+10\varepsilon$. In case (K1), $c\ge1-\frac1{2048}-14\varepsilon\ge0.99$, and Lemma~\ref{lem:C} gives $J\ge(0.99\cdot0.9)^2/(a(2a+1))\ge1/(8a^2)$. In case (K2), Lemma~\ref{lem:R} applies because $\Blue_{q'}([0,\frac1{16}])\le\frac1{2048}+2\varepsilon\le\frac1{1024}$, and gives $J\ge1/16384$.
+
+In every case $J\ge(1-\tau)/(8a^2)$, which proves Theorem~\ref{thm:continuum}.\qed
+
+\section{The Lean formalisation}\label{sec:lean}
+
+The whole argument has been formalised in Lean~4 (toolchain \texttt{v4.37.0-rc2}) with Mathlib (commit \texttt{f5b7d335}). The development, about $39000$ lines of proof in $166$ files together with about $86000$ lines of certificate data for $a=3,4$, is available at
+\begin{center}
+\url{https://github.com/RO-BURa/mono-axay-z-asymptotic-lean4}
+\end{center}
+together with the companion repositories \url{https://github.com/RO-BURa/mono-axay-z-family} (computations for small $a$ and an informal version of this paper) and \url{https://github.com/RO-BURa/mono-2x2y-z-lean4} (the case $a=2$). Version~2 of the development imports the latter (directory \texttt{Far221}), adds the cases $a=3,4$ (directory \texttt{Axay34}) and $1\le a\le63$ (directory \texttt{Asym/Gap}), and proves the combined theorem.
+
+\subsection*{What is proved}
+The discrete problem is stated with two short definitions, which are all a reader needs to check:
+\begin{small}\begin{alltt}
+\textbf{def} monoTriples (a n : \(\mathbb{N}\)) (col : \(\mathbb{N}\) \(\to\) Bool) : \(\mathbb{N}\) :=
+  ((Icc 1 n \(\times\sp{s}\) Icc 1 n \(\times\sp{s}\) Icc 1 n).filter
+    (\textbf{fun} t => a * t.1 + a * t.2.1 = t.2.2
+       \(\wedge\) col t.1 = col t.2.1 \(\wedge\) col t.2.1 = col t.2.2)).card
+
+\textbf{def} Mmin (A n : \(\mathbb{N}\)) : \(\mathbb{N}\) :=
+  sInf \{k | \(\exists\) col : \(\mathbb{N}\) \(\to\) Bool, monoTriples A n col = k\}
+\end{alltt}\end{small}
+Theorem~\ref{thm:main} is the statement
+\begin{small}\begin{alltt}
+\textbf{theorem} Asym.Mmin_bounds \{A : \(\mathbb{N}\)\} (hA : 65536 \(\le\) A) (n : \(\mathbb{N}\)) :
+    (1 - 800 / (A:\(\mathbb{R}\))) * (n:\(\mathbb{R}\)) ^ 2 / (8 * (A:\(\mathbb{R}\)) ^ 6) - 4 * n \(\le\) Mmin A n
+      \(\wedge\) (Mmin A n : \(\mathbb{R}\)) \(\le\) (n:\(\mathbb{R}\)) ^ 2 / (8 * (A:\(\mathbb{R}\)) ^ 6)
+\end{alltt}\end{small}
+and Corollary~\ref{cor:limit} is \texttt{Asym.Mmin\_ratio} together with the $\varepsilon$-form of the double limit, \texttt{Asym.Mmin\_limit}. Theorem~\ref{thm:second} is
+\begin{small}\begin{alltt}
+\textbf{theorem} Asym.Mmin_lower_third_64 \{A : \(\mathbb{N}\)\} (hA : 64 \(\le\) A) (n : \(\mathbb{N}\)) :
+    (1 - 1 / (2 * (A:\(\mathbb{R}\))) + 1 / (2 * (A:\(\mathbb{R}\)) ^ 2) - 2 / (A:\(\mathbb{R}\)) ^ 3)
+        * (n:\(\mathbb{R}\)) ^ 2 / (8 * (A:\(\mathbb{R}\)) ^ 6) - 4 * n \(\le\) Mmin A n
+\end{alltt}\end{small}
+Theorem~\ref{thm:exact} consists of
+\begin{small}\begin{alltt}
+\textbf{theorem} Asym.Mmin_exact_64 \{A : \(\mathbb{N}\)\} (hA : 64 \(\le\) A) (n : \(\mathbb{N}\)) :
+    (n:\(\mathbb{R}\)) ^ 2 / ((A:\(\mathbb{R}\)) ^ 3 * Dst A) - 4 * n \(\le\) Mmin A n
+      \(\wedge\) (Mmin A n : \(\mathbb{R}\)) \(\le\) (n:\(\mathbb{R}\)) ^ 2 / ((A:\(\mathbb{R}\)) ^ 3 * Dst A) + 7 * n
+\textbf{theorem} Asym.Mmin_upper_exact \{A : \(\mathbb{N}\)\} (hA : 2 \(\le\) A) (n : \(\mathbb{N}\)) :
+    (Mmin A n : \(\mathbb{R}\)) \(\le\) (n:\(\mathbb{R}\)) ^ 2 / ((A:\(\mathbb{R}\)) ^ 3 * Dst A) + 7 * n
+\textbf{theorem} Asym.Jmin_exact_64 \{a : \(\mathbb{R}\)\} (ha : 64 \(\le\) a) : Jmin a = a / Dst a
+\end{alltt}\end{small}
+with \texttt{Dst a = 8 * a \^{} 3 + 4 * a \^{} 2 - 2 * a + 1}; Theorem~\ref{thm:G4} is \texttt{Asym.J\_exact\_64}, and the lower bound of Theorem~\ref{thm:exact} alone is \texttt{Asym.Mmin\_lower\_exact\_64}. The earlier versions, for $a\ge32768$ and $a\ge128$, are kept under the names without a suffix and with the suffix \texttt{\_128}. Theorem~\ref{thm:G3} is \texttt{Asym.J\_third\_order}, and Corollary~\ref{cor:third} is \texttt{Jmin\_third\_bounds} with \texttt{Jmin\_third\_order}. Theorem~\ref{thm:G} is \texttt{Asym.J\_second\_order}; its two-sided bound and limit are \texttt{Jmin\_second\_bounds} and \texttt{Jmin\_second\_order}. Corollary~\ref{cor:low} is \texttt{J\_third\_order\_64}, \texttt{J\_second\_order\_64} and \texttt{Mmin\_lower\_second\_64}. The command \texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for all of them.
+
+Theorem~\ref{thm:all} is
+\begin{small}\begin{alltt}
+\textbf{theorem} Asym.Mmin_asymptotic_ge1 \{A : \(\mathbb{N}\)\} (hA : 1 \(\le\) A) (n : \(\mathbb{N}\)) :
+    |(Mmin A n : \(\mathbb{R}\)) - (n:\(\mathbb{R}\)) ^ 2 / ((A:\(\mathbb{R}\)) ^ 3 * Dst A)| \(\le\) 7 * ((n:\(\mathbb{R}\)) + 1)
+\end{alltt}\end{small}
+in the file \texttt{Asym/Gap/AllGe1.lean}, together with \texttt{Asym.Mmin\_bounds\_ge1} (both bounds separately) and \texttt{Asym.mono\_axay\_z\_all}, which states the lower bound for every colouring and the upper bound for some colouring directly in terms of \texttt{monoTriples}. Its parts are \texttt{Asym.Mmin\_lower\_one} and \texttt{Asym.Mmin\_upper\_one} for $a=1$ (files \texttt{OneSys}, \texttt{One}, \texttt{OneUpper}), \texttt{L221.mono\_2x2y\_z} for $a=2$ (whose \texttt{monoTriples} agrees with ours by definition), \texttt{Axay34.M3\_bounds} and \texttt{Axay34.M4\_bounds} for $a=3,4$, and \texttt{Asym.Mmin\_lower\_ge5\_final} for $5\le a\le63$. The relaxed bound~\eqref{eq:relbound} is \texttt{RelBound}, and \texttt{contBound\_of\_relBound} with \texttt{Mmin\_lower\_of\_cont} turns it into the discrete lower bound. The certificates for $a=2,3,4$ are checked with \texttt{decide +kernel}; there is no \texttt{native\_decide}, and again only the three standard axioms are used.
+
+\needspace{8\baselineskip}
+\subsection*{Correspondence}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+Paper & Lean name (file) \\
+\midrule
+\endfirsthead
+\toprule
+Paper & Lean name (file) \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Theorem~\ref{thm:main}, Corollary~\ref{cor:limit} & \texttt{Mmin\_bounds}, \texttt{Mmin\_ratio}, \texttt{Mmin\_limit} (\texttt{DiscMain}) \\
+Proposition~\ref{prop:discrete-upper} & \texttt{disc\_upper} (\texttt{DiscMain}) \\
+Lemma~\ref{lem:reduction} & \texttt{mono\_decomp} (\texttt{DiscCount}), \texttt{disc\_reduction} (\texttt{DiscBound}); Step~5: \texttt{disc\_reduction\_rev} (\texttt{DiscRev}) \\
+Theorem~\ref{thm:continuum} & \texttt{asymptotic\_lower\_explicit}, \texttt{asymptotic\_rate} (\texttt{LemmaS3}) \\
+Proposition~\ref{prop:half}; $8a^2\Jmin(a)\to1$ & \texttt{J\_half}, \texttt{Jmin\_limit} (\texttt{Upper}) \\
+\ref{I1}, \ref{I3}, \ref{I5}, \ref{I6} & \texttt{RR\_sub\_BB}, \texttt{E\_le\_two\_J}, \texttt{RR\_ge\_two}, \texttt{J\_swap} (\texttt{Ident}, \texttt{Swap}) \\
+Lemma~\ref{lem:stability} & \texttt{lemmaS\_explicit} (\texttt{LemmaS3}) \\
+Section~\ref{sec:stability}, Step~1 & \texttt{E\_ge\_half} (\texttt{LemmaS1}) \\
+Lemma~\ref{lem:excursion} & \texttt{one\_sided}, \texttt{one\_sided\_up} (\texttt{LemmaS2}) \\
+Lemmas~\ref{lem:C}, \ref{lem:H}, \ref{lem:R} & \texttt{lemmaC}, \texttt{lemmaH}, \texttt{lemmaR} (files of the same names) \\
+Lemma~\ref{lem:K} & \texttt{ladder} (\texttt{Ladder}) \\
+Section~\ref{sec:proof} & \texttt{main\_red}, \texttt{asymptotic\_lower\_core} (\texttt{Main}) \\
+Proposition~\ref{prop:threshold} & \texttt{threshold\_second\_order}, \texttt{threshold\_second\_order\_blue} (\texttt{Thr1}--\texttt{Thr5}) \\
+Proposition~\ref{prop:shift}; the limit $\frac12$ & \texttt{J\_shift\_opt}, \texttt{Jmin\_upper\_second}, \texttt{JminThr\_bounds}, \texttt{JminThr\_second\_order} (\texttt{Thr6}) \\
+Theorem~\ref{thm:G} & \texttt{J\_second\_order}, \texttt{Jmin\_second\_bounds}, \texttt{Jmin\_second\_order}, \texttt{Mmin\_lower\_second} (\texttt{Bal7}) \\
+Lemmas~\ref{lem:split}, \ref{lem:halfext}, \ref{lem:balanced} & \texttt{J\_ge\_split}, \texttt{E\_ge\_half\_ext} (\texttt{Bal1}), \texttt{bal\_identity} (\texttt{Bal2}) \\
+Proposition~\ref{prop:Gprime} & \texttt{bal\_core}, \texttt{prop\_G\_ge}, \texttt{prop\_G\_lt} (\texttt{Bal5}), \texttt{H\_bound} (\texttt{Bal4}), \texttt{far\_red\_bound} (\texttt{Bal2}), \texttt{W0\_bound}, \texttt{phi0\_excess} (\texttt{Bal3}) \\
+Lemma~\ref{lem:farred}; Section~\ref{sec:general}, proof & \texttt{far\_red\_small}, \texttt{hext\_of\_far}, \texttt{final\_arith} (\texttt{Bal6}), \texttt{G\_core} (\texttt{Bal7}) \\
+Theorems~\ref{thm:G3}, \ref{thm:second}; Corollary~\ref{cor:third} & \texttt{J\_third\_order}, \texttt{Mmin\_lower\_third} (\texttt{Bal10}), \texttt{Jmin\_third\_bounds}, \texttt{Jmin\_third\_order} (\texttt{Bal11}) \\
+Proposition~\ref{prop:two} & \texttt{J\_two}, \texttt{J\_two\_opt}, \texttt{Jmin\_upper\_third} (\texttt{Bal11}) \\
+Lemmas~\ref{lem:redabove}, \ref{lem:phi3}; Proposition~\ref{prop:G3} & \texttt{red\_above}, \texttt{phi3\_excess} (\texttt{Bal8}), \texttt{bal\_core3}, \texttt{prop\_G3\_ge}, \texttt{prop\_G3\_lt} (\texttt{Bal9}) \\
+Theorems~\ref{thm:G4}, \ref{thm:exact}; Corollary~\ref{cor:exact} & \texttt{J\_exact\_64} (\texttt{Bal23}), \texttt{Mmin\_lower\_exact\_64}, \texttt{Jmin\_exact\_64} (\texttt{Bal24}); for $a\ge128$: \texttt{J\_exact\_128} (\texttt{Bal20}), \texttt{Mmin\_lower\_exact\_128}, \texttt{Jmin\_exact\_128} (\texttt{Bal21}); for $a\ge32768$: \texttt{J\_exact}, \texttt{Mmin\_lower\_exact} (\texttt{Bal15}), \texttt{Jmin\_exact} (\texttt{Bal16}) \\
+Proposition~\ref{prop:gstar} & \texttt{J\_star}, \texttt{J\_star\_opt}, \texttt{Jmin\_upper\_exact} (\texttt{Bal16}) \\
+Corollary~\ref{cor:exact}, upper bound & \texttt{J\_congr\_ctbl} (\texttt{DiscRev}), \texttt{colThr}, \texttt{J\_colThr}, \texttt{colStar}, \texttt{J\_colStar}, \texttt{mono\_colStar}, \texttt{Mmin\_upper\_exact}, \texttt{Mmin\_exact\_64} (\texttt{DiscStar}) \\
+Lemmas~\ref{lem:W0seg}--\ref{lem:H5} & \texttt{W0\_seg}, \texttt{red\_above5}, \texttt{phi5\_excess}, \texttt{ext\_tri}, \texttt{H5\_bound} (\texttt{Bal12}) \\
+Propositions~\ref{prop:G5}, \ref{prop:GB}; Lemma~\ref{lem:min5}; cases B, C & \texttt{bal\_core5} (\texttt{Bal13}), \texttt{prop\_G5\_lt}, \texttt{prop\_GB\_lt}, \texttt{final\_arith5}, \texttt{caseC\_arith} (\texttt{Bal14}), \texttt{G\_core5} (\texttt{Bal15}) \\
+Lemmas~\ref{lem:R2}, \ref{lem:H2}, \ref{lem:F2}, \ref{lem:crude} & \texttt{lemmaR2} (\texttt{Bal17}), \texttt{lemmaH2} (\texttt{Bal18}), \texttt{far\_red\_small2}, \texttt{prop\_G3\_crude}, \texttt{crude\_arith} (\texttt{Bal19}) \\
+Proposition~\ref{prop:steps128} & \texttt{G\_core6}, with \texttt{caseB\_lt\_arith2}, \texttt{caseC\_arith2} (\texttt{Bal19}, \texttt{Bal20}); \texttt{J\_third\_order\_128}, \texttt{J\_second\_order\_128}, \texttt{Mmin\_lower\_third\_128}, \texttt{Mmin\_lower\_second\_128} (\texttt{Bal21}) \\
+Lemmas~\ref{lem:H3}, \ref{lem:F3}, \ref{lem:crude2} & \texttt{lemmaH3}, \texttt{far\_red\_small3}, \texttt{hext\_of\_far3}, \texttt{prop\_G3\_crude2}, \texttt{crude\_arith2} (\texttt{Bal22}); \texttt{bal\_core3} for $\gamma>0$ (\texttt{Bal9}), \texttt{H\_bound} for $\gamma\ge\frac13$ (\texttt{Bal4}) \\
+Lemma~\ref{lem:betabal}; Proposition~\ref{prop:steps64}; Corollary~\ref{cor:low} & \texttt{G\_core7} (Lemma~\ref{lem:betabal} is part of its proof), with \texttt{RR\_ge\_half}, \texttt{caseB\_lt\_arith3}, \texttt{caseC\_arith3} (\texttt{Bal22}, \texttt{Bal23}); \texttt{J\_third\_order\_64}, \texttt{J\_second\_order\_64}, \texttt{Mmin\_lower\_third\_64}, \texttt{Mmin\_lower\_second\_64} (\texttt{Bal24}) \\
+\end{longtable}}
+
+\subsection*{Remarks on the formal version}
+The formal proofs follow the text closely. The continuum part works with real $a$ and arbitrary measurable densities; integrals are Mathlib's interval integrals, and the Fubini steps are done by integrating indicator kernels over rectangles. The step densities of Lemma~\ref{lem:reduction} are defined with the ceiling function, so that the coupled colour $\mu(a\omega)$ equals $f(a\lceil m\omega\rceil)$ exactly, not only almost everywhere. In the main case of Proposition~\ref{prop:threshold} the formal proof does not use the two bathtub estimates. Instead it integrates one pointwise inequality for $\nu$, with multiplier $\lambda=\frac{2a+1}{a^2}(m-m^*)$. It obtains the same constants.
+
+\section{The second-order term for threshold colourings}\label{sec:second}
+
+Conjecture~\ref{conj:D} predicts $8a^2\Jmin(a)=8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\dotsb$. In the continuum model the conjectured optimum $g^*$ is the triple with
+\[
+q=\one_{[0,B^*)},\qquad \mu=\one_{[0,A^*)}+\one_{[a-a/D,\,a]},\qquad \rho=1,\qquad B^*=\frac{4a^3+2a^2}{D},\quad A^*=\frac{4a^3}{D},
+\]
+on $[0,a]$, and $J(g^*)=a/D(a)$ (Proposition~\ref{prop:gstar}). Thus $A^*=\frac12-\frac1{4a}+O(a^{-2})$ and $B^*=\frac12+O(a^{-2})$.
+
+\emph{Where the term $-1/(2a)$ comes from.} Exact computations in this three-breakpoint family isolate the mechanism. Starting from the half colouring of Proposition~\ref{prop:half}, move only the first boundary of the multiples from $\frac12$ to $\frac12-\delta$. Then $8a^2J=1-4\delta+(8a+12)\delta^2$ for small $\delta$, with minimum $1-\frac1{2a+3}$ at $\delta=\frac1{4a+6}$. Moving only $B$, or only the last boundary of the multiples, cannot decrease $8a^2J$ below $1$. The multiples at $t\in[\frac12-\delta,\frac12]$ trade a cost $t/a^2$ when red (they colour tiny coupled sums $t/a$, whose summands are red) against a cost $(2/a)(\frac12-t)$ when blue (as summands they form blue pairs with sums in $[\frac12,1]$). Lemma~\ref{lem:C} is the pointwise minimum of this trade-off: at $B=\frac12$ and $e=0$ it gives $8a^2J\ge\frac{2a}{2a+1}=1-\frac1{2a}+\frac1{4a^2}-\dotsb$.
+
+The following variant is simpler than $g^*$ and has the same second-order behaviour.
+
+\begin{proposition}\label{prop:shift}
+Let $a\ge4$, $0<\delta\le\frac14$, $c_0=\frac12-\delta$, and let $q=\one_{(-\infty,1/2)}$, $\mu=\one_{(-\infty,c_0)}$ and $\rho=1$. Then
+\[
+8a^2J(\mu,q,\rho)\le(1-2\delta)^2+(8a+16)\delta^2 .
+\]
+For $\delta=1/(4a+10)$ the right side equals $1-\frac1{2a+5}$. In particular $8a^2\Jmin(a)\le1-\frac1{2a+5}$ for every $a\ge4$.
+\end{proposition}
+
+\begin{proof}
+Here $r=1$ on $(-\infty,c_0)$, $r=1-\frac1a$ on $[c_0,\frac12)$ and $r=0$ on $[\frac12,\infty)$. We bound $\cost(\omega)$ on four ranges.
+\begin{itemize}[leftmargin=2em]
+\item If $\omega>1$, one summand is at least $\frac12$, so $\RR(\omega)=0$; since $\rho=1$, $\cost(\omega)=0$.
+\item If $\omega\le c_0/a$, then $\cost(\omega)\le\omega$.
+\item If $c_0/a<\omega<2c_0$, then $\mu(a\omega)=0$ and $\cost(\omega)=\BB(\omega)=0$, because one summand lies below $c_0$, where $1-r=0$.
+\item If $2c_0\le\omega\le1$, then $\cost(\omega)=\BB(\omega)$. Split $[0,\omega]$ at $\omega-\frac12$ and $\frac12$. On $[0,\omega-\frac12]$ bound $1-r(\omega-\xi)\le1$; the contribution is at most $\Blue_r([0,\omega-\frac12])=\frac1a\pos{\omega-1+\delta}$. The piece $[\frac12,\omega]$ is the same by the reflection $\xi\mapsto\omega-\xi$. On $[\omega-\frac12,\frac12]$ both factors are at most $\frac1a$, which gives at most $(1-\omega)/a^2$. Hence $\BB(\omega)\le\frac2a\pos{\omega-1+\delta}+\frac{1-\omega}{a^2}$.
+\end{itemize}
+Integrating, $J\le\frac{c_0^2}{2a^2}+\frac{\delta^2}a+\frac{2\delta^2}{a^2}$, which is the claim. At $\delta=1/(4a+10)$ we have $(1-2\delta)^2+(8a+16)\delta^2=1-4\delta+(8a+20)\delta^2=1-2\delta=1-\frac1{2a+5}$.
+\end{proof}
+
+We call $(\mu,q,\rho)$ a \emph{threshold triple} if $q|_{[0,a]}$ is a threshold function, that is $\one_{[0,B)}$ or $\one_{[B,a]}$ for some $B\in[0,a]$; $\mu$ and $\rho$ are arbitrary. The triples $g^*$ and that of Proposition~\ref{prop:shift} are threshold triples.
+
+\begin{proposition}\label{prop:threshold}
+Let $a\ge8192$ and put $\kappa_a=2\bigl(1+\frac2{a-3/2}\bigr)/(a(2a+1))$. For every threshold triple,
+\[
+8a^2J\;\ge\;\frac{2a}{2a+1}(1-\kappa_a)-\frac1{4a^2(1-\frac1a)^2(1-\frac1{2a})^2}\;\ge\;1-\frac1{2a}-\frac{1.001}{a^2}.
+\]
+Consequently, by Proposition~\ref{prop:shift}, the infimum $J_{\min}^{\mathrm{thr}}(a)$ of $J$ over threshold triples satisfies
+\[
+1-\frac1{2a}-\frac{1.001}{a^2}\;\le\;8a^2J_{\min}^{\mathrm{thr}}(a)\;\le\;1-\frac1{2a+5},
+\qquad\text{hence}\qquad \lim_{a\to\infty}a\bigl(1-8a^2J_{\min}^{\mathrm{thr}}(a)\bigr)=\frac12 .
+\]
+The triple $g^*$ gives the slightly better upper bound $8a^3/D(a)<1-\frac1{2a}+\frac1{2a^2}$.
+\end{proposition}
+
+\begin{proof}
+By the swap~\ref{I6} we may assume $q=\one_{[0,B)}$ on $[0,a]$. Write $N(t)=\int_0^t\nu$ and $f=8a^2J$. Then $1-r=\nu/a$ on $[0,B)$ and $r=\mu/a$ on $[B,a]$. The first bound is less than $1$, so it suffices to prove it when $f\le1$.
+
+\emph{Far cases.} If $B\ge a/16$, Lemma~\ref{lem:R} with $L=a/16$ gives $J\ge1/16384$, so $f>1$. If $B\le\frac1{1024}$, Lemma~\ref{lem:R} applies to the swapped triple, since $\Blue_{1-q}([0,L])=B\le L/32$ and $\Blue_{1-q}([0,\frac1{16}])\le\frac1{1024}$; again $f>1$. If $\frac1{1024}<B<\frac12-\frac1{80}$, apply Lemma~\ref{lem:H} with $b=B$ and $e=1/a$. Here $\Blue_r([0,B])=N(B)/a\le e$, $\Red_r([B,1])\le e$, $\vartheta\ge\frac1{1024}\ge4e$ and $\Lambda\ge\frac1{40}-\frac5a>0$, so $J\ge\min(\vartheta^2/2,2e\Lambda)>1/(8a^2)$.
+
+So let $\frac12-\frac1{80}\le B\le\frac a{16}$, and put $n_0=N(B/a)$, $n_1=N(2B/a)$, $m=N(B)$ and $R_2=\int_B^{2B}\mu$. We bound $\int\cost$ over three disjoint ranges.
+
+\emph{(i) Tiny sums $\omega\in[0,2B/a]$.} They are coupled and $\omega<B$, so $\cost(\omega)\ge\mu(a\omega)\RR(\omega)$ and, by~\ref{I4} with $I=[0,\omega]$, $\RR(\omega)\ge\omega-\frac2aN(\omega)$. Substituting $t=a\omega$ and using $N(t/a)\le n_0$ for $t\le B$ and $N(t/a)\le n_1$ for $t\le2B$,
+\[
+\int_0^{2B/a}\cost\ge\frac1{a^2}\int_0^B\mu(t)\,t\dd t-\frac{2B}{a^2}n_0+\frac{B-2n_1}{a^2}R_2 .
+\]
+
+\emph{(ii) Middle sums $\omega\in[B,2B]$.} With $\BB_{\mathrm{out}}$ as in the proof of Lemma~\ref{lem:C} and $\RR_{\mathrm{in}}(\omega)=\int_{\omega-B}^Br(\xi)r(\omega-\xi)\dd\xi$, we have $\cost\ge\min(\RR,\BB)\ge\min(\RR_{\mathrm{in}},\BB_{\mathrm{out}})$. By~\ref{I4}, $\RR_{\mathrm{in}}(\omega)\ge(2B-\omega)-\frac2a(m-N(\omega-B))$, and $\BB_{\mathrm{out}}(\omega)\le\frac2aN(\omega-B)$. Hence $\BB_{\mathrm{out}}-\RR_{\mathrm{in}}\le\frac{2m}a-(2B-\omega)$, and $\int_B^{2B}\cost\ge\int_B^{2B}\BB_{\mathrm{out}}-\frac{2m^2}{a^2}$. By Fubini and $1-r(u)=1-\mu(u)/a$ for $u>B$,
+\[
+\int_B^{2B}\BB_{\mathrm{out}}=\frac2a\int_0^B\nu(\zeta)\int_B^{2B-\zeta}\Bigl(1-\frac{\mu(u)}a\Bigr)\dd u\dd\zeta\ge\frac2a\int_0^B\nu(t)(B-t)\dd t-\frac{2m}{a^2}R_2 .
+\]
+
+\emph{(iii) The half-red deficit, if $\delta=\frac12-B>0$.} Consider the multiples $p\in[2aB,a]$. If $\omega=p/a\in[2B,1]$, the pairs with $\xi,\omega-\xi\in[B,\omega-B]$ give $\BB(\omega)\ge(1-\frac1a)^2(\omega-2B)$, so $\cost(\omega)\ge\nu(p)(1-\frac1a)^2(\omega-2B)$. For a free sum $\omega'\in[2aB,a]$ we have $\RR(\omega')\le\frac{2B}a+\frac{\omega'-2B}{a^2}\le(1-\frac1a)^2(\omega'-2B)\le\BB(\omega')$, so $\cost(\omega')\ge\RR(\omega')\ge\frac2a(1-\frac1a)\int_0^B\mu(\omega'-y)\one[\omega'-y\ge2aB]\dd y$ by~\ref{I5}. Integrating both and substituting $p=\omega'-y$,
+\[
+\int_{2B}^1\cost+\int_{2aB}^a\cost\ge\frac1a\Bigl(1-\frac1a\Bigr)\int_{2aB}^a\Bigl[\nu(p)\Bigl(1-\frac1a\Bigr)\Bigl(\frac pa-2B\Bigr)+2\mu(p)\min(B,a-p)\Bigr]\dd p .
+\]
+For $p\le a-\delta$ we have $2\min(B,a-p)\ge2\delta\ge(1-\frac1a)(\frac pa-2B)$, so this is at least
+\[
+H:=\Bigl(1-\frac1a\Bigr)^2\int_{2B}^{1-\delta/a}(\omega-2B)\dd\omega=2\delta^2\Bigl(1-\frac1a\Bigr)^2\Bigl(1-\frac1{2a}\Bigr)^2 .
+\]
+Put $H=0$ if $B\ge\frac12$. The ranges in (i)--(iii) are disjoint because $2B/a<B$ and $1<2aB$. Adding, with
+\[
+\Phi(\nu)=\frac1{a^2}\int_0^B(1-\nu(t))\,t\dd t+\frac2a\int_0^B\nu(t)(B-t)\dd t,
+\]
+we obtain
+\begin{equation}\label{eq:T-mid}
+J\ge\Phi(\nu)-\frac{2B}{a^2}n_0-\frac{2m^2}{a^2}+\frac{R_2}{a^2}(B-2n_1-2m)+H .
+\end{equation}
+
+\emph{Too many blue multiples.} If $m>B/4$, then $\Phi(\nu)\ge\frac2a\cdot\frac{m^2}2$ by the bathtub principle, and the negative terms in~\eqref{eq:T-mid} total at most $8B^2/a^2$. So $J\ge B^2/(16a)-8B^2/a^2\ge B^2/(32a)$ and $f\ge aB^2/4>1$.
+
+\emph{Main case $m\le B/4$.} Then $B-2n_1-2m\ge0$. Let $g(t)=\frac2a(B-t)-\frac t{a^2}$, which vanishes at $t^*=2aB/(2a+1)$, and put $\nu^*=\one_{(t^*,B]}$ and $m^*=B-t^*=B/(2a+1)$. Since $\Phi(\nu)=\int_0^Bt/a^2+\int_0^Bg\nu$,
+\[
+\Phi(\nu)=\Phi(\nu^*)+\int_0^B|g|\,|\nu-\nu^*|,\qquad \Phi(\nu^*)=\int_0^B\min\Bigl(\frac t{a^2},\frac2a(B-t)\Bigr)\dd t=\frac{B^2}{a(2a+1)} .
+\]
+Here $|g(t)|=(2a+1)|t-t^*|/a^2$. On $[0,B/a]$, where $\nu^*=0$ and $|g|\ge|g(B/a)|$, the excess is at least $n_0(2a+1)(t^*-B/a)/a^2$. On $(B/a,B]$, where $\nu$ has mass $m'=m-n_0$, the bathtub principle gives at least $(2a+1)(m'-m^*)^2/(2a^2)$. With $u=m'-m^*$ this yields $a^2\bigl(J-\frac{B^2}{a(2a+1)}-H\bigr)\ge G$, where
+\[
+G=n_0B\Bigl(2a-4-\frac1a\Bigr)+\Bigl(a+\frac12\Bigr)u^2-2(n_0+m^*+u)^2 .
+\]
+Since $n_0\le B/a$ and $m^*+u=m'\le B/4$, we have $G-G|_{n_0=0}=n_0\bigl[B(2a-4-\frac1a)-2n_0-4(m^*+u)\bigr]\ge0$. Moreover $G|_{n_0=0}=(a-\frac32)u^2-4m^*u-2m^{*2}\ge-2m^{*2}\bigl(1+\frac2{a-3/2}\bigr)$. Hence
+\[
+f\ge\frac{8aB^2}{2a+1}(1-\kappa_a)+8a^2H .
+\]
+
+\emph{Conclusion.} If $B\ge\frac12$ then $f\ge\frac{2a}{2a+1}(1-\kappa_a)$. If $B=\frac12-\delta$, put $c=\frac{2a}{2a+1}(1-\kappa_a)\le1$ and $h=16a^2(1-\frac1a)^2(1-\frac1{2a})^2$. Then $f\ge c(1-2\delta)^2+h\delta^2\ge ch/(4c+h)\ge c-4/h$. This is the first inequality. The second follows from $\frac{2a}{2a+1}\ge1-\frac1{2a}+\frac{0.2499}{a^2}$, $\kappa_a\le\frac{1.0003}{a^2}$ and $\frac4h\le\frac{0.2501}{a^2}$ for $a\ge8192$. Finally, $8a^3/D(a)<1-\frac1{2a}+\frac1{2a^2}$ because $D(a)\bigl(1-\frac1{2a}+\frac1{2a^2}\bigr)=8a^3+4-\frac3{2a}+\frac1{2a^2}$.
+\end{proof}
+
+\emph{Checks.} The lower bound of Proposition~\ref{prop:threshold} is formalised as \texttt{Asym.threshold\_second\_order} (and \texttt{threshold\_second\_order\_blue} for the swapped orientation). Proposition~\ref{prop:shift} is \texttt{J\_shift} and \texttt{J\_shift\_opt}, the two-sided bound and the limit are \texttt{JminThr\_bounds} and \texttt{JminThr\_second\_order}, and the bound for $\Jmin$ is \texttt{Jmin\_upper\_second}; see Section~\ref{sec:lean}. Only the value $J(g^*)=a/D(a)$ is not formalised. Independently, inequality~\eqref{eq:T-mid}, the main-case bound and the final bound were checked in exact rational arithmetic on $10698$ threshold triples with $a\in\{8,16,32,64\}$. These were random step functions $\mu$ and $\rho$, some with fractional values, and perturbations of $g^*$. No violation occurred. At $g^*$ the slack $8a^2(J-\text{right side of \eqref{eq:T-mid}})$ is about $0.7/a^2$, so the bound is sharp to second order.
+
+\emph{General triples.} A direct extension would replace an arbitrary $q$ by a threshold function at a cost $o(a^{-3})$ in $J$. Lemma~\ref{lem:stability} only gives $L^1$ distance $O(1/a)$ to a threshold function, which is not enough. Defects deep inside a block cost an amount proportional to their mass, so the difficulty is a blurred boundary near $B$. In exact computations, replacing $q$ near $B^*$ by $\frac12$ or by alternating colours on a window of half-width $w\in\{\frac1{4a^3},\frac1{4a^2},\frac1{4a}\}$, and then re-optimising $A^*$, always made $g^*$ worse, by about $w^2$ in $J$ ($a=16,64,256$). Section~\ref{sec:general} explains this and avoids the reduction altogether.
+
+\section{The second-order term for all colourings}\label{sec:general}
+
+The obstacle described at the end of Section~\ref{sec:second} disappears if the threshold is measured at the right place. Call $\gamma>0$ a \emph{balanced point} if $Q(2\gamma)=\gamma$, that is, if $[0,2\gamma]$ carries red mass exactly $\gamma$ for the density $r$. At a balanced point the half-square bound of Section~\ref{sec:stability} becomes an identity (Lemma~\ref{lem:balanced}) in which every defect of $r$ in $[0,2\gamma]$ pays exactly twice its distance to $\gamma$. A blurred boundary of half-width $w$, for instance, pays about $w^2$, in agreement with the computations quoted above. No reduction to threshold triples is needed, and stability is used only once, at the largest scale.
+
+\begin{theorem}\label{thm:G}
+For every real $a\ge32768$ and every colouring triple,
+\[
+8a^2J\;\ge\;1-\frac1{2a}-\frac1{a^3}.
+\]
+Consequently $1-\frac1{2a}-\frac1{a^3}\le8a^2\Jmin(a)\le1-\frac1{2a+5}$, and $\lim_{a\to\infty}a\bigl(1-8a^2\Jmin(a)\bigr)=\frac12$.
+\end{theorem}
+
+The upper bound for $\Jmin$ is Proposition~\ref{prop:shift}. By Corollary~\ref{cor:low} the theorem holds for every $a\ge64$. For $a\ge65536$ the theorem improves the lower bound $1-800/a$ of Theorem~\ref{thm:continuum}, and it extends Proposition~\ref{prop:threshold} to all triples. The proof gives slightly more. Put
+\[
+C_a=\frac{2a}{2a+1},\qquad h_a=\Bigl(1-\frac2a\Bigr)\Bigl(1-\frac1{2a}\Bigr)^2,\qquad H_a=16a^2h_a=\frac{4(a-2)(2a-1)^2}{a}.
+\]
+Then $8a^2J\ge\min_{\delta}\bigl[C_a(1-2\delta)^2+H_a\delta^2\bigr]=C_aH_a/(4C_a+H_a)=1-\frac1{2a}-\frac5{8a^3}-O(a^{-4})$. The value of the minimum follows from the identity
+\[
+\bigl(C(1-2\delta)^2+H\delta^2\bigr)(4C+H)=\bigl((4C+H)\delta-2C\bigr)^2+CH,
+\]
+and with $T_a=1-\frac1{2a}-\frac1{a^3}$ the inequality $C_aH_a/(4C_a+H_a)\ge T_a$ is equivalent to
+\[
+(C_a-T_a)H_a-4C_aT_a=\frac{12a^4-62a^3+28a^2+20a-8}{a^4(2a+1)}\ge0,
+\]
+which holds for $a\ge12$.
+
+\subsection*{Notation}
+In this section we fix a colouring triple and write $\nu=1-\mu$, $P(\omega)=2Q(\omega)-\omega$ (so $P=\RR-\BB$ by~\ref{I1}), $\negp{x}=\max(-x,0)$, and
+\[
+\beta(x)=\Blue_r([0,x])=x-Q(x),\qquad \beta_q(x)=\Bigl(1-\frac1a\Bigr)\Blue_q([0,x]),\qquad N(x)=\int_0^x\nu .
+\]
+Since $1-r=\nu/a+(1-\frac1a)(1-q)$, we have $\beta=N/a+\beta_q$. For $0\le Y\le a/2$ and $\omega\in[Y,2Y]$, the pairs $(\xi,\omega-\xi)$ with $\xi<\omega-Y$, together with their reflections, are the \emph{outer pairs} at $\omega$: one of their entries exceeds $Y$. Put
+\[
+\RR^e_Y(\omega)=2\int_0^{\omega-Y}r(\xi)\,r(\omega-\xi)\dd\xi,\qquad \BB^e_Y(\omega)=2\int_0^{\omega-Y}(1-r(\xi))(1-r(\omega-\xi))\dd\xi .
+\]
+
+\subsection*{Three tools}
+
+\begin{lemma}[Exact splitting]\label{lem:split}
+For $0\le u\le v\le1$,
+\[
+J\ge E_a(r)+\int_0^u\mu(a\omega)\,\pos{P(\omega)}\dd\omega+\int_v^1\nu(a\omega)\,\negp{P(\omega)}\dd\omega,\qquad E_a(r)=\int_0^a\min(\RR,\BB).
+\]
+\end{lemma}
+
+\begin{proof}
+For $c\in[0,1]$ and real $x,y$ we have $cx+(1-c)y=\min(x,y)+c\,\pos{x-y}+(1-c)\negp{x-y}$. Apply this with $x=\RR(\omega)$, $y=\BB(\omega)$ and $c=c(\omega)$, and drop the nonnegative terms outside the two windows.
+\end{proof}
+
+\begin{lemma}[Half-square with outer pairs]\label{lem:halfext}
+Let $0\le Y\le a/2$ and $K=P(Y)$. Then
+\[
+E_{2Y}(r)\ge Q(Y)^2-\int_0^Y\pos{P}-\int_0^Y\pos{K-P}+\int_Y^{2Y}\min(\RR^e_Y,\BB^e_Y).
+\]
+\end{lemma}
+
+\begin{proof}
+This is Step~1 of Section~\ref{sec:stability} for the density $r$, except that the outer pairs are kept: for $\omega\in[Y,2Y]$ we have $\RR=\RR^h+\RR^e_Y$ and $\BB=\BB^h+\BB^e_Y$, and $\min(x+y,u+v)\ge\min(x,u)+\min(y,v)$.
+\end{proof}
+
+\begin{lemma}[Balanced identity]\label{lem:balanced}
+Let $\gamma$ be a balanced point with $2\gamma\le Y$, let $K=P(Y)$, and assume $P\ge K$ on $[0,2\gamma]$. Put $G=Q(Y)-\gamma$ and
+\[
+\mathrm{Lin}_\gamma=2\int_0^\gamma(1-r(s))(\gamma-s)\dd s+2\int_\gamma^{2\gamma}r(s)(s-\gamma)\dd s .
+\]
+Then
+\[
+Q(Y)^2-\int_0^Y\pos{P}-\int_0^Y\pos{K-P}=\mathrm{Lin}_\gamma+2\gamma G+G^2-\int_0^{2\gamma}\negp{P}-\int_{2\gamma}^Y\pos{P}-\int_{2\gamma}^Y\pos{K-P}.
+\]
+\end{lemma}
+
+\begin{proof}
+On $[0,2\gamma]$ write $P=P_0+2\Theta$ with $P_0(t)=\gamma-|t-\gamma|$ and $\Theta(t)=Q(t)-\min(t,\gamma)$. There $\pos{P}=P+\negp{P}$ and, by assumption, $\pos{K-P}=0$. Since $\int_0^{2\gamma}P_0=\gamma^2$,
+\[
+\int_0^Y\pos{P}+\int_0^Y\pos{K-P}=\gamma^2+2\int_0^{2\gamma}\Theta+\int_0^{2\gamma}\negp{P}+\int_{2\gamma}^Y\pos{P}+\int_{2\gamma}^Y\pos{K-P}.
+\]
+For $t\le\gamma$ we have $\Theta(t)=-\int_0^t(1-r)$, and for $\gamma\le t\le2\gamma$ we have $\Theta(t)=-\int_t^{2\gamma}r$ because $Q(2\gamma)=\gamma$. By Fubini, $-2\int_0^{2\gamma}\Theta=\mathrm{Lin}_\gamma$. Subtracting from $Q(Y)^2=(\gamma+G)^2$ gives the claim.
+\end{proof}
+
+So, measured from a balanced point, blue mass below $\gamma$ and red mass above it pay exactly twice their distance to $\gamma$. Interactions between defects enter only through $\negp{P}$. On $[0,2\gamma]$ this vanishes unless more than half of some interval $[0,t]$ is blue, or more than half of some interval $[t,2\gamma]$ is red. Such defects are far from $\gamma$, so their linear cost is large.
+
+\subsection*{The main inequality}
+
+\begin{proposition}\label{prop:Gprime}
+Let $a\ge12$, $Y=a/2$, and let $\gamma$ be a balanced point. Put $G=Q(Y)-\gamma$ and $\sigma=(1-\frac1a)\Red_q([2\gamma,Y])$, and assume
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item $\gamma\ge\frac25$ and $4\gamma+2G\le Y$;
+\item $\beta(\gamma)\le\gamma/8$;
+\item $\sigma\le\gamma/8$.
+\end{enumerate}
+Let $W_1=\int_{\min(2\gamma,1)}^1\nu(a\omega)\negp{P(\omega)}\dd\omega$ and $\mathrm{Ext}=\int_Y^{2Y}\min(\RR^e_Y,\BB^e_Y)$. Then
+\begin{equation}\label{eq:Gprime}
+J\ge\frac{\gamma^2}{a(2a+1)}+W_1+\mathrm{Ext}+\frac\gamma3\,\beta_q\Bigl(\frac\gamma2\Bigr)+\gamma\sigma .
+\end{equation}
+In particular $J\ge\gamma^2/(a(2a+1))$. If moreover $\gamma<\frac12$, $\delta=\frac12-\gamma\le\gamma/12$ and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$, then
+\[
+J\ge\frac{\gamma^2}{a(2a+1)}+2h_a\delta^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:split} with $u=\gamma/a$ and $v=\min(2\gamma,1)$, then Lemma~\ref{lem:halfext} (note $E_a(r)=E_{2Y}(r)$), then Lemma~\ref{lem:balanced}. The last one applies: $2\gamma\le Y$ by~(i), and $K=2\gamma+2G-Y\le-2\gamma\le P$ on $[0,2\gamma]$. With $W_0=\int_0^{\gamma/a}\mu(a\omega)\pos{P(\omega)}\dd\omega$ we get
+\begin{equation}\label{eq:Gstart}
+J\ge\mathrm{Lin}_\gamma+\Bigl[2\gamma G+G^2-\int_{2\gamma}^Y\pos{P}-\int_{2\gamma}^Y\pos{K-P}\Bigr]-\int_0^{2\gamma}\negp{P}+W_0+W_1+\mathrm{Ext}.
+\end{equation}
+
+\emph{(a) The linear cost.} Since $1-r=\nu/a+(1-\frac1a)(1-q)$, Fubini gives $\mathrm{Lin}_\gamma=L_1+L_2+L_3$ with
+\[
+L_1=\frac2a\int_0^\gamma\nu(s)(\gamma-s)\dd s,\qquad L_2=2\int_0^\gamma\beta_q(x)\dd x,\qquad L_3=2\int_\gamma^{2\gamma}r(s)(s-\gamma)\dd s .
+\]
+
+\emph{(b) Tiny sums.} For every $\omega$ we have $P(\omega)=\omega-2\beta(\omega)$, so $\pos{P}\ge\omega-2\beta(\gamma/a)$ on $[0,\gamma/a]$. Substituting $t=a\omega$,
+\[
+W_0\ge\frac1{a^2}\int_0^\gamma\mu(t)\,t\dd t-E_1,\qquad E_1=\frac{2\gamma}a\,\beta\Bigl(\frac\gamma a\Bigr).
+\]
+The sum $\Phi_0=\frac1{a^2}\int_0^\gamma\mu(t)\,t\dd t+L_1$ is the quantity $\Phi(\nu)$ of the proof of Proposition~\ref{prop:threshold} with $B$ replaced by $\gamma$. Hence, with $\psi(t)=\frac2a(\gamma-t)-\frac t{a^2}$, $t^*=2a\gamma/(2a+1)$ and $\nu^*=\one_{(t^*,\gamma]}$,
+\[
+\Phi_0=\frac{\gamma^2}{a(2a+1)}+\int_0^\gamma|\psi|\,|\nu-\nu^*| .
+\]
+
+\emph{(c) The negative parts.} Let $T=2\beta(\gamma)\le\gamma/4$. On $[0,\gamma]$, $\negp{P(t)}>0$ forces $t<2\beta(t)\le T$, and then $\negp{P(t)}\le2\beta(T)$; hence $E_2:=\int_0^\gamma\negp{P}\le2T\beta(T)$. On $[\gamma,2\gamma]$ the balance gives $P(t)=(2\gamma-t)-2\varrho(t)$ with $\varrho(t)=\int_t^{2\gamma}r\le\varrho(\gamma)=\beta(\gamma)$. So $\negp{P(t)}>0$ forces $t>2\gamma-T$, and $E_3:=\int_\gamma^{2\gamma}\negp{P}\le2T\varrho(2\gamma-T)$.
+
+\emph{(d) Far red mass.} For $t\in[2\gamma,Y]$ we have $Q(t)-\gamma=\int_{2\gamma}^tr\le\frac{t-2\gamma}a+\sigma$ by~\ref{I0}. So $P(t)\le2\sigma-(1-\frac2a)(t-2\gamma)$ and, similarly, $K-P(t)\le2\sigma-(1-\frac2a)(Y-t)$. Each of the two positive parts therefore integrates to at most $2\sigma^2/(1-\frac2a)$. Since $G\ge\sigma$, and $4\sigma/(1-\frac2a)\le\gamma$ by~(iii),
+\[
+2\gamma G+G^2-\int_{2\gamma}^Y\pos{P}-\int_{2\gamma}^Y\pos{K-P}\ge2\gamma\sigma-\frac{4\sigma^2}{1-2/a}\ge\gamma\sigma .
+\]
+
+\emph{(e) Absorption.} Each error term is paid by the linear cost, or by the excess in~(b), of the defect that causes it.
+\begin{itemize}[leftmargin=2em]
+\item \emph{Blue non-multiples.} The $\beta_q$-parts of $E_1$ and $E_2$ total at most $(\frac{2\gamma}a+2T)\beta_q(\frac\gamma2)\le\frac{2\gamma}3\beta_q(\frac\gamma2)$, because $\beta_q$ is nondecreasing and $a\ge12$. Also $L_2\ge\gamma\beta_q(\frac\gamma2)$, so $L_2$ pays them and leaves $\frac\gamma3\beta_q(\frac\gamma2)$.
+\item \emph{Blue multiples near $0$.} The $N$-parts of $E_1$ and $E_2$ total at most $(\frac{2\gamma}{a^2}+\frac{2T}a)N(T_1)$ with $T_1=\max(T,\gamma/a)\le\gamma/4\le t^*$. On $[0,T_1]$ we have $\nu^*=0$ and $\psi\ge\psi(T_1)\ge\frac{2\gamma}{a^2}+\frac{2T}a$, so the excess in~(b) pays them.
+\item \emph{Red mass near $2\gamma$.} Since $T\le\gamma/2$, $L_3\ge2(\gamma-T)\varrho(2\gamma-T)\ge E_3$.
+\item \emph{Far red mass.} This is~(d).
+\end{itemize}
+Inserting (a)--(e) into~\eqref{eq:Gstart} gives~\eqref{eq:Gprime}. If $\gamma\ge\frac12$ then $W_1=0$, and all other added terms are nonnegative.
+
+\emph{(f) The half-red deficit.} Let $\gamma<\frac12$ and $\delta=\frac12-\gamma$, and consider $\omega\in[2\gamma,1-\delta/a]$, an interval of length $2\delta-\delta/a$. By~(d), $\negp{P(\omega)}\ge(1-\frac2a)(\omega-2\gamma)-2\sigma$. On the other hand, the multiples $p=a\omega\in[2a\gamma,a-\delta]$ exceed $Y$, and the outer pairs $(\xi,p)$ with $\xi\in[0,\delta]$ have sums in $[2a\gamma,a]$, where $\min(\RR^e_Y,\BB^e_Y)=\RR^e_Y$ by assumption. By Fubini and $r\ge\mu/a$,
+\[
+\mathrm{Ext}\ge\int_{2a\gamma}^a\RR^e_Y\ge2Q(\delta)\int_{2a\gamma}^{a-\delta}r(p)\dd p\ge2Q(\delta)\int_{2\gamma}^{1-\delta/a}\mu(a\omega)\dd\omega,
+\]
+and $Q(\delta)\ge(1-\frac1a)\delta-\beta_q(\delta)$. Since $\mu+\nu=1$,
+\[
+W_1+\mathrm{Ext}\ge\int_{2\gamma}^{1-\delta/a}\min\bigl(\negp{P(\omega)},\,2Q(\delta)\bigr)\dd\omega .
+\]
+On this interval $(1-\frac2a)(\omega-2\gamma)\le(1-\frac2a)(2\delta-\frac\delta a)\le2(1-\frac1a)\delta$. So both entries of the minimum are at least $(1-\frac2a)(\omega-2\gamma)-2\sigma-2\beta_q(\delta)$, and integrating gives
+\[
+W_1+\mathrm{Ext}\ge\Bigl(1-\frac2a\Bigr)\frac{(2\delta-\delta/a)^2}2-2\bigl(\sigma+\beta_q(\delta)\bigr)\Bigl(2\delta-\frac\delta a\Bigr)=2h_a\delta^2-2\bigl(\sigma+\beta_q(\delta)\bigr)\Bigl(2\delta-\frac\delta a\Bigr).
+\]
+If $\delta\le\gamma/12$, then $2(2\delta-\delta/a)\le\gamma/3$ and $\beta_q(\delta)\le\beta_q(\gamma/2)$. So the subtracted term is at most $\gamma\sigma+\frac\gamma3\beta_q(\frac\gamma2)$, and~\eqref{eq:Gprime} gives the last claim.
+\end{proof}
+
+\subsection*{Far red mass}
+
+\begin{lemma}\label{lem:farred}
+Let $a\ge200$, $Y=a/2$, and let $\frac25\le\gamma\le\frac12$ with $\beta(\gamma)\le\gamma/8$, $Q(Y)\le\gamma+1$ and $E_a(r)\le1$. Then $Q(a)-Q(Y)\le a/8$, and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$.
+\end{lemma}
+
+\begin{proof}
+For $\omega\in[Y+1,a-6]$ put $L(\omega)=2\bigl(Q(\omega)-Q(\omega-\gamma)-\beta(\gamma)\bigr)$. By~\ref{I5} with $b=\gamma$ and $r(\xi)r(\omega-\xi)\ge r(\xi)+r(\omega-\xi)-1$, we get $\RR(\omega)\ge L(\omega)$. Counting only the pairs in $[\omega-Y,Y]^2$, as in~\ref{I4}, gives $\BB(\omega)\ge(a-\omega)-2Q(Y)\ge6-2(\gamma+1)\ge3\ge L(\omega)$. Hence, with $u=Y+1$, $w=a-6$ and $R_{\mathrm{far}}=Q(a)-Q(Y)$,
+\[
+1\ge E_a(r)\ge\int_u^wL=2\int_{w-\gamma}^wQ-2\int_{u-\gamma}^uQ-2(w-u)\beta(\gamma)\ge2\gamma\bigl(Q(w-\gamma)-Q(u)\bigr)-\frac{a\gamma}8 .
+\]
+As $Q$ is $1$-Lipschitz, $Q(w-\gamma)-Q(u)\ge R_{\mathrm{far}}-7-\gamma$. So $R_{\mathrm{far}}\le\frac a{16}+7+\gamma+\frac1{2\gamma}\le\frac a8$.
+
+Now let $\omega'\in[2a\gamma,a]$, so that $\omega'-Y\ge\frac{3a}{10}$. Then $\RR^e_Y(\omega')\le2Q(\omega'-Y)\le2Q(Y)\le2\gamma+2$. Since $(1-r(\xi))(1-r(\omega'-\xi))\ge1-r(\xi)-r(\omega'-\xi)$,
+\[
+\BB^e_Y(\omega')\ge2\bigl[(\omega'-Y)-Q(Y)-R_{\mathrm{far}}\bigr]\ge2\Bigl[\frac{3a}{10}-\gamma-1-\frac a8\Bigr]\ge2\gamma+2.\qedhere
+\]
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:G}}
+Let $a\ge32768$. We show $8a^2J\ge C_aH_a/(4C_a+H_a)$, which suffices by the computation after the theorem. If $J\ge1/(8a^2)$ this holds because $C_aH_a/(4C_a+H_a)<C_a<1$. So assume $J<1/(8a^2)$.
+
+\emph{Step 1: stability at one scale.} By~\ref{I3}, $E_a(q)\le2J<1/(4a^2)$. Lemma~\ref{lem:stability} with $X=a$ and $\varepsilon=2/a^2$ shows that $q|_{[0,a/2]}$ is within $L^1$ distance $2/a$ of a threshold function. After the swap~\ref{I6} if necessary,
+\[
+\Blue_q([0,b])+\Red_q([b,a/2])\le\frac2a\qquad\text{for some }b\in[0,a/2].
+\]
+
+\emph{Step 2: far thresholds.} If $b\ge a/16$, Lemma~\ref{lem:R} with $L=a/16$ applies, because $\Blue_q([0,L])\le\frac2a\le\frac L{32}$ and $\Blue_q([0,\frac1{16}])\le\frac2a\le\frac1{1024}$. It gives $J\ge1/16384\ge1/(8a^2)$. If $b<\frac1{2048}$, Lemma~\ref{lem:R} applies in the same way to the swapped triple, since $\Red_q([0,a/16])\le b+\frac2a$. If $\frac1{2048}\le b\le\frac12-\frac{15}a$, apply Lemma~\ref{lem:H} with $e=3/a$. By~\ref{I0}, $\Blue_r([0,b])\le\frac ba+\frac2a\le e$ and $\Red_r([b,1])\le\frac1a+\frac2a=e$. Moreover $\vartheta\ge\frac{12}a=4e$ and $\Lambda\ge\frac{17}a$, so $J\ge\min(72,102)/a^2>1/(8a^2)$. Each case contradicts $J<1/(8a^2)$.
+
+\emph{Step 3: a balanced point.} Now $\frac12-\frac{15}a<b<\frac a{16}$. Let $\varphi(t)=Q(2t)-t$, which is continuous, and $\kappa=(b+4)/(a-2)$; then $2\kappa\le b$. Since $\Blue_q([0,b])\le2/a$, we have $Q(b)\ge b-\frac{b+2}a$, so $\varphi(b-\kappa)\ge Q(b)-b+\kappa\ge\kappa-\frac{b+2}a\ge0$. Since $\Red_q([b,a/2])\le2/a$ and $Q(b)\le b$, we have $Q(2b+2\kappa)\le b+\frac{b+2\kappa}a+\frac2a$, so $\varphi(b+\kappa)\le\frac{b+2+2\kappa}a-\kappa=-\frac2a$. By the intermediate value theorem there is a balanced point $\gamma\in[b-\kappa,b+\kappa]$.
+
+\emph{Step 4: the hypotheses of Proposition~\ref{prop:Gprime}.} We have $\gamma\ge b-\kappa\ge\frac25$ and $2\gamma\ge b$. Hence $\sigma\le\Red_q([b,a/2])\le\frac2a\le\frac\gamma8$. Also $G=\int_{2\gamma}^Yr\le\frac12+\frac2a\le1$, so $4\gamma+2G\le4(b+\kappa)+2\le Y$. Further $\beta(\gamma)\le\frac\gamma a+\Blue_q([0,\gamma])\le\frac\gamma a+\frac2a+\kappa\le\frac\gamma8$. If $\gamma<\frac12$, then $\delta=\frac12-\gamma<\frac{15}a+\kappa\le\frac{20}a\le\frac\gamma{12}$. Moreover $E_a(r)\le J\le1$ by~\ref{I2}, and $Q(Y)=\gamma+G\le\gamma+1$, so Lemma~\ref{lem:farred} gives $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$.
+
+\emph{Step 5: conclusion.} If $\gamma\ge\frac12$, Proposition~\ref{prop:Gprime} gives $8a^2J\ge8a\gamma^2/(2a+1)\ge C_a$. If $\gamma=\frac12-\delta<\frac12$, it gives $8a^2J\ge C_a(1-2\delta)^2+H_a\delta^2$, since $8a^2\gamma^2/(a(2a+1))=C_a(1-2\delta)^2$ and $16a^2h_a=H_a$. In both cases $8a^2J\ge C_aH_a/(4C_a+H_a)$.\qed
+
+\begin{remark}
+The minimum over $\delta$ is attained at $\delta=2C_a/(4C_a+H_a)=\frac1{8a^2}+O(a^{-3})$. The conjectured optimum $g^*$ has its balanced point at $\gamma=(4a^3+2a^2-2a)/D(a)$, that is, at $\delta=(2a+1)/(2D(a))=\frac1{8a^2}+O(a^{-3})$ as well. The lower bound $1-\frac1{2a}-\frac5{8a^3}-\dotsb$ and the conjectured value $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\dotsb$ still differ at order $a^{-2}$; Section~\ref{sec:third} closes this gap.
+\end{remark}
+
+\emph{Checks.} Theorem~\ref{thm:G} is formalised as \texttt{Asym.J\_second\_order}, with the discrete form \texttt{Asym.Mmin\_lower\_second}; see Section~\ref{sec:lean}. Independently, the identity behind Lemma~\ref{lem:split} and the identity of Lemma~\ref{lem:balanced} were checked in exact rational arithmetic on step-function triples; they hold exactly. Every step of a slightly sharper version of Proposition~\ref{prop:Gprime} was checked in the same way, for about $150$ triples for each $a\in\{8,16,32\}$; it evaluates the geometric part of~(f) exactly and replaces $h_a$ by $\tilde h_a=(1-\frac2a)\cdot2a(a-1)/(2a^2-a-2)>h_a$. The final bound $J\ge\gamma^2/(a(2a+1))+2\tilde h_a\pos{\frac12-\gamma}^2$ was checked on $400$ triples for each $a\in\{8,16,32,64\}$. These were $g^*$ and its perturbations, blurred boundaries, defects of the non-multiples near and far from the threshold, blue mass near $0$, red multiples near $2\gamma$, red mass in $(a/2,a]$, and fractional values. No violation occurred. The smallest slack $8a^2(J-\text{bound})$ was $7.6\cdot10^{-3}$, $1.9\cdot10^{-3}$, $4.9\cdot10^{-4}$ and $1.2\cdot10^{-4}$, decreasing like $a^{-2}$.
+
+\section{The third-order term}\label{sec:third}
+
+Two small changes to the proof of Theorem~\ref{thm:G} give the next term.
+
+\begin{theorem}\label{thm:G3}
+For every real $a\ge32768$ and every colouring triple,
+\[
+8a^2J\;\ge\;1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}.
+\]
+\end{theorem}
+
+\begin{proposition}\label{prop:two}
+Let $a\ge2$, $D'=4a^2+2a-1$, $A=2a^2/D'$ and $B=(2a^2+a)/D'$. The triple $\mu=\one_{(-\infty,A)}$, $q=\one_{(-\infty,B)}$, $\rho=1$ has $J=1/(2D')$, that is, $8a^2J=4a^2/(4a^2+2a-1)$.
+\end{proposition}
+
+\begin{corollary}\label{cor:third}
+For every real $a\ge32768$,
+\[
+1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\;\le\;8a^2\Jmin(a)\;\le\;\frac{4a^2}{4a^2+2a-1},
+\]
+hence $\lim_{a\to\infty}a^2\bigl(8a^2\Jmin(a)-1+\frac1{2a}\bigr)=\frac12$.
+\end{corollary}
+
+By Corollary~\ref{cor:low}, Theorem~\ref{thm:G3} and Corollary~\ref{cor:third} hold for every $a\ge64$.
+
+Since $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\frac1{2a^3}+\dotsb$ and $4a^2/(4a^2+2a-1)=1-\frac1{2a}+\frac1{2a^2}-\frac3{8a^3}+\dotsb$, the corollary confirms the conjectured value up to the third term. The triple of Proposition~\ref{prop:two} is simpler than $g^*$: it has no red multiples near $a$. In fact $J(g^*)=1/(8a^2+4a-2+1/a)$, so the two differ only at the next order.
+
+\begin{proof}[Proof of Proposition~\ref{prop:two}]
+Here $r=1$ on $(-\infty,A)$, $r=1-\frac1a$ on $[A,B)$ and $r=0$ on $[B,\infty)$. Note that $B-A=a/D'$, $1-A-B=(a-1)/D'$, $2B-1=1/D'$ and $2B\le a$. We compute $\cost(\omega)$ on the following ranges.
+\begin{itemize}[leftmargin=2em]
+\item $\omega\le A/a$: the sum is coupled and red, and $\RR(\omega)=\omega$.
+\item $A/a<\omega\le1$: the sum is coupled and blue, so $\cost=\BB$. For $\omega\le2A$ we have $\BB(\omega)=0$, because one summand lies below $A$. For $2A\le\omega\le A+B$, both entries of a blue pair lie in $[A,B)$, so $\BB(\omega)=(\omega-2A)/a^2$. For $A+B\le\omega\le1$, splitting the pairs at $\omega-B$ and $B$ gives $\BB(\omega)=\frac2a(\omega-A-B)+(2B-\omega)/a^2$.
+\item $1<\omega\le2B$: the sum is free and red, and both entries of a red pair lie in $[A,B)$, so $\RR(\omega)=(1-\frac1a)^2(2B-\omega)$.
+\item $\omega>2B$: $\RR(\omega)=0$.
+\end{itemize}
+Integrating,
+\[
+J=\frac{A^2}{2a^2}+\frac{(B-A)^2}{2a^2}+\frac{(1-A-B)^2}{a}+\frac{(B-A)^2-(2B-1)^2}{2a^2}+\Bigl(1-\frac1a\Bigr)^2\frac{(2B-1)^2}2 ,
+\]
+and inserting the values above gives $1/(2D')$.
+\end{proof}
+
+\subsection*{The source of the third term}
+At a balanced point the red mass of $r$ above $\gamma$ equals its blue mass below $\gamma$: $\int_\gamma^{2\gamma}r=Q(2\gamma)-Q(\gamma)=\beta(\gamma)$. The trade-off behind Lemma~\ref{lem:C} makes the multiples in $(t^*,\gamma]$ blue. This is a blue mass $N(\gamma)/a\approx1/(4a^2)$, so an equal red mass lies above $\gamma$. Its linear cost in $\mathrm{Lin}_\gamma$ is at least its square, about $1/(16a^4)$, which is $1/(2a^2)$ after multiplication by $8a^2$. The proof of Proposition~\ref{prop:Gprime} used this part of $\mathrm{Lin}_\gamma$ only to pay $E_3$. For $g^*$ the red mass above $\gamma$ consists of the non-multiples in $[\gamma,B^*)$, and Theorem~\ref{thm:G} misses exactly its cost: after multiplication by $8a^2$, the slack of Theorem~\ref{thm:G} at $g^*$ is about $0.5/a^2$.
+
+\begin{lemma}[Red mass above a balanced point]\label{lem:redabove}
+Let $\gamma>0$ be a balanced point with $\beta=\beta(\gamma)\le\gamma/8$, and let $T=2\beta$. Then
+\[
+2T\bigl(\gamma-Q(2\gamma-T)\bigr)+\beta^2\;\le\;2\int_\gamma^{2\gamma}r(s)(s-\gamma)\dd s .
+\]
+\end{lemma}
+
+\begin{proof}
+The red mass of $[\gamma,2\gamma]$ is $\beta$. Let $m=\gamma-Q(2\gamma-T)$ be the part in $[2\gamma-T,2\gamma]$. The rest, $M=\beta-m\le\gamma-T$, lies in $[\gamma,2\gamma-T]$. Since $r\le1$ we have $r(s)(s-\gamma)\ge Mr(s)-\pos{M-(s-\gamma)}$, so this part contributes at least $2M^2-M^2=M^2$ to the right side. The part $m$ is at distance at least $\gamma-T$ from $\gamma$ and contributes at least $2(\gamma-T)m$. Finally $(\beta-m)^2+2(\gamma-T)m-2Tm-\beta^2=m(m+2\gamma-10\beta)\ge0$.
+\end{proof}
+
+The first term on the left is the bound for $E_3$ in step~(c) of the proof of Proposition~\ref{prop:Gprime}. So after paying $E_3$, the red mass above $\gamma$ still pays $\beta^2\ge(N(\gamma)/a)^2$.
+
+\begin{lemma}[The trade-off with forced red mass]\label{lem:phi3}
+Let $\gamma\ge0$ and $0\le T_1\le\gamma$, and let $\Phi_0=\frac1{a^2}\int_0^\gamma\mu(t)\,t\dd t+\frac2a\int_0^\gamma\nu(t)(\gamma-t)\dd t$. Then, with $\psi(t)=\frac2a(\gamma-t)-\frac t{a^2}$,
+\[
+\Phi_0+\Bigl(\frac{N(\gamma)}a\Bigr)^2\;\ge\;\frac{\gamma^2(a+1)}{a^2(2a+3)}+\psi(T_1)N(T_1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $u=\gamma/(2a+3)$, $\lambda=2u/a^2$ and $N=N(\gamma)$. Since $(N/a-u/a)^2\ge0$, we have $(N/a)^2\ge\lambda N-u^2/a^2$, so
+\[
+\Phi_0+\Bigl(\frac Na\Bigr)^2\ge\int_0^\gamma\Bigl[\mu(t)\frac t{a^2}+\nu(t)\Bigl(\frac2a(\gamma-t)+\lambda\Bigr)\Bigr]\dd t-\frac{u^2}{a^2}.
+\]
+The integrand is at least $\min\bigl(\frac t{a^2},\frac2a(\gamma-t)+\lambda\bigr)$. The two entries cross at $t=\gamma-u$, and the integral of the minimum is $\gamma^2(a+1)/(a^2(2a+3))+u^2/a^2$. On $[0,T_1]$ the integrand exceeds $t/a^2$ by $\nu(t)(\psi(t)+\lambda)\ge\nu(t)\psi(T_1)$, which gives the second term.
+\end{proof}
+
+\begin{proposition}\label{prop:G3}
+Under the hypotheses of Proposition~\ref{prop:Gprime},
+\[
+J\ge\frac{\gamma^2(a+1)}{a^2(2a+3)}+W_1+\mathrm{Ext}+\frac\gamma3\,\beta_q\Bigl(\frac\gamma2\Bigr)+\gamma\sigma .
+\]
+In particular $J\ge\gamma^2(a+1)/(a^2(2a+3))$. If moreover $\gamma<\frac12$, $\delta=\frac12-\gamma\le\gamma/12$ and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$, then $J\ge\gamma^2(a+1)/(a^2(2a+3))+2h_a\delta^2$.
+\end{proposition}
+
+\begin{proof}
+Repeat the proof of Proposition~\ref{prop:Gprime} with two changes. In step~(e), the red mass near $2\gamma$ is paid by Lemma~\ref{lem:redabove}, which leaves $\beta(\gamma)^2\ge(N(\gamma)/a)^2$ over. This term is added to $\Phi_0$, and Lemma~\ref{lem:phi3} with $T_1=\max(T,\gamma/a)\le\gamma/4$ replaces the formula for $\Phi_0$ in step~(b). Its excess pays the $N$-parts of $E_1$ and $E_2$ as before. Step~(f) is unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G3}]
+Put $T_a=1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}$. If $J\ge1/(8a^2)$ there is nothing to prove, so assume $J<1/(8a^2)$. Steps~1--4 of the proof of Theorem~\ref{thm:G} are unchanged. In Step~5 use Proposition~\ref{prop:G3}. With $\tilde C_a=2(a+1)/(2a+3)$ we get $8a^2J\ge\tilde C_a$ if $\gamma\ge\frac12$, and $8a^2J\ge\tilde C_a(1-2\delta)^2+H_a\delta^2\ge\tilde C_aH_a/(4\tilde C_a+H_a)$ if $\gamma=\frac12-\delta<\frac12$. Finally
+\[
+\tilde C_a-T_a=\frac{a^2+5a+12}{2a^3(2a+3)},\qquad(\tilde C_a-T_a)H_a-4\tilde C_aT_a=\frac{2(6a^4-3a^3-95a^2+106a-24)}{a^4(2a+3)},
+\]
+and both are positive for $a\ge12$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}]
+Repeat the proof of Theorem~\ref{thm:main} with $L_0=T_a/(8a^2)\in[0,\,1/(8a^2)]$, using Theorem~\ref{thm:G3} in place of Theorem~\ref{thm:continuum}.
+\end{proof}
+
+\begin{remark}
+The proof gives $8a^2J\ge\tilde C_aH_a/(4\tilde C_a+H_a)=1-\frac1{2a}+\frac1{2a^2}-\frac{13}{8a^3}-\dotsb$, while $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\frac1{2a^3}+\dotsb$. At that order the red multiples of $g^*$ near $a$ start to matter, and the lower bound discards several costs of order $a^{-5}$. Section~\ref{sec:exact} recovers them.
+\end{remark}
+
+\emph{Checks.} Theorem~\ref{thm:G3}, Corollary~\ref{cor:third} and Theorem~\ref{thm:second} are formalised as \texttt{J\_third\_order}, \texttt{Jmin\_third\_bounds}, \texttt{Jmin\_third\_order} and \texttt{Mmin\_lower\_third}. For Proposition~\ref{prop:two} the formal version proves the upper bound $J\le1/(2D')$, which is all that is used; see Section~\ref{sec:lean}. Independently, in exact rational arithmetic, the value $J=1/(2D')$ was confirmed for $a\in\{8,16,32,64,128\}$. Lemmas~\ref{lem:redabove} and~\ref{lem:phi3} and the main inequality of Proposition~\ref{prop:G3} were checked on about $150$ triples for each $a\in\{8,16,32\}$. The final bound $J\ge\gamma^2(a+1)/(a^2(2a+3))+(1-\frac2a)(2\delta-\frac\delta a)^2/2$ was checked on $2944$ triples satisfying the hypotheses, with $a\in\{8,16,32,64\}$. No violation occurred. The smallest slack $8a^2(J-\text{bound})$ was $0.70/a^3$, $0.99/a^3$, $1.06/a^3$ and $1.09/a^3$, attained near $g^*$.
+
+\section{The exact value for large \texorpdfstring{$a$}{a}}\label{sec:exact}
+
+Three further refinements of the proof of Theorem~\ref{thm:G3} make the lower bound tight at the conjectured extremal colouring.
+
+\begin{theorem}\label{thm:G4}
+For every real $a\ge64$ and every colouring triple,
+\[
+J\;\ge\;\frac a{D(a)},\qquad D(a)=8a^3+4a^2-2a+1 .
+\]
+\end{theorem}
+
+\begin{proposition}\label{prop:gstar}
+Let $a\ge2$, $D=D(a)$, $A^*=4a^3/D$, $B^*=(4a^3+2a^2)/D$ and $T_0=a(1-\frac1D)$. The triple $\mu^*=\one_{(-\infty,A^*)}+\one_{[T_0,\infty)}$, $q^*=\one_{(-\infty,B^*)}$, $\rho=1$ has $J=a/D$.
+\end{proposition}
+
+\begin{corollary}\label{cor:exact}
+For every real $a\ge64$ we have $\Jmin(a)=a/D(a)$, that is, $8a^2\Jmin(a)=8a^3/D(a)$. For every integer $a\ge64$ and every integer $n\ge0$,
+\[
+M_a(n)\;\ge\;\frac{n^2}{a^3D(a)}-4n ,
+\]
+and for every integer $a\ge2$ and every integer $n\ge0$,
+\[
+M_a(n)\;\le\;\frac{n^2}{a^3D(a)}+7n .
+\]
+\end{corollary}
+
+The triple of Proposition~\ref{prop:gstar} is the continuum form of the conjectured extremal colouring $g^*$. Theorem~\ref{thm:exact} is Corollary~\ref{cor:exact}, so Conjecture~\ref{conj:D} holds for every integer $a\ge64$.
+
+\subsection*{Where the proof of Theorem~\ref{thm:G3} loses}
+That proof gives $8a^2J\ge1-\frac1{2a}+\frac1{2a^2}-\frac{13}{8a^3}-\dotsb$, while $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\frac1{2a^3}+\dotsb$. At $g^*$ the difference $\frac98a^{-3}$ comes from three places.
+\begin{itemize}[leftmargin=2em]
+\item ($\frac12$) The red mass above $\gamma$ consists of non-multiples, whose density is at most $1-\frac1a$. The bathtub principle at this density gives $L_3\ge\beta^2/(1-\frac1a)$ instead of $\beta^2$.
+\item ($\frac12$) In step~(f) the blue sums in $[2\gamma,1]$ were charged with slope $1-\frac2a$, because the red multiples in $[2\gamma,\omega]$ were counted against $\negp{P(\omega)}$. They can be paid separately by the red-sum term $W_0$, and then the slope is $1$.
+\item ($\frac18$) The red multiples near $a$ (the \emph{red tail} of $g^*$) form outer red pairs with all small red numbers. Counting these pairs over a triangle instead of a rectangle gives the exact slope $2a$.
+\end{itemize}
+
+\subsection*{Three sharper estimates}
+We keep the notation of Section~\ref{sec:general}, and put $k=a/(a-1)$, $M_\mu=\frac1a\int_\gamma^{2\gamma}\mu$ and, with $t_{\mathrm{top}}=\max(2\gamma,1)$, $M_2=\frac1a\int_{2\gamma}^{t_{\mathrm{top}}}\mu$.
+
+\begin{lemma}[$W_0$ on a segment]\label{lem:W0seg}
+For $0\le s\le t$,
+\[
+\int_s^t\mu(a\omega)\pos{P(\omega)}\dd\omega\;\ge\;\bigl(s-2\beta(t)\bigr)\frac1a\int_{as}^{at}\mu .
+\]
+\end{lemma}
+
+\begin{proof}
+On $[s,t]$ we have $\pos{P(\omega)}\ge P(\omega)=\omega-2\beta(\omega)\ge s-2\beta(t)$, since $\beta$ is nondecreasing. Substitute $x=a\omega$.
+\end{proof}
+
+\begin{lemma}[Red mass above a balanced point, with density]\label{lem:redabove5}
+Let $a\ge2$ and let $\gamma>0$ be a balanced point with $\beta=\beta(\gamma)\le\gamma/8$, and put $T=2\beta$. Then
+\[
+2T\bigl(\gamma-Q(2\gamma-T)\bigr)+k\beta^2\;\le\;2\int_\gamma^{2\gamma}r(s)(s-\gamma)\dd s+2k\beta M_\mu .
+\]
+\end{lemma}
+
+\begin{proof}
+The red mass of $[\gamma,2\gamma]$ is $\beta=M_\mu+M_q$ with $M_q=(1-\frac1a)\int_\gamma^{2\gamma}q$. Let $m=\gamma-Q(2\gamma-T)$ be the red mass of $[2\gamma-T,2\gamma]$, and $m_q\le m$ its non-multiple part. The non-multiples in $[\gamma,2\gamma-T]$ have density $(1-\frac1a)q\le1-\frac1a$, so the bathtub principle (applied to $q$) bounds their contribution from below by $k(M_q-m_q)^2$. The mass $m$ is at distance at least $\gamma-T$ from $\gamma$ and contributes at least $2(\gamma-T)m$. Hence the right side is at least $k(M_q-m_q)^2+2(\gamma-T)m+2k\beta M_\mu$. Since $m_q\le m$ and $\gamma-2T\ge kM_q$ (as $k\le2$ and $\beta\le\gamma/8$), we get $k(M_q-m_q)^2+2(\gamma-T)m\ge2Tm+kM_q^2$. Finally $k\beta^2=kM_q^2+kM_\mu(2M_q+M_\mu)\le kM_q^2+2k\beta M_\mu$.
+\end{proof}
+
+\begin{lemma}[The trade-off with forced red mass, with density]\label{lem:phi5}
+Let $a>1$, $\gamma\ge0$ and $0\le T_1\le\gamma$. With $\Phi_0$ and $\psi$ as in Lemma~\ref{lem:phi3},
+\[
+\Phi_0+\frac{N(\gamma)^2}{a(a-1)}\;\ge\;\frac{\gamma^2}{(a+1)(2a-1)}+\psi(T_1)N(T_1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $w=\gamma/((a+1)(2a-1))$ and $\lambda=2w/a$. Then $\frac{N^2}{a(a-1)}-\lambda N+\frac{(a-1)w^2}a=\frac{(N-(a-1)w)^2}{a(a-1)}\ge0$. As in the proof of Lemma~\ref{lem:phi3}, the integrand is at least $\min\bigl(\frac t{a^2},\frac2a(\gamma-t)+\lambda\bigr)$. Now the two entries cross at $t=2a^2w$, because $(a+1)(2a-1)+1=a(2a+1)$, and the integral of the minimum is $\gamma^2/((a+1)(2a-1))+(a-1)w^2/a$. The excess on $[0,T_1]$ is as before.
+\end{proof}
+
+\begin{lemma}[The half-red deficit with exact slopes]\label{lem:H5}
+Let $a\ge8$, $Y=a/2$, and let $\gamma$ be a balanced point with $\frac25\le\gamma<\frac12$ and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$. Put $W_1=\int_{2\gamma}^1\nu(a\omega)\negp{P(\omega)}\dd\omega$ and $M_2=\frac1a\int_{2\gamma}^1\mu$. Then
+\[
+W_1+\mathrm{Ext}\;\ge\;\frac{a(1-2\gamma)^2}{2a+1}-2(1-2\gamma)\Bigl(M_2+\sigma+\beta\bigl(a(1-2\gamma)\bigr)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Blue sums.} For $\omega\in[2\gamma,1]$ we have $Q(\omega)-\gamma=\int_{2\gamma}^\omega r\le M_2+\sigma$, so $\negp{P(\omega)}\ge(\omega-2\gamma)-2(M_2+\sigma)$.
+
+\emph{Red sums.} For $\omega'\in[2a\gamma,a]$, the pairs $(\omega'-p,p)$ with $p\in[2a\gamma,\omega']$ and their reflections are outer pairs, and $r(p)\ge\mu(p)/a$. So $\RR^e_Y(\omega')\ge\frac2a\int_{2a\gamma}^{\omega'}r(\omega'-p)\mu(p)\dd p$. Since $\min(\RR^e_Y,\BB^e_Y)=\RR^e_Y$ on $[2a\gamma,a]$, Fubini over the triangle $2a\gamma\le p\le\omega'\le a$ gives
+\[
+\mathrm{Ext}\;\ge\;\frac2a\int_{2a\gamma}^a\mu(p)\,Q(a-p)\dd p\;=\;2\int_{2\gamma}^1\mu(a\omega)\,Q\bigl(a(1-\omega)\bigr)\dd\omega,
+\]
+and $Q(a(1-\omega))\ge a(1-\omega)-\beta(a(1-2\gamma))$ for $\omega\ge2\gamma$.
+
+\emph{Combination.} Since $\mu+\nu=1$, the integrand of $W_1+\mathrm{Ext}$ is at least $\min\bigl(\omega-2\gamma,\,2a(1-\omega)\bigr)-2\bigl(M_2+\sigma+\beta(a(1-2\gamma))\bigr)$. The two entries of the minimum cross at $\omega=(2a+2\gamma)/(2a+1)$, and the integral of the minimum over $[2\gamma,1]$ is $a(1-2\gamma)^2/(2a+1)$.
+\end{proof}
+
+The crossing point lies at distance $(1-2\gamma)/(2a+1)$ from $1$. At the balanced point of $g^*$ this distance is $1/D$, the length of the red tail of $g^*$ on the scale of $\omega$.
+
+\subsection*{Case A}
+
+\begin{proposition}\label{prop:G5}
+Let $a\ge12$ and assume the hypotheses of Proposition~\ref{prop:Gprime} and, in addition, $\beta(\gamma)\le\gamma/(5a)$. Then
+\[
+J\ge\frac{\gamma^2}{(a+1)(2a-1)}+W_1+\mathrm{Ext}+\frac\gamma3\beta_q\Bigl(\frac\gamma2\Bigr)+\gamma\sigma+\frac\gamma{2a}N\Bigl(\frac\gamma2\Bigr)+\Bigl(\frac{2\gamma}a-2\beta\Bigl(\frac{t_{\mathrm{top}}}a\Bigr)\Bigr)M_2 .
+\]
+In particular $J\ge\gamma^2/((a+1)(2a-1))$. If moreover $\gamma<\frac12$, $\delta=\frac12-\gamma\le\gamma/(4a)$ and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$, then
+\[
+J\ge\frac{\gamma^2}{(a+1)(2a-1)}+\frac{a(1-2\gamma)^2}{2a+1}.
+\]
+\end{proposition}
+
+\begin{proof}
+Follow the proof of Proposition~\ref{prop:G3}, with these changes. Apply Lemma~\ref{lem:split} with $u=t_{\mathrm{top}}/a$ and $v=\min(2\gamma,1)$, and split $W_0$ at $\gamma/a$ and $2\gamma/a$. The part on $[0,\gamma/a]$ is bounded as in step~(b). By Lemma~\ref{lem:W0seg}, the part on $[\gamma/a,2\gamma/a]$ is at least $(\frac\gamma a-2\beta(\frac{2\gamma}a))M_\mu\ge2k\beta M_\mu$, because $\beta(\frac{2\gamma}a)\le\beta\le\frac\gamma{5a}$ and $k\le\frac32$. The part on $[2\gamma/a,t_{\mathrm{top}}/a]$ is at least $(\frac{2\gamma}a-2\beta(\frac{t_{\mathrm{top}}}a))M_2$. In step~(e), Lemma~\ref{lem:redabove5} pays $E_3$ and leaves $k\beta^2-2k\beta M_\mu$, and $k\beta^2\ge k(N(\gamma)/a)^2=N(\gamma)^2/(a(a-1))$. Lemma~\ref{lem:phi5} with $T_1=\gamma/2$ replaces step~(b). Since $T\le\frac{2\gamma}{5a}$, we have $\psi(\frac\gamma2)=\frac\gamma a-\frac\gamma{2a^2}\ge\frac{2\gamma}{a^2}+\frac{2T}a+\frac\gamma{2a}$ for $a\ge7$. So the excess pays the $N$-parts of $E_1$ and $E_2$ and leaves $\frac\gamma{2a}N(\frac\gamma2)$. The rest is unchanged.
+
+For the last claim use Lemma~\ref{lem:H5}. Here $2(1-2\gamma)=4\delta\le\gamma/a$. Since $\beta(\frac1a)\le\beta\le\frac\gamma{5a}$, the term $2(1-2\gamma)M_2$ is at most $(\frac{2\gamma}a-2\beta(\frac1a))M_2$, and $2(1-2\gamma)\sigma\le\gamma\sigma$. Since $a(1-2\gamma)=2a\delta\le\gamma/2$, we have $\beta(a(1-2\gamma))\le\beta(\frac\gamma2)=N(\frac\gamma2)/a+\beta_q(\frac\gamma2)$. So $2(1-2\gamma)\beta(a(1-2\gamma))\le\frac\gamma{a^2}N(\frac\gamma2)+\frac\gamma a\beta_q(\frac\gamma2)$, which is paid by the remaining terms.
+\end{proof}
+
+\begin{lemma}[The minimum]\label{lem:min5}
+Let $a\ge1$, $p_1=(a+1)(2a-1)$ and $p_2=2a+1$, so that $D(a)=p_2+4ap_1$. For every real $\gamma$,
+\[
+\Bigl(\frac{\gamma^2}{p_1}+\frac{a(1-2\gamma)^2}{p_2}-\frac a{D(a)}\Bigr)\,p_1p_2\,D(a)=\bigl(\gamma D(a)-2ap_1\bigr)^2\;\ge\;0 .
+\]
+\end{lemma}
+
+So the bound of Proposition~\ref{prop:G5} is at least $a/D(a)$, with equality exactly at $\gamma=2ap_1/D(a)=(4a^3+2a^2-2a)/D(a)$, which is the balanced point of $g^*$. For $\gamma\ge\frac12$ we have $\gamma^2/p_1\ge1/(4p_1)\ge a/D(a)$, since $D(a)-4ap_1=p_2>0$.
+
+\subsection*{Cases B and C}
+The remaining configurations are not tight. It suffices to show $8a^2J\ge1$ there, because $8a^3<D(a)$.
+
+\begin{proposition}\label{prop:GB}
+Under the hypotheses of Proposition~\ref{prop:Gprime},
+\[
+J\ge\frac{\gamma^2}{a(2a+1)}+\beta(\gamma)^2+W_1+\mathrm{Ext}+\frac\gamma3\beta_q\Bigl(\frac\gamma2\Bigr)+\gamma\sigma .
+\]
+If moreover $\gamma<\frac12$, $\delta\le\gamma/12$ and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$, then $J\ge\gamma^2/(a(2a+1))+\beta(\gamma)^2+2h_a\delta^2$.
+\end{proposition}
+
+\begin{proof}
+Follow the proof of Proposition~\ref{prop:Gprime}, but pay the red mass near $2\gamma$ with Lemma~\ref{lem:redabove}; the term $\beta(\gamma)^2$ it leaves over is kept. Step~(f) is unchanged.
+\end{proof}
+
+\emph{Case B: $\beta(\gamma)>\gamma/(5a)$.} Then $8a^2\beta(\gamma)^2>8\gamma^2/25$. If $\gamma\ge\frac12$, Proposition~\ref{prop:GB} gives $8a^2J\ge\frac{2a}{2a+1}+\frac2{25}\ge1$. If $\gamma=\frac12-\delta<\frac12$, it gives $8a^2J\ge C(1-2\delta)^2+H_a\delta^2$ with $C=\frac{2a}{2a+1}+\frac2{25}$. For $a\ge64$ we have $C\ge1+\frac1{26}$ and $H_a\ge15a^2$, so this is at least $C(1-4\delta)+15a^2\delta^2\ge1$.
+
+\emph{Case C: $\gamma<\frac12$ and $\delta>\gamma/(4a)$.} Then $a\delta>\frac1{10}$. Proposition~\ref{prop:G3} gives $8a^2J\ge\tilde C_a(1-2\delta)^2+H_a\delta^2\ge(1-\frac1a)(1-4\delta)+15(a\delta)^2$. Since $15(a\delta)^2\ge\frac32a\delta\ge\frac1a+4\delta$ for $a\ge64$, this is at least $1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:G4}]
+If $J\ge1/(8a^2)$ there is nothing to prove, since $a/D(a)<1/(8a^2)$. So assume $J<1/(8a^2)$. For $a\ge32768$, Steps~1--4 of the proof of Theorem~\ref{thm:G} are unchanged; for $a\ge128$ Proposition~\ref{prop:steps128} below gives the same conclusion, and for $a\ge64$ Proposition~\ref{prop:steps64} does: a balanced point $\gamma$ with~(i)--(iii) of Proposition~\ref{prop:Gprime}, and, if $\gamma<\frac12$, $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$ and $\delta\le\gamma/12$. In Step~5 there are three cases. In case~A, that is, $\beta(\gamma)\le\gamma/(5a)$ and, if $\gamma<\frac12$, $\delta\le\gamma/(4a)$, Proposition~\ref{prop:G5} and Lemma~\ref{lem:min5} give $J\ge a/D(a)$. In cases~B and~C we have $8a^2J\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gstar}]
+Write $A=A^*$, $B=B^*$, $\tau=1/D$ and $T_0=a(1-\tau)$. Then $A+B\le1-\tau$, $1\le2B\le T_0$ and $a\le2T_0$. On $[0,T_0)$ the density $r$ is that of Proposition~\ref{prop:two}, with $A,B$ in place of its parameters. On $[T_0,a]$ we have $r=1/a$. The cost on $[0,A+B]$ is as in the proof of Proposition~\ref{prop:two}. On the rest:
+\begin{itemize}[leftmargin=2em]
+\item $A+B\le\omega\le1-\tau$: the sum is coupled and blue, and $\BB(\omega)=\frac2a(\omega-A-B)+(2B-\omega)/a^2$.
+\item $1-\tau\le\omega\le2B$: for $\omega\le1$ the sum is coupled and $z=a\omega\ge T_0$ is red; for $\omega>1$ the sum is free and red. In both cases $\cost=\RR(\omega)=(1-\frac1a)^2(2B-\omega)$.
+\item $2B\le\omega\le T_0$: $\RR(\omega)=0$.
+\item $T_0\le\omega\le a$: the red pairs are the tail paired with $[0,\omega-T_0]$, where $r=1$; so $\RR(\omega)=\frac2a(\omega-T_0)$.
+\end{itemize}
+Integrating,
+\begin{multline*}
+J=\frac{A^2}{2a^2}+\frac{(B-A)^2}{2a^2}+\frac{(1-\tau-A-B)^2}a\\
++\frac{(B-A)^2-(2B-1+\tau)^2}{2a^2}+\Bigl(1-\frac1a\Bigr)^2\frac{(2B-1+\tau)^2}2+a\tau^2 ,
+\end{multline*}
+and inserting the values gives $a/D$.
+\end{proof}
+
+The tail turns the blue sums $\omega\in[1-\tau,1]$ red, which saves the difference between $\BB$ and $\RR$ there. Its cost is the outer red pairs $a\tau^2$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:exact}]
+Proposition~\ref{prop:gstar} and Theorem~\ref{thm:G4} give $\Jmin(a)=a/D(a)$. For the discrete lower bound, repeat the proof of Theorem~\ref{thm:main} with $L_0=a/D(a)\in[0,1/(8a^2)]$, using Theorem~\ref{thm:G4} in place of Theorem~\ref{thm:continuum}.
+
+\emph{The upper bound.} Let $D=D(a)$, $t\ge1$ and $m=Dt$. Colour the multiple $ka$ red if $k\le4a^2t$ or $k>(D-1)t$, and the other integers of block~$k$, that is $(k-1)a+1,\dots,ka-1$, red if $k\le(4a^2+2a)t$. Since
+\[
+4a^2t\cdot\frac am=A^*,\qquad(4a^2+2a)t\cdot\frac am=B^*,\qquad(D-1)t\cdot\frac am=T_0,
+\]
+the step densities of Lemma~\ref{lem:reduction} coincide with the triple of Proposition~\ref{prop:gstar} except at the block ends $ka/m$, and $\rho=1$ on $\omega>1$. Changing $\mu$ and $q$ on a countable set, or $\rho$ on $\omega\le1$, does not change $J$: $\RR$ and $\BB$ are integrals, and $\rho$ enters only for $\omega>1$. So $J\le a/D$, and the second inequality of Lemma~\ref{lem:reduction} gives, for $n=a^2Dt$,
+\[
+\mono\le m^2\frac aD+4n=\frac{n^2}{a^3D}+4n .
+\]
+For general $n$ put $N=a^2D$. If $n>4N$, let $t=\lfloor n/N\rfloor+1$ and $n'=Nt\in(n,n+N]$. Restricting the colouring to $[n]$ creates no solutions, so $M_a(n)\le n'^2/(a^3D)+4n'$, and
+\[
+\frac{n'^2}{a^3D}\le\frac{(n+N)^2}{a^3D}=\frac{n^2}{a^3D}+\frac{2n+N}a\le\frac{n^2}{a^3D}+\frac98\,n,\qquad4n'\le4(n+N)<5n .
+\]
+If $n\le4N$, Proposition~\ref{prop:discrete-upper} gives $M_a(n)\le n^2/(8a^6)$, and
+\[
+\frac{n^2}{8a^6}-\frac{n^2}{a^3D}=\frac{n^2(4a^2-2a+1)}{8a^6D}\le\frac{n(4a^2-2a+1)}{2a^4}\le\frac n2 .\qedhere
+\]
+\end{proof}
+
+\emph{Checks.} The upper bound of Corollary~\ref{cor:exact} is formalised as \texttt{Mmin\_upper\_exact}, and Theorem~\ref{thm:exact} as \texttt{Mmin\_exact\_64} together with \texttt{Jmin\_exact\_64}. In exact integer arithmetic the colouring of the proof has exactly $n^2/(a^3D)-4a^2t$ monochromatic solutions for $n=a^2Dt$, $a\in\{2,\dots,6\}$ and small $t$, so for $n=a^2Dt$ the upper error is in fact negative.
+
+\subsection*{From \texorpdfstring{$32768$}{32768} to \texorpdfstring{$128$}{128}}
+In the proofs of Theorems~\ref{thm:G}, \ref{thm:G3} and~\ref{thm:G4} the size of $a$ matters only in Steps~1--4 of the proof of Theorem~\ref{thm:G}, which exclude far thresholds and locate the balanced point; Propositions~\ref{prop:Gprime}, \ref{prop:G3}, \ref{prop:G5} and~\ref{prop:GB} need only $a\ge12$. We redo Steps~2--4 for $a\ge128$. Three lemmas of the earlier sections get weaker hypotheses, and Proposition~\ref{prop:G3} gets a crude form for a large half-red deficit.
+
+\begin{lemma}[Lemma~\ref{lem:R} with free windows]\label{lem:R2}
+Let $a\ge1$, $0<\alpha\le\beta\le2\alpha$, $2\beta\le a$, $\theta\ge0$ and $s\ge0$. If $\RR(\omega)\ge\theta\omega$ for $\omega\in[\alpha/a,\beta/a]$ and $\RR(\omega)\ge(\beta-\alpha)/a^2$ for $\omega\in[2\alpha,2\beta]$, then
+\[
+J\ge\frac{\min\bigl(\theta\alpha(\beta-\alpha-s),\,s^2\bigr)}{a^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $M=\int_\alpha^\beta\mu$ and $N=\int_\alpha^\beta\nu$, so that $M+N=\beta-\alpha$. The sums $\omega\in[\alpha/a,\beta/a]$ are coupled, so there $\cost(\omega)\ge\mu(a\omega)\RR(\omega)\ge\theta\alpha\,\mu(a\omega)/a$; substituting $\zeta=a\omega$, their integral is at least $\theta\alpha M/a^2$. Let $\nu_A=\nu\one_{(\alpha,\beta)}$. For $\omega\in[2\alpha,2\beta]$ we have $\BB(\omega)\ge(\nu_A*\nu_A)(\omega)/a^2$ because $1-r\ge\nu/a$, and $\RR(\omega)\ge(\beta-\alpha)/a^2\ge(\nu_A*\nu_A)(\omega)/a^2$. So $\cost\ge(\nu_A*\nu_A)/a^2$ there, and since $\nu_A*\nu_A$ is supported in $[2\alpha,2\beta]$ with total mass $N^2$, the integral over this range is at least $N^2/a^2$. The two ranges are disjoint because $\beta\le2a\alpha$, so $J\ge(\theta\alpha M+N^2)/a^2$. If $N\ge s$ this is at least $s^2/a^2$; otherwise $M>\beta-\alpha-s$.
+\end{proof}
+
+Lemma~\ref{lem:R} is the case $\alpha=L/4$, $\beta=L/2$, $\theta=\frac12$. What is new is that the windows may have a size independent of $a$.
+
+\begin{lemma}[Lemma~\ref{lem:H} with a weaker hypothesis]\label{lem:H2}
+In Lemma~\ref{lem:H}, replace the assumption $4e\le\vartheta$ by $2e\le b$ and $\frac12-b-e>0$. Then $J\ge\min\bigl(\vartheta^2-2\vartheta e,\ 2e\Lambda\bigr)$.
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma~\ref{lem:H} used $4e\le\vartheta$ only to write $\vartheta^2-2\vartheta e\ge\vartheta^2/2$ in the first case and $b-e\ge e$ in the second.
+\end{proof}
+
+\begin{lemma}[Lemma~\ref{lem:farred} for $a\ge108$]\label{lem:F2}
+The conclusions of Lemma~\ref{lem:farred} hold for every $a\ge108$.
+\end{lemma}
+
+\begin{proof}
+Use the window $[Y+1,a-4]$ in place of $[Y+1,a-6]$. There $L(\omega)\le2\gamma\le1$ and $\BB(\omega)\ge4-2(\gamma+1)\ge1$, so $\BB\ge L$ still holds, and the same computation gives $R_{\mathrm{far}}\le\frac a{16}+5+\gamma+\frac1{2\gamma}\le\frac a{16}+\frac{27}4\le\frac a8$. The second part needs only $a\ge18$.
+\end{proof}
+
+\begin{lemma}[Proposition~\ref{prop:G3} for a large deficit]\label{lem:crude}
+Assume the hypotheses of Proposition~\ref{prop:Gprime}, $\gamma<\frac12$ and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$; the condition $\delta\le\gamma/12$ is not needed. Then, with $w=2\delta-\delta/a$,
+\[
+J\ge\frac{\gamma^2(a+1)}{a^2(2a+3)}+2h_a\delta^2-2\bigl(\sigma+\beta_q(\delta)\bigr)w .
+\]
+\end{lemma}
+
+\begin{proof}
+Insert the bound of step~(f) of the proof of Proposition~\ref{prop:Gprime} for $W_1+\mathrm{Ext}$ into Proposition~\ref{prop:G3} as it stands, and drop the nonnegative terms $\frac\gamma3\beta_q(\frac\gamma2)+\gamma\sigma$.
+\end{proof}
+
+\begin{proposition}[Steps~1--4 for $a\ge128$]\label{prop:steps128}
+Let $a\ge128$ and $J<1/(8a^2)$. Then, after the swap~\ref{I6} if necessary, there is a balanced point $\gamma$ satisfying~(i)--(iii) of Proposition~\ref{prop:Gprime}. If $\gamma<\frac12$, then moreover $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$ and $\delta=\frac12-\gamma\le\gamma/12$.
+\end{proposition}
+
+\begin{proof}
+Step~1 of the proof of Theorem~\ref{thm:G} gives $b\in[0,a/2]$ with $\Blue_q([0,b])+\Red_q([b,a/2])\le2/a$. We show that $J\ge1/(8a^2)$ in each of the first three cases below and in the last subcase.
+
+\emph{$b\ge12$.} Apply Lemma~\ref{lem:R2} with $(\alpha,\beta)=(5,6)$, $\theta=\frac1{16}$ and $s=\frac12$. For $\omega\in[5/a,12]$, \ref{I0} gives $\beta(\omega)\le\frac\omega a+\Blue_q([0,b])\le(\frac1{128}+\frac25)\omega$, so $\RR(\omega)\ge\omega-2\beta(\omega)\ge\omega/16$ by~\ref{I4}; on $[10,12]$ this is at least $1/a^2$. So $J\ge\min(\frac5{32},\frac14)/a^2$.
+
+\emph{$b<7/a$.} After the swap, $\Blue_q([0,x])\le b+\frac2a<\frac9a$ for every $x\le a/2$. Apply Lemma~\ref{lem:R2} to the swapped triple with $(\alpha,\beta)=(24,32)$, $\theta=\frac1{16}$ and $s=\frac12$. For $\omega\in[24/a,a/2]$ we have $\beta(\omega)\le(\frac1{128}+\frac38)\omega$, and $[48,64]\subseteq[0,a/2]$. So $J\ge\min(\frac{45}4,\frac14)/a^2$.
+
+\emph{$7/a\le b\le\frac12-\frac{10}a$.} Apply Lemma~\ref{lem:H2} with $e=3/a$, with the hypotheses checked as in Step~2. Now $\vartheta\ge7/a$, so $\vartheta^2-2\vartheta e\ge7/a^2$, and $\Lambda\ge1/a$, so $2e\Lambda\ge6/a^2$.
+
+\emph{$\frac12-\frac{10}a<b<12$.} Step~3 works with $\kappa=(b+2)/(a-2)$ and gives a balanced point $\gamma\in[b-\kappa,b+\kappa]$. Since $(b-\kappa)(a-2)=b(a-3)-2>(\frac12-\frac{10}a)(a-3)-2\ge\frac25(a-2)$, we have $\gamma\ge\frac25$. Since $\kappa(a-3)\le\gamma+2$, we get $\beta(\gamma)\le\frac\gamma a+\frac2a+\kappa\le\frac\gamma8$. As in Step~4, $\sigma\le\frac2a\le\frac\gamma8$, and $4\gamma+2G\le4(12+\frac19)+2\le Y$. If $\gamma<\frac12$, Lemma~\ref{lem:F2} gives $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$. Suppose finally that $\gamma<\frac12$ and $\delta>\gamma/12$, so $\delta>\frac1{26}$. Since $2\gamma\ge b\ge\delta$, we have $\sigma+\beta_q(\delta)\le\Red_q([b,a/2])+\Blue_q([0,b])\le\frac2a$, and Lemma~\ref{lem:crude} with $2h_a\delta^2=(1-\frac2a)w^2/2$ gives $J\ge w\bigl((1-\frac2a)\frac w2-\frac4a\bigr)$. For $a\ge128$ we have $w\ge\frac3{40}$ and $(1-\frac2a)\frac w2-\frac4a\ge\frac1{200}$, so $J\ge\frac3{8000}\ge\frac1{8a^2}$.
+\end{proof}
+
+\begin{corollary}\label{cor:low}
+Theorems~\ref{thm:G} and~\ref{thm:G3} hold for every real $a\ge64$, and Theorem~\ref{thm:second} holds for every integer $a\ge64$.
+\end{corollary}
+
+\begin{proof}
+Put $T_a=1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}$. Then
+\[
+\frac{8a^3}{D(a)}-T_a=\frac{24a^3+19a^2-9a+4}{2a^3D(a)}>0,\qquad T_a-\Bigl(1-\frac1{2a}-\frac1{a^3}\Bigr)=\frac{a-2}{2a^3}\ge0,
+\]
+so the lower bounds follow from Theorem~\ref{thm:G4} and, multiplied by $n^2/(8a^6)$, from Corollary~\ref{cor:exact}.
+\end{proof}
+
+\emph{Where $128$ comes from.} Each inequality used above holds from some value of $a$ on. Only three need $a\ge120$: the window $[48,64]\subseteq[0,a/2]$ and the bound $\kappa\le\frac19$, used for $4\gamma+2G\le Y$, need $a\ge128$, and $\gamma\ge\frac25$ needs $a\ge125$. The first two could be relaxed to about $a\ge100$ by other choices of the constants. The condition $\gamma\ge\frac25$ is a hypothesis of Propositions~\ref{prop:Gprime}--\ref{prop:GB}, so going below about $125$ needs those propositions for smaller $\gamma$, or a smaller margin $10/a$ in the third case. The next subsection does both. The other requirements are $a\ge108$ (Lemma~\ref{lem:F2}), $a\ge107$ (the last subcase), $a\ge100$ ($4\gamma+2G\le Y$), $a\ge98$ ($\beta(\gamma)\le\gamma/8$), and at most $40$ for the rest.
+
+\emph{Checks.} Theorem~\ref{thm:G4}, Proposition~\ref{prop:gstar} and Corollary~\ref{cor:exact} are formalised as \texttt{J\_exact\_64}, \texttt{J\_star\_opt}, \texttt{Jmin\_exact\_64} and \texttt{Mmin\_lower\_exact\_64}; for Proposition~\ref{prop:gstar} the formal version proves $J\le a/D$, which is all that is used. The earlier versions, for $a\ge32768$ and $a\ge128$, are kept as \texttt{J\_exact}, \texttt{Jmin\_exact}, \texttt{Mmin\_lower\_exact} and \texttt{J\_exact\_128}, \texttt{Jmin\_exact\_128}, \texttt{Mmin\_lower\_exact\_128}. Independently, in exact rational arithmetic, $J=a/D$ was confirmed for $a\in\{2,4,8,16,32,64,128\}$, and the identity of Lemma~\ref{lem:min5}, the value of the minimum in Lemma~\ref{lem:phi5}, the integral in Lemma~\ref{lem:H5} and the value in Proposition~\ref{prop:gstar} were checked symbolically. Lemmas~\ref{lem:W0seg}--\ref{lem:H5} and the main inequalities of Propositions~\ref{prop:G5} and~\ref{prop:GB} were checked on $1440$ triples with $a\in\{16,32,64\}$, each under its own hypotheses. No violation occurred, and $J\ge a/D(a)$ held for all $1440$ triples, although $a=16,32$ are below $64$. For the last subsection, every inequality of the proof of Proposition~\ref{prop:steps128} was checked in exact rational arithmetic for all $a\ge128$ (each is monotone in $a$), Lemma~\ref{lem:R2} on $500$ random triples with $a\in\{24,32,48\}$ and Lemma~\ref{lem:H2} on $390$ triples with $a\in\{8,16,32\}$, each under its own hypotheses. No violation occurred.
+
+\subsection*{From \texorpdfstring{$128$}{128} to \texorpdfstring{$64$}{64}}
+The remark above names the obstacles near $125$: the condition $\gamma\ge\frac25$, and the margin $10/a$ in the third case. Four observations remove them. First, where Proposition~\ref{prop:G3} is needed for a large deficit, $\gamma\ge\frac13$ suffices. Second, the two errors in Lemma~\ref{lem:H} may differ, and Step~1 bounds only their sum. Third, at a balanced point the blue mass below $\gamma$ equals a red mass above $\gamma$, which bounds $\beta(\gamma)$ without a term $|\gamma-b|$. Fourth, the crude form may keep the absorption terms of Proposition~\ref{prop:G3}.
+
+\begin{lemma}[Lemma~\ref{lem:H} with separate errors]\label{lem:H3}
+Let $a\ge1$, $b>0$, $e_1,e_2\ge0$ and $\eta>0$ with $\Blue_r([0,b])\le e_1$, $\Red_r([b,1])\le e_2$ and $\eta\le b-e_1$. Put $\vartheta=\min(b,\frac12-b-e_2)$, $\omega_0=2b+2e_2+2\eta$ and $\Lambda=1-\omega_0-b/a$, and assume $\frac12-b-e_2>0$ and $\Lambda>0$. Then
+\[
+J\ge\min\bigl(\vartheta^2-2\vartheta e_1,\ 2\eta\Lambda\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Follow the proof of Lemma~\ref{lem:H}. For $\omega\in[\omega_0,1]$ we now have $2Q(\omega)\le2b+2e_2\le\omega-2\eta$, so these coupled sums carry the bonus $2\eta\,\nu(a\omega)$. If $\omega_1<a$, the bracket is at least $\pos{\frac12-b-e_2-\xi}\ge\pos{\vartheta-\xi}$, and $\Blue_r([0,\vartheta])\le e_1$ because $\vartheta\le b$. If $\omega_1=a$, then $\int_0^br\ge b-e_1\ge\eta$, so $J\ge2(b-e_1)(\Lambda-y)+2\eta y\ge2\eta\Lambda$.
+\end{proof}
+
+Lemma~\ref{lem:H2} is the case $e_1=e_2=\eta=e$.
+
+\begin{lemma}[Blue mass below a balanced point]\label{lem:betabal}
+If $\gamma$ is a balanced point, then $\beta(\gamma)=\Red_r([\gamma,2\gamma])$. If moreover $\Blue_q([0,b])+\Red_q([b,a/2])\le\frac2a$ and $2\gamma\le a/2$, then $\beta(\gamma)\le(\gamma+2)/a$.
+\end{lemma}
+
+\begin{proof}
+$\beta(\gamma)=\gamma-Q(\gamma)=Q(2\gamma)-Q(\gamma)$. If $\gamma\le b$, then $\beta(\gamma)\le\frac\gamma a+\Blue_q([0,b])$ by~\ref{I0}. If $\gamma>b$, then $[\gamma,2\gamma]\subseteq[b,a/2]$ and $\Red_r([\gamma,2\gamma])\le\frac\gamma a+\Red_q([b,a/2])$.
+\end{proof}
+
+\begin{lemma}[Lemma~\ref{lem:farred} for $a\ge64$]\label{lem:F3}
+Let $a\ge64$, $Y=a/2$, and let $\frac9{25}\le\gamma\le\frac12$ with $\beta(\gamma)\le(\gamma+2)/a$, $Q(Y)\le\gamma+1$ and $E_a(r)\le\frac18$. Then $Q(a)-Q(Y)\le9$, and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$.
+\end{lemma}
+
+\begin{proof}
+Use the window $[u,w]=[Y+1,a-4]$, as in Lemma~\ref{lem:F2}. Now $2(w-u)\beta(\gamma)\le(a-10)\frac{\gamma+2}a\le\gamma+2$, so the computation of Lemma~\ref{lem:farred} gives $\frac18\ge2\gamma(R_{\mathrm{far}}-5-\gamma)-(\gamma+2)$, that is,
+\[
+R_{\mathrm{far}}\le5+\gamma+\frac{\gamma+17/8}{2\gamma}\le9\qquad\text{for }\gamma\in\Bigl[\frac9{25},\frac12\Bigr].
+\]
+For $\omega'\in[2a\gamma,a]$, the second part of the proof of Lemma~\ref{lem:farred} gives $\BB^e_Y(\omega')\ge2\bigl[(2a\gamma-\frac a2)-\gamma-1-9\bigr]\ge2\gamma+2\ge\RR^e_Y(\omega')$, because $2a\gamma-\frac a2-2\gamma\ge\frac9{25}(2a-2)-\frac a2\ge11$ for $a\ge64$.
+\end{proof}
+
+\begin{lemma}[Proposition~\ref{prop:G3} for $\gamma\ge\frac13$, crude form]\label{lem:crude2}
+Assume the hypotheses of Proposition~\ref{prop:Gprime} with $\gamma\ge\frac25$ in~(i) replaced by $\gamma\ge\frac13$. Assume also $\gamma<\frac12$ and $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$. Then, with $w=2\delta-\delta/a$,
+\[
+J\ge\frac{\gamma^2(a+1)}{a^2(2a+3)}+2h_a\delta^2-2\bigl(\sigma+\beta_q(\delta)\bigr)w+\frac\gamma3\,\beta_q\Bigl(\frac\gamma2\Bigr)+\gamma\sigma .
+\]
+\end{lemma}
+
+\begin{proof}
+In the proofs of Propositions~\ref{prop:Gprime} and~\ref{prop:G3}, steps~(a)--(e) use $\gamma\ge\frac25$ only through $\gamma>0$. Step~(f) uses it only through $\delta\le\gamma$ and $a/2+\delta\le2a\gamma$, and both hold for $\gamma\ge\frac13$, since then $a(2\gamma-\frac12)\ge\frac a6\ge\frac16\ge\delta$. Insert the bound of step~(f) for $W_1+\mathrm{Ext}$ into the first inequality of Proposition~\ref{prop:G3}.
+\end{proof}
+
+\begin{proposition}[Steps~1--4 for $a\ge64$]\label{prop:steps64}
+Let $a\ge64$ and $J<1/(8a^2)$. Then the conclusions of Proposition~\ref{prop:steps128} hold.
+\end{proposition}
+
+\begin{proof}
+Step~1 gives $b\in[0,a/2]$ with $B_1+R_1\le\frac2a$, where $B_1=\Blue_q([0,b])$ and $R_1=\Red_q([b,a/2])$. We show that $J\ge1/(8a^2)$ in the first three cases and in the last subcase.
+
+\emph{$b\ge\frac{13}2$.} Apply Lemma~\ref{lem:R2} with $(\alpha,\beta)=(5,6)$, $\theta=\frac1{16}$ and $s=\frac12$. On $[5/a,6/a]$ we have $\beta(\omega)\le(\frac1{64}+\frac25)\omega$, so $\RR(\omega)\ge\omega/16$. On $[10,12]$, \ref{I4} with $I=[0,b]$ gives $\RR(\omega)\ge(1-\frac2a)\omega-\frac4a\ge9$ if $\omega\le b$. If $b<\omega\le12$, then \ref{I4} with $I=[\omega-b,b]$ gives $\RR(\omega)\ge(2b-\omega)-2\Blue_r([0,b])\ge1-\frac{2(b+2)}a\ge\frac12$. So $J\ge\min(\frac5{32},\frac14)/a^2$.
+
+\emph{$b<\frac9{2a}$.} After the swap, $\Blue_q([0,x])\le b+\frac2a<\frac{13}{2a}$ for every $x\le a/2$. Apply Lemma~\ref{lem:R2} to the swapped triple with $(\alpha,\beta)=(15,16)$, $\theta=\frac1{32}$ and $s=\frac12$. For $\omega\in[15/a,a/2]$ we have $\beta(\omega)\le(\frac1{64}+\frac{13}{30})\omega$, so $\RR(\omega)\ge\omega/32$, and $[30,32]\subseteq[0,a/2]$. So $J\ge\min(\frac{15}{64},\frac14)/a^2$.
+
+\emph{$\frac9{2a}\le b\le\frac12-\frac6a$.} Apply Lemma~\ref{lem:H3} with $e_1=\frac ba+B_1$, $e_2=\frac{1-b}a+\frac2a-B_1$ and $\eta=\frac1a$. By~\ref{I0}, $\Blue_r([0,b])\le e_1$ and $\Red_r([b,1])\le\frac{1-b}a+R_1\le e_2$. Further $b-e_1\ge(1-\frac1a)\frac9{2a}-\frac2a\ge\eta$, $\frac12-b-e_2\ge\frac3a$ and $\Lambda\ge\frac4a$, so $2\eta\Lambda\ge8/a^2$. If $\vartheta=b$, then $\vartheta^2-2\vartheta e_1\ge b\bigl((1-\frac2a)b-\frac4a\bigr)\ge\frac9{2a}\cdot\frac{23}{64a}$. Otherwise $\vartheta=(1-\frac1a)(\frac12-b)-\frac5{2a}+B_1\ge\frac{17}{5a}$ and $\vartheta-2e_1\ge\frac1{2a}$, so $\vartheta^2-2\vartheta e_1\ge\frac{17}{10a^2}$.
+
+\emph{$\frac12-\frac6a<b<\frac{13}2$.} Put $\kappa'=(b+2)/a$ and $\kappa=(b+2)/(a-2)$. As in Step~3, $\varphi(b-\kappa')\ge Q(b)-b+\kappa'\ge0$ and $\varphi(b+\kappa)\le0$, so there is a balanced point $\gamma\in[b-\kappa',b+\kappa]$. Since $(b-\kappa')a=b(a-1)-2>\frac a2-\frac{17}2\ge\frac9{25}a$, we have $\gamma\ge\frac9{25}$; also $\kappa\le\frac17$ and $2\gamma\ge b$. Lemma~\ref{lem:betabal} gives $\beta(\gamma)\le\frac{\gamma+2}a\le\frac\gamma8$. As in Step~4, $\sigma\le\frac2a\le\frac\gamma8$, $G\le\frac12+\frac2a$ and $4\gamma+2G\le4(\frac{13}2+\frac17)+1+\frac4a\le Y$. If $\gamma\ge\frac12$, (i)--(iii) hold. If $\gamma<\frac12$, then $E_a(r)\le J\le\frac18$ by~\ref{I2} and $Q(Y)\le\gamma+1$, so Lemma~\ref{lem:F3} gives $\BB^e_Y\ge\RR^e_Y$ on $[2a\gamma,a]$. If moreover $\delta\le\gamma/12$, then $\gamma\ge\frac6{13}>\frac25$, and (i)--(iii) hold. Suppose finally that $\delta>\gamma/12$. As in Proposition~\ref{prop:steps128}, $\sigma+\beta_q(\delta)\le\frac2a$. Since $\delta\le\frac\gamma2$, we have $\beta_q(\delta)\le\beta_q(\frac\gamma2)$, so $\frac\gamma3\beta_q(\frac\gamma2)+\gamma\sigma\ge\frac\gamma3\bigl(\sigma+\beta_q(\delta)\bigr)$. Lemma~\ref{lem:crude2} then gives
+\[
+J\ge\Bigl(1-\frac2a\Bigr)\frac{w^2}2-\frac2a\,\pos{2w-\frac\gamma3}.
+\]
+If $2w\le\gamma/3$, then $w>\frac\gamma{12}(2-\frac1a)\ge\frac1{17}$ and $J\ge\frac1{8a^2}$. Otherwise, with $t=aw$, $a^2J\ge\frac{31}{64}t^2-4t+\frac{2a\gamma}3\ge\frac{2a\gamma}3-\frac{256}{31}\ge7$.
+\end{proof}
+
+\emph{Where $64$ comes from.} The inequalities of this proof hold from the following values of $a$ on: the window $[30,32]\subseteq[0,a/2]$ needs $a\ge64$, $\kappa\le\frac17$ needs $a\ge62$, and $\gamma\ge\frac9{25}$ (from $b>\frac12-\frac6a$ and $\gamma\ge b-\kappa'$) needs $a\ge60$. Further, $4\gamma+2G\le Y$ needs $a\ge56$, the outer pairs in Lemma~\ref{lem:F3} need $a\ge54$, and $\beta(\gamma)\le\gamma/8$ needs $a\ge53$. Everything else holds for $a\ge45$. Below about $60$ this argument fails: then the error $2/a$ of Step~1 is too large compared with $\gamma\approx\frac12$ to keep $\beta(\gamma)$ below $\gamma/8$ and $\gamma$ above $\frac9{25}$.
+
+\emph{Checks.} Proposition~\ref{prop:steps64} and the resulting Theorem~\ref{thm:G4} for $a\ge64$ are formalised as \texttt{G\_core7} and \texttt{J\_exact\_64}, with Lemmas~\ref{lem:H3}, \ref{lem:F3}, \ref{lem:crude2} as \texttt{lemmaH3}, \texttt{far\_red\_small3}, \texttt{hext\_of\_far3} and \texttt{prop\_G3\_crude2}; the weaker hypotheses are those of \texttt{bal\_core3} ($\gamma>0$) and \texttt{H\_bound} ($\gamma\ge\frac13$). Every inequality of the proof of Proposition~\ref{prop:steps64} was checked in exact rational arithmetic for all $a\ge64$, and Lemma~\ref{lem:H3} on $416$ random triples with $a\in\{8,16,32\}$, each under its own hypotheses. No violation occurred.
+
+\section{All \texorpdfstring{$a\ge1$}{a >= 1}}\label{sec:all}
+
+In this section we complete the proof of Conjecture~\ref{conj:D}. The upper bound of Theorem~\ref{thm:exact} holds for $a\ge2$, and the lower bound for $a\ge64$. It remains to prove the lower bound for $2\le a\le63$ and both bounds for $a=1$.
+
+\begin{theorem}\label{thm:all}
+For every integer $a\ge1$ and every integer $n\ge0$,
+\[
+\Bigl|\,M_a(n)-\frac{n^2}{a^3D(a)}\Bigr|\;\le\;7(n+1).
+\]
+More precisely, $n^2/(a^3D(a))-4n\le M_a(n)\le n^2/(a^3D(a))+7n$ for every $a\ne2$, and $n^2/616-7(n+1)\le M_2(n)\le n^2/616+7n$.
+\end{theorem}
+
+In particular Conjecture~\ref{conj:D} holds for every integer $a\ge1$. The whole statement is formalised in Lean (Section~\ref{sec:lean}).
+
+\subsection*{The relaxed functional}
+For the lower bounds below $64$ we use a second form of the continuum problem. A \emph{relaxed colouring} is a pair $g=(g_0,g_1)$ of measurable functions with values in $[-1,1]$; the value $+1$ stands for blue and $-1$ for red. Here $g_0$ describes the multiples of $a$ and $g_1$ the other summands. Put $\varepsilon=1/a$ and
+\[
+G=\tfrac1a g_0+\bigl(1-\tfrac1a\bigr)g_1,\qquad P(t)=\int_0^tG,
+\]
+\[
+F(g)=\frac{\varepsilon^2}2+\int_0^\varepsilon G(s)\,P(\varepsilon-s)\dd s+2\int_0^\varepsilon g_0(at)\,P(t)\dd t .
+\]
+For a colouring triple $(\mu,q,\rho)$ put $g_0(x)=1-2\mu(a^2x)$ for $x\le\varepsilon$, $g_0(x)=1-2\rho(ax)$ for $x>\varepsilon$, and $g_1(x)=1-2q(a^2x)$. A change of variables and the identity $[u=v=w]=\frac14(1+f_uf_v+f_uf_w+f_vf_w)$, with $f=\pm1$ the colour, give $J(\mu,q,\rho)=\frac{a^4}4F(g)$. Hence $J\ge a/D(a)$ for all triples follows from
+\begin{equation}\label{eq:relbound}
+F(g)\;\ge\;F^*(a):=\frac{4}{a^3D(a)}\qquad\text{for every relaxed colouring }g,
+\end{equation}
+and Lemma~\ref{lem:reduction} turns this into $M_a(n)\ge n^2/(a^3D(a))-4n$. The relaxed set is weak-$*$ compact and $F$ is weak-$*$ continuous, since $P$ converges uniformly; so $F$ attains its minimum. $F$ is a quadratic polynomial in $g$, and its derivative in the direction of $g_0$ at $x\in[0,\varepsilon]$ is $\frac2a d_0(x)$ with
+\[
+d_0(x)=P(\varepsilon-x)+\tfrac1a\int_{ax}^1g_0+P(x/a).
+\]
+Pushing a minimiser in the direction $-\operatorname{sign}d_0$ on a set of positive measure would lower $F$ at first order. Hence every minimiser satisfies the first-order condition $g_0=-\operatorname{sign}d_0$ almost everywhere on $\{d_0\ne0\}$, and the same for $g_1$.
+
+\subsection*{The case \texorpdfstring{$a=1$}{a = 1}}
+This is the Schur-triple problem, whose value $n^2/22+O(n)$ for unordered solutions is known~\cite{RZ,Schoen,Dat}. We give a short proof in the language of~\eqref{eq:relbound}, because it is the one that is formalised.
+
+For $a=1$ only $g_0$ matters: $G=g_0$ on $[0,1]$, and $2\int_0^1g_0P=P(1)^2$ because $P'=g_0$. Write $c=P(1)$. Then
+\[
+F(g)=\tfrac12+\int_0^1g_0(s)P(1-s)\dd s+c^2=\tfrac12+\int_0^1g_0\,u,\qquad u(x):=P(1-x)+c,
+\]
+and $d_0=u$. Let $g$ be a minimiser. By the first-order condition $g_0u=-|u|$ almost everywhere, so $F(g)=\frac12-\int_0^1|u|$.
+
+Put $v(x)=P(x)+c=u(1-x)$. Then $u'(x)=-g_0(1-x)$ and $v'(x)=g_0(x)$, and the first-order condition, applied at $x$ and at $1-x$, gives
+\[
+u'=\operatorname{sign}v\ \text{where }v\ne0,\qquad v'=-\operatorname{sign}u\ \text{where }u\ne0 .
+\]
+So $H=|u|+|v|$ has derivative $\operatorname{sign}u\operatorname{sign}v-\operatorname{sign}v\operatorname{sign}u=0$ wherever $u,v\ne0$, and one checks that $H$ is constant on every interval on which it is positive. The point $(u,v)$ moves with speed $1$ in each coordinate, clockwise along the square $|u|+|v|=H$.
+
+If $c=0$ then $u(0)=v(0)=0$, and $H$ stays $0$ (a positive value could not decrease back to $0$ at $x=1$). Then $u\equiv0$ and $F(g)=\frac12$. If $c>0$ (the case $c<0$ is symmetric under $g\mapsto-g$), the point starts at $(u,v)(0)=(2c,c)$ and ends at $(u,v)(1)=(c,2c)$, so $H\equiv3c$. Clockwise from $(2c,c)$ the point passes $(3c,0)$, $(0,-3c)$, $(-3c,0)$ and $(0,3c)$ before it reaches $(c,2c)$; this takes time $c+3c+3c+3c+c=11c$, plus $12c$ for every further full turn. Hence $11c\le1$. Since $\int_0^1|u|=\int_0^1|v|$,
+\[
+\int_0^1|u|=\tfrac12\int_0^1H=\tfrac32c\le\tfrac3{22},\qquad F(g)\ge\tfrac12-\tfrac3{22}=\tfrac4{11}=F^*(1).
+\]
+This proves~\eqref{eq:relbound} for $a=1$ and $M_1(n)\ge n^2/11-4n$.
+
+For the upper bound let $t=\lfloor n/11\rfloor+1$ and colour $[1,4t]\cup(10t,11t]$ red and $(4t,10t]$ blue. With $T(m)=m(m-1)/2$, the number of ordered solutions of $x+y=z$ with $x+y\le m$, the monochromatic solutions in $[11t]$ number
+\[
+T(4t)+2T(t)+T(2t)=11t^2-4t\le11t^2 ,
+\]
+the three terms counting red solutions inside $[1,4t]$, red solutions with one summand above $10t$, and blue solutions. Restricting to $[n]$ does not add solutions, and $11t^2\le n^2/11+7n$ for $n\ge19$; for $n\le18$ the trivial bound $M_1(n)\le n(n-1)/2$ suffices. Hence $M_1(n)\le n^2/11+7n$.
+
+\subsection*{The case \texorpdfstring{$a=2$}{a = 2}}
+Here $D(2)=77$ and $a^3D(a)=616$. The bounds $n^2/616-7(n+1)\le M_2(n)\le n^2/616+12(n+1)$ were proved and formalised in the companion repository \texttt{mono-2x2y-z-lean4}: an exact expansion of the functional around the optimal colouring gives a local lemma, and a finite certificate excludes colourings far from it. Its count of monochromatic solutions is the same definition as ours, so its lower bound applies directly, and Corollary~\ref{cor:exact} improves its upper bound to $n^2/616+7n$.
+
+\subsection*{The cases \texorpdfstring{$a=3,4$}{a = 3, 4}}
+For $a=3,4$ we use the same scheme as for $a=2$: a local lemma for perturbations of radius $r(3)=5/494$ and $r(4)=75/18208$ around the extremal colouring $g^*$, and a semidefinite certificate in exact rational arithmetic for the far region. Both are checked by the Lean kernel (\texttt{decide +kernel}, no \texttt{native\_decide}); the certificates are in the companion repository \texttt{mono-axay-z-family}.
+
+\subsection*{The cases \texorpdfstring{$5\le a\le63$}{5 <= a <= 63}}
+For these values no certificate is needed. The proof is analytic and uniform in $a$; we only sketch it, and the full argument is written out in the companion repository (\texttt{gap\_a5\_127/proof\_a5\_127\_v2.md}) and formalised in Lean. Let $g$ be a minimiser of $F$ with $F(g)<F^*$; by the symmetry $g\mapsto-g$ we may assume $P(\varepsilon)\ge0$.
+\begin{enumerate}[leftmargin=2em]
+\item \emph{Penalty identity.} For every relaxed $g$, $F=\mathrm{Pen}_1+\mathrm{Pen}_2+P_3$ with three nonnegative terms. For instance $\mathrm{Pen}_1=\int_0^{\varepsilon/2}2U(s)(1-G(s)\sigma(s))\dd s$ with $\sigma=\operatorname{sign}P$ and $U(s)=\varepsilon-2s-|P(\varepsilon-s)-P(s)|\ge0$, and $\int_0^s(1-G\sigma)=s-|P(s)|$.
+\item \emph{Last zero.} Let $y$ be the last zero of $P$ in $[0,\varepsilon]$. Changing $g_1$ to blue on $[\max(y,\varepsilon^2),\varepsilon]$ does not increase $F$, and the best change of $g_0$ there is bounded explicitly. This gives a lower bound $\Phi_Y$ when $y\le\varepsilon/2$.
+\item \emph{Far cases.} If $y$ is far from the position $(4a+2)/(aD)$ of the threshold of $g^*$, one of four crude bounds already gives $F\ge F^*$. The constants are explicit rational functions of $a$, checked for $5\le a\le63$ (and up to $127$).
+\item \emph{Near case.} Otherwise the first-order conditions fix the innermost structure of $g$: $g_0$ is red, then blue, then red, and $g_1$ is red, then blue, as for $g^*$. The problem reduces to one state variable, and after a rearrangement to a quadratic polynomial in two variables whose exact minimum is $F^*$.
+\end{enumerate}
+The penalty identity and the existence of minimisers hold for every $a\ge1$; the first-order condition was used above for $a=1$ in the same form.
+
+\subsection*{Proof of Theorem~\ref{thm:all}}
+The upper bounds are Corollary~\ref{cor:exact} for $a\ge2$ and the colouring above for $a=1$. The lower bounds are Theorem~\ref{thm:exact} for $a\ge64$, the preceding subsections for $5\le a\le63$, $a=3,4$ and $a=1$, each combined with Lemma~\ref{lem:reduction}, and the bound of the companion repository for $a=2$. In all cases the lower error is at most $7(n+1)$ and the upper error at most $7n$.\qed
+
+\section{Concluding remarks}
+
+\subsection*{Smaller \texorpdfstring{$a$}{a}}
+Theorem~\ref{thm:exact} settles Conjecture~\ref{conj:D} for $a\ge64$, and Section~\ref{sec:all} for $1\le a\le63$, so the conjecture now holds for every integer $a\ge1$. The first version of the proof of Theorem~\ref{thm:exact} needed $a\ge32768$, because Steps~1--4 of the proof of Theorem~\ref{thm:G} located the threshold and the balanced point with generous constants. Propositions~\ref{prop:steps128} and~\ref{prop:steps64} lower this to $128$ and then to $64$. Below about $60$ the error $2/a$ of Step~1 becomes the obstacle, and the relaxed functional of Section~\ref{sec:all} with its first-order conditions replaces the stability argument. For $a=2,3,4$ we still use finite certificates; an analytic proof along the lines of the case $5\le a\le63$ for these values would remove the last computer-assisted step.
+
+\subsection*{The terms of the expansion}
+Theorems~\ref{thm:G} and~\ref{thm:G3} determine the second and third terms: $8a^2\Jmin(a)=1-\frac1{2a}+\frac1{2a^2}+O(a^{-3})$. The case analysis of Section~\ref{sec:proof} loses at order $1/a$ in three places: with $\tau=800/a$, the position of the threshold costs $400/a$, the crude error $e=5\varepsilon c+c/a$ in Lemma~\ref{lem:C} costs $110/a$, and the ladder costs $48/a$, against the true second-order term $1/(2a)$. The proof of Theorem~\ref{thm:G} avoids all three: it uses stability once, at the largest scale, and it charges the defects exactly at a balanced point. The third term needs one more observation, the red mass forced above the balanced point, and the exact value three more (Section~\ref{sec:exact}). In the end all terms agree with $8a^3/D(a)=1-\frac1{2a}+\frac1{2a^2}-\frac1{2a^3}+\frac7{16a^4}-\dotsb$.
+
+\subsection*{Constants}
+The constants $65536$ and $800$ come from the requirements $\varepsilon\le1/32768$ and $\varepsilon\le\tau/400$ in the case analysis and have not been optimised. The constant $64$ in Theorems~\ref{thm:G4}, \ref{thm:second} and~\ref{thm:exact} (and $32768$ in Theorems~\ref{thm:G} and~\ref{thm:G3}, which Corollary~\ref{cor:low} lowers to $64$) is used only to exclude far thresholds and to locate the balanced point. The error term $4n$ in Theorem~\ref{thm:main} comes from the block structure of Lemma~\ref{lem:reduction} and from rounding $n$ down to a multiple of $a^2$; the error $7n$ in Theorem~\ref{thm:exact} comes from Step~5 of Lemma~\ref{lem:reduction} and from rounding $n$ up to a multiple of $a^2D(a)$.
+
+\subsection*{Acknowledgements}
+The arguments and the Lean formalisation were developed with substantial assistance from an AI assistant. The author is responsible for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{CE}
+K.~P. Costello and G.~Elvin, \emph{Avoiding monochromatic solutions to 3-term equations}, J. Comb. \textbf{14} (2023), no.~3, 281--304. arXiv:2103.03350.
+
+\bibitem{Dat}
+B.~A. Datskovsky, \emph{On the number of monochromatic Schur triples}, Adv. in Appl. Math. \textbf{31} (2003), 193--198.
+
+\bibitem{DVWW}
+J.~A. De~Loera, D.~Ventura, L.~Wang and W.~J. Wesley, \emph{Optimization tools for computing colorings of $[1,\dots,n]$ with few monochromatic solutions on $3$-variable linear equations}, arXiv:2410.21651 (2024).
+
+\bibitem{DMPT}
+D.~Dong, N.~Mani, H.~T. Pham and J.~Tidor, \emph{On monochromatic solutions to linear equations over the integers}, arXiv:2410.13758 (2024).
+
+\bibitem{FGR}
+P.~Frankl, R.~L. Graham and V.~R\"odl, \emph{Quantitative theorems for regular systems of equations}, J. Combin. Theory Ser.~A \textbf{47} (1988), 246--261.
+
+\bibitem{Lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), 367--381.
+
+\bibitem{PRS}
+P.~A. Parrilo, A.~Robertson and D.~Saracino, \emph{On the asymptotic minimum number of monochromatic 3-term arithmetic progressions}, J. Combin. Theory Ser.~A \textbf{115} (2008), 185--192.
+
+\bibitem{RZ}
+A.~Robertson and D.~Zeilberger, \emph{A $2$-coloring of $[1,n]$ can have $(1/22)n^2+O(n)$ monochromatic Schur triples, but not less!}, Electron. J. Combin. \textbf{5} (1998), \#R19.
+
+\bibitem{Schoen}
+T.~Schoen, \emph{The number of monochromatic Schur triples}, European J. Combin. \textbf{20} (1999), 855--866.
+
+\end{thebibliography}
+
+\end{document}

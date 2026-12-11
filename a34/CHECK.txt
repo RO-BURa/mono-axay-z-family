@@ -1,0 +1,17 @@
+검사 결과 (AI Assistant, 2026-12-11 UTC)
+
+1. #print axioms
+'Axay34.M3_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axay34.M4_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axay34.M3_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axay34.M4_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axay34.A3.F_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axay34.A4.F_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+2. Axay34/, Asym/Gap/ 소스에 sorry, admit, native_decide, ofReduceBool, axiom 선언: 없음 (grep 결과 0건)
+
+3. 먼 영역 인증서 커널 검사 시간 (decide +kernel)
+   a = 4: Data4 268s, Kern4_0 1075s, Kern4_1 약 1000s, Kern4_2 약 1190s, Kern4_3 1221s, Kern4_4 1098s (3·4는 병렬), Kern4_5 586s, Far4 130s
+   a = 3: Far3 lake build 완료
+
+4. 모듈 수: Axay34.Final 이 의존하는 Axay34/Asym 모듈 108개, 모두 소스보다 새 olean
