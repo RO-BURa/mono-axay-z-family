@@ -53,7 +53,7 @@ Quantitatively, for every integer a ≥ 65536 and every n,
 
 This statement is fully verified in Lean 4 with no assumptions (separate repository
 `mono-axay-z-asymptotic-lean4`, theorem `Asym.Mmin_bounds`; no `sorry`, standard axioms only).
-A paper draft (English, 31 pages) and a Korean summary (4 pages) are in [`paper/`](paper/).
+A paper draft (English, 34 pages) and a Korean summary (5 pages) are in [`paper/`](paper/).
 
 **Second- and third-order terms (intermediate steps; `asymptotic/SECOND_ORDER.md` §6–7, paper Sections 10–11).**
 For every integer a ≥ 64 and every n (first proved for a ≥ 32768; for a ≥ 64 it now follows from the exact value),
