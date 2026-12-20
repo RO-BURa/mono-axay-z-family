@@ -24,6 +24,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{mainthm}{Main Theorem}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -45,19 +46,18 @@
 
 \title[Monochromatic solutions of $ax+ay=z$]{Monochromatic solutions of $ax+ay=z$:\\ the exact constant for every $a$, with a formal proof}
 
-% TODO: author name and affiliation
 \author{RO-BURa}
 
-\date{Draft, 12 December 2026}
+\date{Draft, 12 December 2026; revised 20 December 2026}
 
 \begin{document}
 
 \begin{abstract}
-Let $M_a(n)$ be the minimum, over all $2$-colourings of $\{1,\dots,n\}$, of the number of monochromatic ordered solutions $(x,y,z)$ of $ax+ay=z$. We prove that for every integer $a\ge 65536$ and every $n\ge 1$,
+Let $M_a(n)$ be the minimum, over all $2$-colourings of $\{1,\dots,n\}$, of the number of monochromatic ordered solutions $(x,y,z)$ of $ax+ay=z$. We prove that for every integer $a\ge1$ and every $n\ge0$,
 \[
-\Bigl(1-\frac{800}{a}\Bigr)\frac{n^2}{8a^6}-4n\;\le\;M_a(n)\;\le\;\frac{n^2}{8a^6}.
+\Bigl|\,M_a(n)-\frac{n^2}{a^3D(a)}\Bigr|\;\le\;7(n+1),\qquad D(a)=8a^3+4a^2-2a+1 .
 \]
-In particular $8a^6M_a(n)/n^2\to 1$ when $n\to\infty$ and then $a\to\infty$, so the minimum is asymptotically attained by a simple colouring in which an initial segment of length $n/(2a^2)$ and the numbers above $n/a$ are red. The upper bound improves the previously known bound $n^2/(2a^4)+O(n)$ by a factor of order $a^2$, and the lower bound shows that this colouring is optimal up to a factor $1-O(1/a)$. The proof is elementary: a discrete-to-continuum reduction that relies on a cancellation of cubic terms, a quantitative stability lemma for a convolution functional with explicit constants, and a short case analysis. We then determine the constant exactly for large $a$: for every integer $a\ge64$ we have $M_a(n)\ge n^2/(a^3D(a))-4n$ with $D(a)=8a^3+4a^2-2a+1$, and the minimum of the continuum problem equals $a/D(a)$ for every real $a\ge64$. Together with the matching upper bound $M_a(n)\le n^2/(a^3D(a))+7n$, which we prove for every $a\ge2$ with an explicit colouring, this proves the conjectured formula $M_a(n)=n^2/(a^3D(a))+O(n)$ for all $a\ge64$. The key is to measure the threshold of a near-optimal colouring at a balanced point, where every defect is charged exactly its linear cost. On the way we obtain the second and third terms of the expansion in $1/a$; the third is the cost of the red mass that the blue multiples below the balanced point force above it. Three further refinements, among them an exact count of the outer red pairs created by red multiples near $n$, make the bound tight at the extremal colouring. Finally we prove the lower bound for $1\le a\le63$, analytically for $a=1$ and $5\le a\le63$ and with exact certificates for $a=2,3,4$, so that $|M_a(n)-n^2/(a^3D(a))|\le7(n+1)$ for every integer $a\ge1$; for $a=1$ this recovers the Schur-triple value $n^2/11$ with a short new proof. The entire argument, including the final discrete statements and the combined theorem for all $a\ge1$, has been formalised in the Lean~4 proof assistant with the Mathlib library.
+This confirms a formula suggested by computations. For $a=1$ it recovers the Schur-triple value $n^2/11$ with a short new proof; for $a\ge2$ the previously known upper bound was $n^2/(2a^4)+O(n)$, and to our knowledge no exact constant was known. The upper bound comes from explicit colourings. For the lower bound we first show, for every integer $a\ge65536$, that $M_a(n)\ge(1-\frac{800}{a})\frac{n^2}{8a^6}-4n$, by an elementary argument: a discrete-to-continuum reduction that relies on a cancellation of cubic terms, a quantitative stability lemma for a convolution functional with explicit constants, and a short case analysis. We then determine the constant exactly for every integer $a\ge64$, showing that the minimum of the continuum problem equals $a/D(a)$ for every real $a\ge64$. The key is to measure the threshold of a near-optimal colouring at a balanced point, where every defect is charged exactly its linear cost; on the way we obtain the second and third terms of the expansion in $1/a$. The remaining values $1\le a\le63$ are proved analytically for $a=1$ and $5\le a\le63$, and with exact certificates for $a=2,3,4$. The entire argument, including the final discrete statements and the combined theorem for all $a\ge1$, has been formalised in the Lean~4 proof assistant with the Mathlib library.
 \end{abstract}
 
 \maketitle
@@ -73,6 +73,18 @@ We consider the family
 and write $M_a(n)$ for the minimum, over all $2$-colourings $\chi$ of $[n]$, of the number $\mono(\chi)$ of monochromatic \emph{ordered} solutions $(x,y,z)\in[n]^3$. For $a\ge2$ the equation is not partition regular, yet Costello and Elvin~\cite{CE} proved that every $2$-colouring of $[n]$ has $\Omega(n^2)$ monochromatic solutions of $ax+ay=cz$. De Loera, Ventura, Wang and Wesley~\cite{DVWW} developed integer and semidefinite programming tools for these problems; for $\mathcal E_a$ they showed $M_a(n)\le\lfloor n^2/(2a^4)+n/(2a^2)\rfloor$, by colouring the multiples of $a$ red and all other numbers blue, and remarked that this bound is not tight. Dong, Mani, Pham and Tidor~\cite{DMPT} study general linear equations over the integers.
 
 \subsection{Main result}
+Put $D(a)=8a^3+4a^2-2a+1$.
+
+\begin{mainthm}
+For every integer $a\ge1$ and every integer $n\ge0$,
+\[
+\Bigl|\,M_a(n)-\frac{n^2}{a^3D(a)}\Bigr|\;\le\;7(n+1).
+\]
+\end{mainthm}
+
+This is Theorem~\ref{thm:all} of Section~\ref{sec:all}, and the whole statement is formalised in Lean (Section~\ref{sec:lean}). For $a=1$ we have $D(1)=11$, the Schur-triple value. Compared with the bound $n^2/(2a^4)+O(n)$ of~\cite{DVWW}, the value $n^2/(a^3D(a))$ is smaller by a factor of about $4a^2$. The rest of this introduction describes how the theorem is built up: first the leading order for large $a$, then the exact constant for $a\ge64$, and finally the remaining small values.
+
+\subsection{Leading order for large \texorpdfstring{$a$}{a}}
 
 \begin{theorem}\label{thm:main}
 For every integer $a\ge 65536$ and every integer $n\ge0$,
@@ -106,14 +118,14 @@ M_a(n)\;\ge\;\Bigl(1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\Bigr)\frac{n^2}{8a^6}-4
 
 For $a\ge32768$ this is the discrete form of Theorem~\ref{thm:G3}, and for $a\ge64$ it follows from Theorem~\ref{thm:exact} below (Corollary~\ref{cor:low}). Together with Proposition~\ref{prop:two} it shows $1-\frac1{2a}+\frac1{2a^2}-\frac2{a^3}\le8a^2\Jmin(a)\le4a^2/(4a^2+2a-1)$ for the continuum problem, so that $a^2(8a^2\Jmin(a)-1+\frac1{2a})\to\frac12$. In fact the constant can be determined exactly (Theorem~\ref{thm:exact} below).
 
-\subsection{A conjectured formula, and its proof}
-Computations suggest an exact formula for every $a$. Put $D(a)=8a^3+4a^2-2a+1$.
+\subsection{The formula and its history}
+Computations first suggested the exact formula of the Main Theorem. We record it in the form in which it was conjectured; it is now proved.
 
-\begin{conjecture}\label{conj:D}
+\begin{conjecture}[now the Main Theorem]\label{conj:D}
 For every integer $a\ge1$, $M_a(n)=n^2/(a^3D(a))+O(n)$.
 \end{conjecture}
 
-For $a=1$ this is the Schur-triple result ($D(1)=11$). The upper bound $M_a(n)\le n^2/(a^3D(a))+O(n)$ holds for all $a\ge2$: it is attained by an explicit colouring that refines~\eqref{eq:half}. Its value was first computed symbolically in the companion repository; here the value of its continuum form is Proposition~\ref{prop:gstar}, and Corollary~\ref{cor:exact} proves the discrete bound with error $7n$. In companion computations (see the repositories listed in Section~\ref{sec:lean}) the conjecture was also checked for $a=2$, with a proof formalised in Lean, and for $a=3,4$, by a computer-assisted argument in exact rational arithmetic. Our main new result proves the conjecture for all large $a$, and Section~\ref{sec:all} adds the remaining values.
+For $a=1$ this is the Schur-triple result ($D(1)=11$). The upper bound $M_a(n)\le n^2/(a^3D(a))+O(n)$ holds for all $a\ge2$: it is attained by an explicit colouring that refines~\eqref{eq:half}. Its value was first computed symbolically in the companion repository; here the value of its continuum form is Proposition~\ref{prop:gstar}, and Corollary~\ref{cor:exact} proves the discrete bound with error $7n$. In companion computations (see the repositories listed in Section~\ref{sec:lean}) the conjecture was also checked for $a=2$, with a proof formalised in Lean, and for $a=3,4$, by a computer-assisted argument in exact rational arithmetic. Theorem~\ref{thm:exact} below proves the conjecture for every $a\ge64$, and Section~\ref{sec:all} adds the remaining values, using these certificates for $a=2,3,4$.
 
 \begin{theorem}\label{thm:exact}
 For every integer $a\ge64$ and every integer $n\ge0$,
@@ -123,7 +135,7 @@ For every integer $a\ge64$ and every integer $n\ge0$,
 and the upper bound holds for every integer $a\ge2$. Moreover, the minimum of the continuum problem of Section~\ref{sec:continuum} is exactly $\Jmin(a)=a/D(a)$ for every real $a\ge64$.
 \end{theorem}
 
-In particular, Conjecture~\ref{conj:D} holds for every integer $a\ge64$. Section~\ref{sec:all} proves the lower bound for $1\le a\le63$ and the upper bound for $a=1$, so the conjecture holds for every integer $a\ge1$ (Theorem~\ref{thm:all}): $|M_a(n)-n^2/(a^3D(a))|\le7(n+1)$. Since $a^3D(a)=8a^6(1+O(1/a))$, Theorem~\ref{thm:main} confirms the conjecture to leading order with explicit constants, and Theorem~\ref{thm:second} confirms the next two terms. For the continuum problem, Section~\ref{sec:second} proves the second term for threshold colourings of the non-multiples, Section~\ref{sec:general} for all colourings, Section~\ref{sec:third} adds the third term, and Section~\ref{sec:exact} proves Theorem~\ref{thm:exact}.
+In particular, Conjecture~\ref{conj:D} holds for every integer $a\ge64$. Section~\ref{sec:all} proves the lower bound for $1\le a\le63$ and the upper bound for $a=1$, so the conjecture holds for every integer $a\ge1$ (Theorem~\ref{thm:all}, the Main Theorem). Since $a^3D(a)=8a^6(1+O(1/a))$, Theorem~\ref{thm:main} confirms the conjecture to leading order with explicit constants, and Theorem~\ref{thm:second} confirms the next two terms. For the continuum problem, Section~\ref{sec:second} proves the second term for threshold colourings of the non-multiples, Section~\ref{sec:general} for all colourings, Section~\ref{sec:third} adds the third term, and Section~\ref{sec:exact} proves Theorem~\ref{thm:exact}.
 
 \subsection{Strategy}
 The proof has three parts.
@@ -1337,7 +1349,7 @@ the three terms counting red solutions inside $[1,4t]$, red solutions with one s
 Here $D(2)=77$ and $a^3D(a)=616$. The bounds $n^2/616-7(n+1)\le M_2(n)\le n^2/616+12(n+1)$ were proved and formalised in the companion repository \texttt{mono-2x2y-z-lean4}: an exact expansion of the functional around the optimal colouring gives a local lemma, and a finite certificate excludes colourings far from it. Its count of monochromatic solutions is the same definition as ours, so its lower bound applies directly, and Corollary~\ref{cor:exact} improves its upper bound to $n^2/616+7n$.
 
 \subsection*{The cases \texorpdfstring{$a=3,4$}{a = 3, 4}}
-For $a=3,4$ we use the same scheme as for $a=2$: a local lemma for perturbations of radius $r(3)=5/494$ and $r(4)=75/18208$ around the extremal colouring $g^*$, and a semidefinite certificate in exact rational arithmetic for the far region. Both are checked by the Lean kernel (\texttt{decide +kernel}, no \texttt{native\_decide}); the certificates are in the companion repository \texttt{mono-axay-z-family}.
+For $a=3,4$ we use the same scheme as for $a=2$: a local lemma for perturbations of radius $r(3)=5/494$ and $r(4)=75/18208$ around the extremal colouring $g^*$, and a semidefinite certificate in exact rational arithmetic for the far region. Both are checked by the Lean kernel (\texttt{decide +kernel}, no \texttt{native\_decide}); the certificates are in the directory \texttt{Axay34} of the Lean development and in the directory \texttt{a34} of the companion repository \texttt{mono-axay-z-family}.
 
 \subsection*{The cases \texorpdfstring{$5\le a\le63$}{5 <= a <= 63}}
 For these values no certificate is needed. The proof is analytic and uniform in $a$; we only sketch it, and the full argument is written out in the companion repository (\texttt{gap\_a5\_127/proof\_a5\_127.md}) and formalised in Lean. Let $g$ be a minimiser of $F$ with $F(g)<F^*$; by the symmetry $g\mapsto-g$ we may assume $P(\varepsilon)\ge0$.
